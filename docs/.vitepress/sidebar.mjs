@@ -44,6 +44,7 @@ export const sidebar = [
     collapsed: true,
     items: [
       { text: 'Overview', link: '/abap-einvoice/' },
+      { text: 'The invoice as data', link: '/abap-einvoice/model' },
     ],
   },
   {
