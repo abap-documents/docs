@@ -60,7 +60,7 @@ npm run check         # every check below - green before a change is merged
 | `test` | The sidebar against the pages (`scripts/check-sidebar.mjs`): every entry has its page, every page is in the sidebar, the text of an entry is the first heading of its page. Then the tests of all checks (`node --test`) |
 | `check:examples` | Every fenced ABAP block (`scripts/check-examples.mjs`) that is a whole class, a whole interface or a method body is linted by abaplint against the libraries at their pins (Standard ABAP 7.50 syntax): it parses, and every class, method, parameter and type it names exists. A method body is wrapped into the method `run` of a class first. A block with `<!-- fragment: why -->` right above its fence is skipped |
 | `check:api-names` | Every `zabaputil_*` name in the prose and the inline code of a page (`scripts/check-api-names.mjs`) - a class, an interface, `class=>member`, `class->member`, `interface~member`, `class=>interface~member` - exists in a library at its pin; a method has to be public |
-| `docs:build` | The site builds |
+| `docs:build` | `generate:llms` (`scripts/generate-llms.mjs`) writes `docs/public/llms.txt` - every page of the sidebar with one sentence - and a Markdown copy of every page into `docs/public/`, ignored by git; it refuses a page without a sentence. Then the site builds |
 | `check:links` | Reads the built site (`scripts/check-links.mjs`): every internal link and image has a target, an anchor is the id of a heading on its page, and every link into a repository of the family (`blob`, `tree`, `raw`) points to a file or folder that exists at the pin. Other links outside the site are not fetched |
 
 ## Decisions
@@ -87,3 +87,6 @@ Where a task left a choice open, this is what was taken.
 - **A link into a library may name any branch or commit**; what is checked is that the path
   exists in the checkout at the pin. Links outside the family are not fetched - the check runs
   without network beyond the pins.
+- **The sentence of a page in `llms.txt`** is the `description` of its front matter, or else the
+  first sentence of its first paragraph - which rule 6 makes the sentence that says what the
+  reader can do after reading the page.

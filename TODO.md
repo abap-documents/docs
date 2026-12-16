@@ -70,7 +70,7 @@ feeds it a page it must refuse.
   `class=>method`, `class->method` - exists in the library at its pin.
 - [x] **1.4 `check:links`.** Reads the built site: every internal link has a target, every link
   into a repository of the family points to a file that exists at the pin.
-- [ ] **1.5 `generate:llms`.** Writes `llms.txt` (the pages with one sentence each) and a `.md`
+- [x] **1.5 `generate:llms`.** Writes `llms.txt` (the pages with one sentence each) and a `.md`
   copy of every page into `docs/public/`, from the sidebar. Runs inside `docs:build`; the files
   are ignored by git.
 
