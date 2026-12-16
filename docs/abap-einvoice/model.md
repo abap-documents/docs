@@ -26,6 +26,8 @@ ls_invoice = zabaputil_cl_util_einv=>calculate( ls_invoice ).
 
 Every field you leave empty is written as no element at all. Which fields an invoice must have is decided by the rules, not by the structure: [Validating](./validating) reports what is missing.
 
+The profiles `MINIMUM`, `BASIC WL` and `BASIC` of ZUGFeRD have no place for some fields: `write( )` leaves them out, see [Creating](./creating#the-profiles-of-zugferd). An invoice with many fields filled is `zabaputil_cl_util_einv_demo=>invoice( )` - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
+
 ## The types of values
 
 | Type | Holds | ABAP type |
@@ -60,7 +62,7 @@ Two structures come up in many places:
 | `due_date` | BT-9 | Payment due date |
 | `period_start`, `period_end` | BT-73, BT-74 (BG-14) | Invoicing period |
 | `business_process` | BT-23 (BG-2) | Business process type |
-| `specification_id` | BT-24 (BG-2) | Specification identifier; `write( )` takes it from the profile |
+| `specification_id` | BT-24 (BG-2) | Specification identifier; `write( )` takes it from the profile, `read( )` returns the one of the file |
 | `t_note` | BG-1 | Invoice notes: `subject_code` (BT-21), `text` (BT-22) |
 
 ## The references
