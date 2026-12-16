@@ -7,7 +7,7 @@ export const sidebar = [
     text: 'Get started',
     collapsed: false,
     items: [
-      { text: 'Get started', link: '/get-started/' },
+      { text: 'Installation', link: '/get-started/' },
     ],
   },
   {
