@@ -152,7 +152,7 @@ describes - not before.
   `placeholders( )` in abap-docx (its task 5.3).
 - [ ] **6.6 Creating a document without a template.**
 - [ ] **6.7 Reading a document.**
-- [ ] **6.8 What is not supported.**
+- [x] **6.8 What is not supported.**
 
 ## 7 - The chapter abap-label
 
