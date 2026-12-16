@@ -117,6 +117,7 @@ A date may also stand in a text or a number field when it is eight digits (`2026
 The decimals of a currency come from table `TCURX` (on ABAP Cloud `I_Currency`), those of a unit from `T006` (`I_UnitOfMeasure`).
 
 Placeholders that start with `#`, `?`, `!` or `/` repeat and remove parts of the template - see [Repeats and conditions](./repeats-conditions).
+A picture whose alternative text is a placeholder such as `{LOGO}` is replaced by an image of the data - see [Images in a template](./images).
 
 ## The data
 
@@ -130,7 +131,7 @@ A line break in a value - line feed, carriage return, or both - is a line break 
 ## Where placeholders are found
 
 `fill( )` fills the main document and the parts it refers to as headers, footers, footnotes and endnotes.
-Text boxes are filled where they stand in one of these parts.
+Text boxes and pictures are filled where they stand in one of these parts.
 A placeholder takes the formatting of the text it stands in; when Word stored it in several pieces of different formatting, the formatting of its first piece - see [Writing a template in Word](./writing-templates).
 A part in which nothing was replaced goes into the result byte for byte.
 
@@ -138,6 +139,7 @@ A part in which nothing was replaced goes into the result byte for byte.
 
 A placeholder that cannot be filled stays in the document as it is written, braces and all.
 That is the case when the data has no component of that name, when the component is no value, when a value does not fit its format (`{TEXT:date}` for the text `no date`), and for a format abap-docx does not know (`{NAME:upper}`).
+A picture whose image cannot be put in stays as well - see [How a picture is replaced](./images#how-a-picture-is-replaced).
 `fill( )` raises nothing for it.
 
 `zabaputil_cl_util_docx=>fill_with_log( )` fills the same way and tells which placeholders stayed.
