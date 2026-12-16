@@ -42,6 +42,8 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 - **The legend** shows a short line with the marker of each series. It is there when there is more than one series.
 - **A single category** gives markers only - a line needs two points.
 
+An area chart is a line chart with the room below each line filled - see [Area, donut and scatter charts](./area-donut-scatter#an-area-chart).
+
 ## A pie chart
 
 `zabaputil_cl_util_chart=>type-pie` takes the first series of `t_series` and draws a slice per category, clockwise from the top. Further series are not drawn.
@@ -78,3 +80,5 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 - **The radius** is half the shorter side of the room left by title and legend, less 4 pixels; a slice of 100 % is a whole circle.
 
 `x_title` and `y_title` mean nothing to a pie - it has no axes.
+
+A donut is a pie with a hole and the total in it - see [Area, donut and scatter charts](./area-donut-scatter#a-donut-chart).
