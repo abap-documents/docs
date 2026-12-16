@@ -33,7 +33,7 @@ Every pull request and every push to `main` of a library runs:
   classes. Where a library gives run times, they are measured there, not on ABAP.
 - **That a document is right for its purpose.** A PDF/A file a validator accepts is valid for
   that validator; an e-invoice the reference validators accept is valid for them. Neither says
-  that an invoice meets the law of a country.
+  that an invoice meets the law of a country - see [License](./license).
 
 ## The files, checked by other tools
 

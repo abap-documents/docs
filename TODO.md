@@ -82,7 +82,7 @@ feeds it a page it must refuse.
   from 7.50 on, `702` for older ones; what differs between them (nothing in function).
 - [x] **2.3 How the libraries are tested.** What a green run proves and what it does not, and
   which tools check the files the libraries write.
-- [ ] **2.4 Licence.** MIT, what `LICENSES-THIRD-PARTY.txt` is, and that no conformity with the
+- [x] **2.4 Licence.** MIT, what `LICENSES-THIRD-PARTY.txt` is, and that no conformity with the
   law is assured for documents of tax law.
 
 ## 3 - The chapter abap-pdf
