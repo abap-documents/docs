@@ -1,6 +1,6 @@
 # Validating
 
-After this page you can check an e-invoice - as XML or as ABAP data - against the business rules of EN 16931 and of XRechnung, and act on each finding: which rule, how severe, which field, what is wrong.
+After this page you can check an e-invoice - as XML or as ABAP data - against the business rules of EN 16931 and of XRechnung, see what a profile of ZUGFeRD leaves out, and act on each finding: which rule, how severe, which field, what is wrong.
 
 The method is `zabaputil_cl_util_einv=>validate( )`: it reads the XML, runs the rules of the profile and returns a table of findings. An empty table means the invoice breaks none of the rules the library checks.
 
@@ -76,10 +76,10 @@ The same file validated with `profile = zabaputil_cl_util_einv=>profiles-en16931
 
 | Field | Holds |
 | --- | --- |
-| `rule` | The identifier of the rule: `BR-01`, `BR-CO-10`, `BR-DE-15`, `PEPPOL-EN16931-R010` |
+| `rule` | The identifier of the rule: `BR-01`, `BR-CO-10`, `BR-DE-15`, `PEPPOL-EN16931-R010`; `NOT-IN-PROFILE` for a field a profile of ZUGFeRD leaves out |
 | `severity` | `severity-error` (`ERROR`): the invoice breaks the rule and is not valid. `severity-warning` (`WARNING`): it is valid, but the rule advises against what it holds |
-| `term` | The business term or group the finding is about (`BT-10`, `BG-16`) |
-| `path` | Where: the field in `ty_s_invoice` (`SELLER-NAME`, `T_LINE[2]-UNIT`); for a finding of reading, the path of the element in the XML |
+| `term` | The business term or group the finding is about (`BT-10`, `BG-16`); empty for `NOT-IN-PROFILE` |
+| `path` | Where: the field in `ty_s_invoice` (`SELLER-NAME`, `T_LINE[2]-UNIT`); for a finding of reading, the path of the element in the XML; empty for `NOT-IN-PROFILE`, whose `text` names the path |
 | `text` | What is wrong, in English - the library's own words, not those of the standard |
 
 `path` uses the field names of [The invoice as data](./model), so a program can point a user at the field to correct.
@@ -87,8 +87,7 @@ The same file validated with `profile = zabaputil_cl_util_einv=>profiles-en16931
 ## The parameters
 
 ```abap
-" the profile from the file: XRECHNUNG when its BT-24 names XRechnung, else EN 16931 -
-" here EN 16931, no finding
+" the profile from the file, as its BT-24 names it - here EN 16931, no finding
 DATA(lt_from_file) = zabaputil_cl_util_einv=>validate( zabaputil_cl_util_einv=>write(
                                                            invoice = zcl_einvoice_sample=>invoice( )
                                                            profile = zabaputil_cl_util_einv=>profiles-en16931 ) ).
@@ -104,9 +103,9 @@ DATA(lt_as_xrechnung) = zabaputil_cl_util_einv=>validate(
 | Parameter | Meaning |
 | --- | --- |
 | `xml` | The XML, CII or UBL, as an `xstring` - read as [Reading](./reading) says |
-| `profile` | `profiles-en16931` or `profiles-xrechnung`, case-insensitive. Empty: `XRECHNUNG` when the specification identifier (`BT-24`) of the file contains `xrechnung`, else `EN 16931` |
+| `profile` | A constant of `profiles` (`EN 16931`, `XRECHNUNG`, `MINIMUM`, `BASIC WL`, `BASIC`, `EXTENDED`), case-insensitive. Empty: the profile the specification identifier (`BT-24`) of the file names - a profile of ZUGFeRD by its identifier (see [Creating](./creating#syntaxes-and-profiles)), `XRECHNUNG` when it contains `xrechnung`, else `EN 16931` |
 
-`validate( )` raises `zabaputil_cx_util_einv_error` when the XML cannot be read and when the profile is neither of the two.
+`validate( )` raises `zabaputil_cx_util_einv_error` when the XML cannot be read and when the profile is none of the six.
 
 ## Validating data
 
@@ -114,15 +113,16 @@ DATA(lt_as_xrechnung) = zabaputil_cl_util_einv=>validate(
 
 ```abap
 DATA(ls_invoice) = zcl_einvoice_sample=>invoice( ).
-ls_invoice-type_code        = zabaputil_cl_util_einv=>type_codes-invoice.
-ls_invoice-business_process = zabaputil_cl_util_einv_cii=>business_process_xrechnung.
+ls_invoice-type_code = zabaputil_cl_util_einv=>type_codes-invoice.
 
 " no finding
 DATA(lt_finding) = zabaputil_cl_util_einv=>validate_invoice( invoice = ls_invoice
                                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
 ```
 
-`profile` is required here. An empty specification identifier (`BT-24`) is taken as the one of the profile, as `write( )` writes it. Other values `write( )` adds are not filled in: an empty type code is reported (`BR-04`) although `write( )` would write `380`, and with `XRECHNUNG` an empty business process (`BT-23`), which `write( )` would fill, is reported (`PEPPOL-EN16931-R001`). Fill both, as above, or validate the XML.
+`profile` is required here. An empty specification identifier (`BT-24`) is taken as the one of the profile, as `write( )` writes it; with `XRECHNUNG` an empty business process (`BT-23`) is then filled too, as `write( )` fills it. The type code is not filled in: an empty one is reported (`BR-04`, and `BR-DE-17` with `XRECHNUNG`) although `write( )` would write `380`. Fill it, as above, or validate the XML.
+
+An invoice read from an XML has the `BT-24` of its file, so `BT-23` is filled only for data not written yet.
 
 ## Which rules run for which profile
 
@@ -130,8 +130,11 @@ DATA(lt_finding) = zabaputil_cl_util_einv=>validate_invoice( invoice = ls_invoic
 | --- | --- |
 | `EN 16931` | The rules of EN 16931 (`zabaputil_cl_util_einv_rule=>check( )`) |
 | `XRECHNUNG` | The same, with `BR-CL-21` and `BR-CL-23` graded as warnings, as the validator configuration of XRechnung grades them; and the rules of XRechnung (`zabaputil_cl_util_einv_rule_de=>check( )`) |
+| `EXTENDED` | The rules of EN 16931 |
+| `BASIC` | The rules of EN 16931; and a warning `NOT-IN-PROFILE` for each filled field the profile has no place for |
+| `MINIMUM`, `BASIC WL` | Only the warnings `NOT-IN-PROFILE`. These profiles have no lines, so they are no invoice in the sense of EN 16931, and its rules are not checked |
 
-With either profile, `validate( )` adds the findings of reading the XML: amounts with more than 2 decimals (see below).
+With every profile, `validate( )` adds the findings of reading the XML: amounts with more than 2 decimals (see below).
 
 ### EN 16931
 
@@ -164,6 +167,27 @@ The rules the validator configuration for XRechnung 3.0.2 (release 2026-08-31) c
 | `PEPPOL-EN16931-R001`, `-R005`, `-R010`, `-R020`, `-R040`, `-R041`, `-R042`, `-R046`, `-R055`, `-R061`, `-R110`, `-R111`, `-R121`, `-R130` | Error |
 | `PEPPOL-EN16931-R120` | Warning |
 
+### The profiles of ZUGFeRD
+
+`MINIMUM`, `BASIC WL` and `BASIC` have no place for a part of the invoice, and `write( )` leaves that part out (see [Creating](./creating#the-profiles-of-zugferd)). `validate_invoice( )` tells it before anything is written, as one warning per path that [`left_out( )`](/reference/abap-einvoice/zabaputil_cl_util_einv_cii) of `zabaputil_cl_util_einv_cii` returns:
+
+```abap
+DATA(ls_invoice) = zcl_einvoice_sample=>invoice( ).
+ls_invoice-type_code = zabaputil_cl_util_einv=>type_codes-invoice.
+
+" one warning NOT-IN-PROFILE: BASIC has no place for the contact of the seller
+DATA(lt_finding) = zabaputil_cl_util_einv=>validate_invoice( invoice = ls_invoice
+                                                             profile = zabaputil_cl_util_einv=>profiles-basic ).
+```
+
+The `text` of the finding names the path in the XML:
+
+```text
+SupplyChainTradeTransaction/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact has no place in the profile BASIC, it is left out
+```
+
+A warning leaves the invoice valid; it says that the file holds less than the data. The XML written in a subset does not hold what was left out, so `validate( )` of that file has nothing to warn about. A file whose `BT-24` names `MINIMUM` or `BASIC WL` is checked against no rule of EN 16931 when no profile is given; with `profile = profiles-en16931` the rules of EN 16931 run on it and find, for one, that it has no line (`BR-16`).
+
 ### Amounts with more than 2 decimals
 
 The rules `BR-DEC-n` cannot be broken by data of the model: an amount there has 2 decimals. An XML can break them, so the readers check them as they read (`BR-DEC-01`, `-02`, `-05`, `-06`, `-09` to `-20`, `-23` to `-25`, `-27`, `-28`). Their findings are errors; their `path` is the path of the element in the XML, such as `/CrossIndustryInvoice/SupplyChainTradeTransaction/ApplicableHeaderTradeSettlement/SpecifiedTradeSettlementHeaderMonetarySummation/DuePayableAmount`.
@@ -174,6 +198,8 @@ The rules `BR-DEC-n` cannot be broken by data of the model: an amount there has 
 - **Not decidable on data.** `BR-CO-05` to `BR-CO-08` ask that the reason code and the reason text of an allowance or charge mean the same - no program can tell.
 - **Only an XML can break them, and the writers never do**: `BR-TMP-7`, `PEPPOL-EN16931-R008`, `-R043`, `-R044`, `-R053`, `-R054`, `-R101`.
 - **The extension and the CVD of XRechnung** (`BR-DEX-*`, `BR-DE-CVD-*`): their specification identifiers are no profile of the library.
+- **The own rules of `MINIMUM` and `BASIC WL`**: the Schematron of these profiles is not translated. In the library's workflow Mustang checks the files of these profiles against them.
+- **The fields `EXTENDED` adds**: the model does not hold them, so no rule about them is checked; `EXTENDED` gets the rules of EN 16931.
 - `BR-CL-03` has no check of its own: `BR-CL-04` and `BR-CL-05` check the currencies of the amounts.
 
 ## How close it is to the reference validator
