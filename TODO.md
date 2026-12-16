@@ -51,7 +51,7 @@ without further questions.
   commit. `scripts/upstream.mjs` checks them out under `.deps/` (ignored by git). Everything
   that reads a library reads it from there.
   *Done when:* the script checks out abap-pdf at its pin, and a second run does nothing.
-- [ ] **0.4 `AGENTS.md` and `CLAUDE.md`.** `AGENTS.md` is the single source of truth: the layout
+- [x] **0.4 `AGENTS.md` and `CLAUDE.md`.** `AGENTS.md` is the single source of truth: the layout
   of the repository, the rules above, the checks and what each decides. `CLAUDE.md` only points
   to it.
 
