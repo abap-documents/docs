@@ -176,7 +176,7 @@ it describes - not before. Every example has a picture of its chart, made by run
 - [x] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
 - [x] **8.4 Line and pie charts.**
 - [x] **8.5 Titles, axes, legend and number formats.**
-- [ ] **8.6 Colors** - the default palette and a palette of one's own.
+- [x] **8.6 Colors** - the default palette and a palette of one's own.
 - [ ] **8.7 A chart in a PDF** - with abap-pdf.
 - [ ] **8.8 What is not supported.**
 
