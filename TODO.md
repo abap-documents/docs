@@ -68,7 +68,7 @@ feeds it a page it must refuse.
   *Done when:* an example that names a method that does not exist fails the check.
 - [x] **1.3 `check:api-names`.** Every `zabaputil_*` name in prose and in inline code - class,
   `class=>method`, `class->method` - exists in the library at its pin.
-- [ ] **1.4 `check:links`.** Reads the built site: every internal link has a target, every link
+- [x] **1.4 `check:links`.** Reads the built site: every internal link has a target, every link
   into a repository of the family points to a file that exists at the pin.
 - [ ] **1.5 `generate:llms`.** Writes `llms.txt` (the pages with one sentence each) and a `.md`
   copy of every page into `docs/public/`, from the sidebar. Runs inside `docs:build`; the files

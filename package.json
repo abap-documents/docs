@@ -9,10 +9,11 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "check": "npm run deps && npm test && npm run check:examples && npm run check:api-names && npm run docs:build",
+    "check": "npm run deps && npm test && npm run check:examples && npm run check:api-names && npm run docs:build && npm run check:links",
     "test": "node scripts/check-sidebar.mjs && node --test \"test/*.test.mjs\"",
     "check:examples": "node scripts/check-examples.mjs",
-    "check:api-names": "node scripts/check-api-names.mjs"
+    "check:api-names": "node scripts/check-api-names.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "@abaplint/core": "^2.120.146",
