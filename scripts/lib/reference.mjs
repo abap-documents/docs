@@ -179,14 +179,14 @@ export function pageBody(lib, pin, d) {
   return out.join('\n');
 }
 
-const wrap = (body) => `${START}\n\n::: v-pre\n\n${body.trimEnd()}\n\n:::\n\n${END}`;
+const wrap = (body, start = START) => `${start}\n\n::: v-pre\n\n${body.trimEnd()}\n\n:::\n\n${END}`;
 
 // Puts the generated part of a page between its markers; a page that does
 // not exist yet gets its heading and the markers.
-export function withGenerated(existing, heading, body) {
-  const block = wrap(body);
+export function withGenerated(existing, heading, body, start = START) {
+  const block = wrap(body, start);
   if (existing === undefined) return `# ${heading}\n\n${block}\n`;
-  const a = existing.indexOf(START);
+  const a = existing.indexOf(start);
   const b = existing.indexOf(END);
   if (a < 0 || b < a) throw new Error(`the markers of ${heading} are missing`);
   return existing.slice(0, a) + block + existing.slice(b + END.length);

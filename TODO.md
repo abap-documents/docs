@@ -191,12 +191,10 @@ it describes - not before. Every example has a picture of its chart, made by run
 
 ## 9 - Samples
 
-- [ ] **9.1 The samples page**, generated from
+- [x] **9.1 The samples page**, generated from
   [samples](https://github.com/abap-documents/samples) at its pin: every sample with its class,
   the sentence that says what it shows, and a link to its source. A check fails when the page
   is stale.
-  *Not yet:* the repository samples holds its plan, no sample, at its pin; the page
-  `docs/samples/` says so.
 
 ## 10 - Later
 

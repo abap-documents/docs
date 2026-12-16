@@ -76,6 +76,7 @@ XML), a PDF as a PNG of its pages (`pdftoppm` and ImageMagick; options `pages 1-
 | `check:examples` | Every fenced ABAP block (`scripts/check-examples.mjs`) that is a whole class, a whole interface or a method body is linted by abaplint against the libraries at their pins (Standard ABAP 7.50 syntax): it parses, and every class, method, parameter and type it names exists. A method body is wrapped into the method `run` of a class first. A block with `<!-- fragment: why -->` right above its fence is skipped |
 | `check:api-names` | Every `zabaputil_*` name in the prose and the inline code of a page (`scripts/check-api-names.mjs`) - a class, an interface, `class=>member`, `class->member`, `interface~member`, `class=>interface~member` - exists in a library at its pin; a method has to be public |
 | `check:reference` | Generates the reference anew in memory (`scripts/check-reference.mjs`) and compares it byte for byte with `docs/reference/`: a moved pin, a changed class or an edit between the markers of a page fails until `npm run generate:reference` has run |
+| `check:samples` | The generated part of `docs/samples/index.md` as `npm run generate:samples` writes it from the repository samples at its pin (`scripts/check-samples.mjs`): a moved pin or a changed README of samples fails until it is generated anew |
 | `docs:build` | `generate:llms` (`scripts/generate-llms.mjs`) writes `docs/public/llms.txt` - every page of the sidebar with one sentence - and a Markdown copy of every page into `docs/public/`, ignored by git; it refuses a page without a sentence. Then the site builds |
 | `check:links` | Reads the built site (`scripts/check-links.mjs`): every internal link and image has a target, an anchor is the id of a heading on its page, and every link into a repository of the family (`blob`, `tree`, `raw`) points to a file or folder that exists at the pin. Other links outside the site are not fetched |
 
@@ -127,3 +128,8 @@ Where a task left a choice open, this is what was taken.
   check workflow does not start on it by itself; the reviewer runs `npm run check`.
 - **The samples are not in the reference**: they are examples, not a library to call. Their
   classes are still known to `check:examples` and `check:api-names`.
+- **The samples page is generated from the README of samples**, section "The samples": per
+  sample its title and libraries (the heading), its class and what it shows (the paragraph that
+  starts with the class), its picture (the `img` of the README, from the repository at the pin)
+  and the static methods of the class from its source. A sample the README names whose class is
+  missing fails the generator.
