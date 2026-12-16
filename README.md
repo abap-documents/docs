@@ -34,7 +34,7 @@ Nothing is said twice. A README links to its chapter here instead of repeating i
 
 | Chapter | Pages |
 | --- | --- |
-| Get started | Installation with abapGit, the releases (ABAP Cloud, Standard ABAP from 7.50, the branch `702`), how the libraries are tested, licence |
+| Get started | Installation with abapGit, the releases (ABAP Cloud, Standard ABAP from 7.50, the branch `702`), how the libraries are tested, license |
 | abap-pdf | A form is a class, printing, the editor, texts and tables, images and fonts, barcodes, PDF/A and attachments, ZUGFeRD files, tagged PDF, signatures, languages, password protection, a page of an existing PDF, the start from an Adobe form |
 | abap-einvoice | Creating, reading and validating an invoice, the formats and profiles - written as the library gets them |
 | abap-docx | Filling a template, placeholders, repeats and conditions, images, creating and reading a document - written as the library gets them |

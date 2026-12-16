@@ -11,6 +11,12 @@ without further questions.
 - **Everything is in English**, in American spelling.
 - **A task is done when its "Done when" holds and `npm run check` is green.** Say which checks
   ran.
+- **A page links only to pages that exist.** A chapter's pages are written together but
+  committed task by task; a link to a page of a later task fails `check:links` (and the build)
+  until that task is in. Write the chapter, then commit its tasks in order - the commit of its
+  last task is the one that has to be green - or add such a link with the later task.
+- **The reference (4.1) comes before the chapters**: their pages link to the reference page of a
+  class, so it was generated first.
 - **Where a task leaves a choice open**, take the simplest that meets "Done when" and write the
   decision into `AGENTS.md`.
 - **Do not build what VitePress has.** The bar, the search, the sidebar, the outline and the
@@ -38,7 +44,7 @@ without further questions.
 - [x] **0.1 VitePress.** `package.json` (`docs:dev`, `docs:build`, `docs:preview`, `check`),
   `.nvmrc`, `.gitignore`, `docs/.vitepress/config.mjs` with the title, the nav and a sidebar of
   the chapters of README, `docs/index.md` as the home page (`layout: home`). The default theme
-  with one brand colour and nothing else.
+  with one brand color and nothing else.
   *Done when:* `npm ci && npm run docs:build` builds a site with the home page and an empty
   page per chapter.
 - [x] **0.2 Publishing.** A workflow builds the site on every push to `main` and publishes it on
@@ -82,7 +88,7 @@ feeds it a page it must refuse.
   from 7.50 on, `702` for older ones; what differs between them (nothing in function).
 - [x] **2.3 How the libraries are tested.** What a green run proves and what it does not, and
   which tools check the files the libraries write.
-- [x] **2.4 Licence.** MIT, what `LICENSES-THIRD-PARTY.txt` is, and that no conformity with the
+- [x] **2.4 License.** MIT, what `LICENSES-THIRD-PARTY.txt` is, and that no conformity with the
   law is assured for documents of tax law.
 
 ## 3 - The chapter abap-pdf
@@ -146,12 +152,15 @@ describes - not before.
 - [x] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
   repeat, what is kept and what is removed.
 - [ ] **6.4 Images in a template.**
+  *Not built yet* at the pin of abap-docx (images are tasks 4.1 and 4.2 of abap-docx) - not written.
 - [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
   a template uses.
   *Written in part:* the page says what to watch for; listing the placeholders waits for
   `placeholders( )` in abap-docx (its task 5.3).
 - [ ] **6.6 Creating a document without a template.**
+  *Not built yet* at the pin of abap-docx (creating a document is phase 6 of abap-docx) - not written.
 - [ ] **6.7 Reading a document.**
+  *Not built yet* at the pin of abap-docx (reading a document is phase 5 of abap-docx) - not written.
 - [x] **6.8 What is not supported.**
 
 ## 7 - The chapter abap-label
@@ -186,6 +195,8 @@ it describes - not before. Every example has a picture of its chart, made by run
   [samples](https://github.com/abap-documents/samples) at its pin: every sample with its class,
   the sentence that says what it shows, and a link to its source. A check fails when the page
   is stale.
+  *Not yet:* the repository samples holds its plan, no sample, at its pin; the page
+  `docs/samples/` says so.
 
 ## 10 - Later
 
