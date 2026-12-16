@@ -48,6 +48,7 @@ export const sidebar = [
       { text: 'Creating', link: '/abap-einvoice/creating' },
       { text: 'Reading', link: '/abap-einvoice/reading' },
       { text: 'Validating', link: '/abap-einvoice/validating' },
+      { text: 'What is not supported', link: '/abap-einvoice/not-supported' },
     ],
   },
   {
