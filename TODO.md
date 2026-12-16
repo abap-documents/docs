@@ -154,8 +154,7 @@ describes - not before.
 - [x] **6.4 Images in a template.**
 - [x] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
   a template uses.
-- [ ] **6.6 Creating a document without a template.**
-  *Not built yet* at the pin of abap-docx (creating a document is phase 6 of abap-docx) - not written.
+- [x] **6.6 Creating a document without a template.**
 - [ ] **6.7 Reading a document.**
   *Not built yet* at the pin of abap-docx (reading a document is phase 5 of abap-docx) - not written.
 - [x] **6.8 What is not supported.**
