@@ -173,7 +173,7 @@ it describes - not before. Every example has a picture of its chart, made by run
 
 - [x] **8.1 Overview** - what the library does and the shortest chart.
 - [x] **8.2 The data** - an internal table, the category, one series per value component.
-- [ ] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
+- [x] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
 - [ ] **8.4 Line and pie charts.**
 - [ ] **8.5 Titles, axes, legend and number formats.**
 - [ ] **8.6 Colors** - the default palette and a palette of one's own.
