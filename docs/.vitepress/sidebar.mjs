@@ -31,6 +31,7 @@ export const sidebar = [
       { text: 'Barcodes', link: '/abap-pdf/barcodes' },
       { text: 'PDF/A and attachments', link: '/abap-pdf/pdfa-attachments' },
       { text: 'ZUGFeRD files', link: '/abap-pdf/zugferd' },
+      { text: 'Tagged PDF', link: '/abap-pdf/tagged-pdf' },
     ],
   },
   {
