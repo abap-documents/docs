@@ -4,7 +4,7 @@ title: abap-docx
 
 # Overview
 
-abap-docx fills a Word template with the data of an ABAP structure or object and returns the finished document as bytes - in plain ABAP, without Office, OLE or a cloud service.
+abap-docx fills a Word template with the data of an ABAP structure or object, creates a Word document without a template, and reads the text and tables of a document - in plain ABAP, without Office, OLE or a cloud service.
 
 A letter, a contract or a certificate is written in Word by whoever owns its wording.
 The template holds placeholders such as `{NAME}`; the system fills them in.
@@ -59,8 +59,8 @@ DATA(lv_docx) = zcl_order_letter=>letter( lv_template ).
 
 ## Trying it without a Word file
 
-The unit tests of abap-docx do not read files: they build each template in code, as a ZIP of the three parts every DOCX has.
-The class below does the same, so that the examples of this chapter run as they are.
+A unit test cannot read a file of the library, so the unit tests of abap-docx hold their templates as bytes or build them in code, as a ZIP of the three parts every DOCX has.
+The class below builds them in code, so that the examples of this chapter run as they are.
 It stands in for a template written in Word; the `body` is the WordprocessingML of the paragraphs.
 
 ```abap
@@ -127,16 +127,22 @@ DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/docu
 
 The placeholder is replaced and the second paragraph is unchanged.
 
+A template can also be built with the classes themselves - see [Creating a document without a template](./without-template).
+The class `zabaputil_cl_util_docx_demo` of the library does that for a delivery note: `template( )` builds it, `data( )` gives made-up data for it, and `document( )` returns the filled DOCX - save its bytes as a `.docx` file to see a result without a Word file.
+
 ## In this chapter
 
 | Task | Where |
 | --- | --- |
 | Fill a template: values and their formats | [Filling a template](./filling) |
 | Repeat a table row, a paragraph or a block per row of a table; keep or remove a part by a condition | [Repeats and conditions](./repeats-conditions) |
-| Write the template so that every placeholder is found | [Writing a template in Word](./writing-templates) |
+| Replace a picture of the template by an image from the data | [Images in a template](./images) |
+| Write the template so that every placeholder is found; list the placeholders it uses | [Writing a template in Word](./writing-templates) |
+| Build a document in code: headings, paragraphs, tables, lists, images, header and footer | [Creating a document without a template](./without-template) |
+| Read the text, the tables and the properties of a document | [Reading a document](./reading) |
 | What abap-docx does not do | [What is not supported](./not-supported) |
 
-The public methods with their full signatures are in the [reference of `zabaputil_cl_util_docx`](/reference/abap-docx/zabaputil_cl_util_docx).
+The public methods with their full signatures are in the [reference of `zabaputil_cl_util_docx`](/reference/abap-docx/zabaputil_cl_util_docx): `fill( )`, `fill_with_log( )`, `create( )`, `read( )` and `set_properties( )`.
 abap-docx is installed with abapGit like every library of the family - see [Installation](/get-started/).
 `main` runs on ABAP Cloud and on Standard ABAP from 7.50 on; see [Releases](/get-started/releases) for the branch `702`.
 
