@@ -62,7 +62,7 @@ feeds it a page it must refuse.
 
 - [x] **1.1 `test`: the sidebar against the pages.** Every entry of the sidebar has a page,
   every page is in the sidebar, the label of an entry is the first heading of its page.
-- [ ] **1.2 `check:examples`.** Extracts every fenced ABAP block that is a whole class into a
+- [x] **1.2 `check:examples`.** Extracts every fenced ABAP block that is a whole class into a
   folder and lints it with abaplint against the libraries under `.deps/`: it parses, and every
   class, method and parameter it names exists. A method body is wrapped into a class first.
   *Done when:* an example that names a method that does not exist fails the check.

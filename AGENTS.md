@@ -58,6 +58,7 @@ npm run check         # every check below - green before a change is merged
 | Check | Decides |
 | --- | --- |
 | `test` | The sidebar against the pages (`scripts/check-sidebar.mjs`): every entry has its page, every page is in the sidebar, the text of an entry is the first heading of its page. Then the tests of all checks (`node --test`) |
+| `check:examples` | Every fenced ABAP block (`scripts/check-examples.mjs`) that is a whole class, a whole interface or a method body is linted by abaplint against the libraries at their pins (Standard ABAP 7.50 syntax): it parses, and every class, method, parameter and type it names exists. A method body is wrapped into the method `run` of a class first. A block with `<!-- fragment: why -->` right above its fence is skipped |
 | `docs:build` | The site builds |
 
 ## Decisions
@@ -71,3 +72,10 @@ Where a task left a choice open, this is what was taken.
 - **`npm test` is check 1.1 and the tests of the checks**: it runs the sidebar check on the
   site, then `node --test` over `test/*.test.mjs`, where every check is fed pages it must
   refuse. The home page (`layout: home`) is the one page without a sidebar entry.
+- **Examples are linted with `@abaplint/core` in one process**: the libraries are parsed once,
+  the examples of a page are added, checked and removed again, so two pages may use the same
+  class name. The rules are `parser_error`, `check_syntax`, `unknown_types`,
+  `implement_methods` and `method_implemented_twice`; standard classes of SAP are not checked
+  (the error namespace is that of the customer, `Z`, `Y`, local names).
+- **The marker of a fragment** is the HTML comment `<!-- fragment: why -->` on the line right
+  above the fence; it does not show on the page.
