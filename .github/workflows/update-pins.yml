@@ -1,0 +1,49 @@
+name: update-pins
+
+# Once a day: moves the pins of .github/upstream.json to the newest commit of
+# each library's main, regenerates the reference and opens (or updates) one
+# pull request when something changed. The pages are not changed - whoever
+# reviews the pull request reads what moved and corrects them.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'   # every day at 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-pins
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'abap-documents/docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-pins.mjs "$RUNNER_TEMP/pins.md"
+      - run: npm run deps
+      - run: npm run generate:reference
+      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          branch: update-pins
+          delete-branch: true
+          commit-message: Move the pins to the newest commit of each library
+          title: Move the pins to the newest commit of each library
+          body-path: ${{ runner.temp }}/pins.md
+          add-paths: |
+            .github/upstream.json
+            docs/reference/**
