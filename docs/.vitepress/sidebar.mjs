@@ -32,6 +32,7 @@ export const sidebar = [
       { text: 'PDF/A and attachments', link: '/abap-pdf/pdfa-attachments' },
       { text: 'ZUGFeRD files', link: '/abap-pdf/zugferd' },
       { text: 'Tagged PDF', link: '/abap-pdf/tagged-pdf' },
+      { text: 'Signatures and password protection', link: '/abap-pdf/signatures-passwords' },
     ],
   },
   {
