@@ -151,8 +151,7 @@ describes - not before.
   to a name the data has no component for.
 - [x] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
   repeat, what is kept and what is removed.
-- [ ] **6.4 Images in a template.**
-  *Not built yet* at the pin of abap-docx (images are tasks 4.1 and 4.2 of abap-docx) - not written.
+- [x] **6.4 Images in a template.**
 - [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
   a template uses.
   *Written in part:* the page says what to watch for; listing the placeholders waits for
