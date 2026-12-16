@@ -97,7 +97,7 @@ running the example.
 - [x] **3.3 Printing** - `print( )`, what comes back, a form in several languages.
 - [x] **3.4 The editor** - what it is, where it runs, import and export of a class.
 - [x] **3.5 Texts** - wrapping, alignment, markup, placeholders and their formats.
-- [ ] **3.6 Tables** - columns, sums, page breaks, carry-over, header rows.
+- [x] **3.6 Tables** - columns, sums, page breaks, carry-over, header rows.
 - [ ] **3.7 Headers, footers and page numbers.**
 - [ ] **3.8 Images and fonts** - PNG, JPEG, SVG; standard fonts and embedded TrueType fonts.
 - [ ] **3.9 Barcodes** - Code 128, GS1-128, EAN-13, QR, Data Matrix; quiet zones.
