@@ -64,13 +64,15 @@ MINIMUM and BASIC WL are no full invoice - their XML is data beside the document
 
 ## Where the XML comes from
 
-abap-pdf attaches the XML; it does not write it. [abap-einvoice](/abap-einvoice/) writes an invoice as CII XML. At the commit this site documents, its `zabaputil_cl_util_einv=>write( )` writes the profiles `EN 16931` and `XRECHNUNG` in CII (and UBL, which ZUGFeRD does not embed). The ZUGFeRD profiles MINIMUM, BASIC WL, BASIC and EXTENDED are not written by it yet - `write( )` raises for them.
-
-So these are the pairs that fit:
+abap-pdf attaches the XML; it does not write it. [abap-einvoice](/abap-einvoice/) writes an invoice as CII XML. At the commit this site documents, its `zabaputil_cl_util_einv=>write( )` writes all six profiles in CII; MINIMUM, BASIC WL and BASIC leave out what their schema has no place for - see [Creating](/abap-einvoice/creating). The `profile` of `write( )` and the `level` of `attach_invoice( )` are the same text, so every pair fits:
 
 | abap-einvoice `profile` (syntax `CII`) | abap-pdf `level` |
 | --- | --- |
+| `MINIMUM` | `MINIMUM` |
+| `BASIC WL` | `BASIC WL` |
+| `BASIC` | `BASIC` |
 | `EN 16931` | `EN 16931` |
+| `EXTENDED` | `EXTENDED` |
 | `XRECHNUNG` | `XRECHNUNG` |
 
 The two libraries are installed separately and do not know each other; your code passes the XML from one to the other:
@@ -143,7 +145,7 @@ As the library's `AGENTS.md` says:
 - **The factur-x reference library** extracts the XML from a file of `attach_invoice( )`, finds it valid against its XSD, and reads the level from the XMP; qpdf reads the file.
 - **Mustang**, in the library's workflow `pdf_validate.yaml`, validates a file as a whole: a **MINIMUM** invoice attached to the PDF/A form of that workflow is valid - PDF/A-3b, the XMP of Factur-X, the XML against its schema and the rules of its profile.
 
-That is one file of one level, valid for Mustang. abap-einvoice checks its own XML with the KoSIT validator and Mustang, without a PDF; a file made of both libraries together is not in a workflow of either. Nothing here says that an invoice meets the law or is accepted by its recipient - give your files to a validator and to the people who receive them. See [Testing](/get-started/testing).
+That is one file of one level, valid for Mustang. abap-einvoice checks the two libraries together in its workflow `zugferd_pdf`: with abap-pdf at the commit this site describes, it prints a sample invoice of every profile as a PDF/A-3b with the XML attached by `attach_invoice( )`, and Mustang has to accept each file and reject one broken on purpose - valid for Mustang. Nothing here says that an invoice meets the law or is accepted by its recipient - give your files to a validator and to the people who receive them. See [Testing](/get-started/testing).
 
 ## What is not supported
 
