@@ -8,6 +8,8 @@ export default defineConfig({
   base: '/docs/',
   cleanUrls: false,
   lastUpdated: false,
+  // the Markdown copies of generate:llms are files to download, not pages
+  srcExclude: ['public/**'],
   themeConfig: {
     nav: [
       { text: 'Get started', link: '/get-started/' },
