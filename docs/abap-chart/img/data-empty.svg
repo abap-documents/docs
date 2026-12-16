@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Orders per month</title>
+<desc>Bar chart without data.</desc>
+<rect x="0" y="0" width="400" height="200" fill="#FFFFFF"/>
+<text x="200" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Orders per month</text>
+<text x="200" y="114.6" font-size="12" text-anchor="middle" fill="#444444">No data</text>
+</svg>

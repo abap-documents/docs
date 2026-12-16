@@ -78,6 +78,7 @@ export const sidebar = [
     collapsed: true,
     items: [
       { text: 'Overview', link: '/abap-chart/' },
+      { text: 'The data', link: '/abap-chart/data' },
     ],
   },
   {
