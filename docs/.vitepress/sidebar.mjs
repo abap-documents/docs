@@ -35,6 +35,7 @@ export const sidebar = [
       { text: 'Signatures and password protection', link: '/abap-pdf/signatures-passwords' },
       { text: 'Right-to-left languages', link: '/abap-pdf/right-to-left' },
       { text: 'A page of an existing PDF', link: '/abap-pdf/existing-pdf' },
+      { text: 'The start from an Adobe form', link: '/abap-pdf/adobe-forms' },
     ],
   },
   {
