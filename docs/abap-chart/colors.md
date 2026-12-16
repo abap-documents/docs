@@ -15,9 +15,9 @@ Every series gets a color from a palette - the default one, a palette of your ow
 | 7 | `#999933` olive | SRON "muted" |
 | 8 | `#AA4499` purple | SRON "muted" |
 
-The colors are those of the qualitative schemes of the SRON technical note on color schemes for data (SRON/EPS/TN/09-002). The first three stay apart for the common forms of color blindness and in grayscale print - one dark, one light, one in between; a unit test of the library keeps their gray values 50 or more apart. From the fourth series on the colors stay apart for color-blind readers, but not necessarily in grayscale; a line chart adds the shape of its markers.
+The colors are those of the qualitative schemes of the SRON technical note on color schemes for data (SRON/EPS/TN/09-002). The first three stay apart for the common forms of color blindness and in grayscale print - one dark, one light, one in between; a unit test of the library keeps their gray values 50 or more apart. From the fourth series on the colors stay apart for color-blind readers, but not necessarily in grayscale; line, area and scatter charts add the shape of their markers.
 
-A pie takes the palette by category, so its slices show the palette in its order:
+A pie or a donut takes the palette by category, so its slices show the palette in its order:
 
 <!-- picture: img/palette.svg from lv_svg -->
 ```abap
@@ -90,15 +90,17 @@ Title, labels, axes and grid have fixed colors; the palette does not change them
 | What | Color |
 | --- | --- |
 | Background | `#FFFFFF` |
-| Title | `#222222` |
+| Title, the total in a donut | `#222222` |
 | Labels, legend, axis titles | `#444444` |
 | Axis line and the line at zero | `#666666` |
 | Grid lines | `#DDDDDD` |
 
-A percentage inside a pie slice is white (`#FFFFFF`) or dark (`#222222`), whichever has the higher contrast on the slice by WCAG 2.
+A percentage inside a slice of a pie or a donut is white (`#FFFFFF`) or dark (`#222222`), whichever has the higher contrast on the slice by WCAG 2.
 
 They are the constants `zabaputil_cl_util_chart_color=>ink`; `zabaputil_cl_util_chart_color=>palette( )` returns the default palette.
 
 ## No transparency, no gradients
 
 A chart is drawn in solid colors: no transparency, no dashes, no gradients. abap-pdf and print would lose them.
+
+An area is therefore filled in a lighter tint of its series color instead of the color made transparent: `zabaputil_cl_util_chart_color=>tint( )` mixes a color with white, 60 % white by default, so `#004488` becomes `#99B4CF`. Where two areas of a chart that is not stacked overlap, the later one covers the earlier one - see [An area chart](./area-donut-scatter#an-area-chart).
