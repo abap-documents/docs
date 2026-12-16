@@ -47,7 +47,7 @@ without further questions.
   address is in README and in the description of the repository.
   *Open, for the owner:* turn Pages on in the settings (source: GitHub Actions) and put the
   address into the description of the repository - neither can be done from a pull request.
-- [ ] **0.3 The pins.** `.github/upstream.json` names every library with its repository and a
+- [x] **0.3 The pins.** `.github/upstream.json` names every library with its repository and a
   commit. `scripts/upstream.mjs` checks them out under `.deps/` (ignored by git). Everything
   that reads a library reads it from there.
   *Done when:* the script checks out abap-pdf at its pin, and a second run does nothing.

@@ -5,6 +5,7 @@
   "description": "The documentation of the libraries of abap-documents",
   "license": "MIT",
   "scripts": {
+    "deps": "node scripts/upstream.mjs",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
