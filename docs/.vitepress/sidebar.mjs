@@ -55,7 +55,7 @@ export const sidebar = [
     text: 'abap-docx',
     collapsed: true,
     items: [
-      { text: 'abap-docx', link: '/abap-docx/' },
+      { text: 'Overview', link: '/abap-docx/' },
     ],
   },
   {

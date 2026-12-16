@@ -140,7 +140,7 @@ what it describes - not before.
 Each page is written when [abap-docx](https://github.com/abap-documents/abap-docx) has what it
 describes - not before.
 
-- [ ] **6.1 Overview** - what the library does and the shortest template that is filled.
+- [x] **6.1 Overview** - what the library does and the shortest template that is filled.
 - [ ] **6.2 Filling a template** - `fill( )`, the placeholders and their formats, what happens
   to a name the data has no component for.
 - [ ] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
