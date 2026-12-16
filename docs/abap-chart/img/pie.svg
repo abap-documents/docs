@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Orders per channel</title>
+<desc>Pie chart: 5 categories from Web shop to Trade fairs, 1 series (ORDERS), values from 75 to 4210.</desc>
+<rect x="0" y="0" width="640" height="400" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Orders per channel</text>
+<rect x="38.94" y="375.8" width="10" height="10" fill="#004488"/>
+<text x="54.94" y="385.11" font-size="12" fill="#444444">Web shop (48 %)</text>
+<rect x="165.64" y="375.8" width="10" height="10" fill="#DDAA33"/>
+<text x="181.64" y="385.11" font-size="12" fill="#444444">Field sales (27 %)</text>
+<rect x="295.66" y="375.8" width="10" height="10" fill="#BB5566"/>
+<text x="311.66" y="385.11" font-size="12" fill="#444444">Phone (13 %)</text>
+<rect x="403.03" y="375.8" width="10" height="10" fill="#88CCEE"/>
+<text x="419.03" y="385.11" font-size="12" fill="#444444">EDI (11 %)</text>
+<rect x="495.71" y="375.8" width="10" height="10" fill="#117733"/>
+<text x="511.71" y="385.11" font-size="12" fill="#444444">Trade fairs (1 %)</text>
+<path d="M 320 202.4 L 320 45.4 A 157 157 0 0 1 339.9 358.13 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 202.4 L 339.9 358.13 A 157 157 0 0 1 163 201.42 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 202.4 L 163 201.42 A 157 157 0 0 1 214.01 86.58 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 202.4 L 214.01 86.58 A 157 157 0 0 1 311.57 45.63 Z" fill="#88CCEE" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 202.4 L 311.57 45.63 A 157 157 0 0 1 320 45.4 Z" fill="#117733" stroke="#FFFFFF" stroke-width="1"/>
+<text x="421.84" y="200.23" font-size="12" text-anchor="middle" fill="#FFFFFF">48 %</text>
+<text x="252.33" y="283.09" font-size="12" text-anchor="middle" fill="#222222">27 %</text>
+<text x="226.74" y="165.28" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+<text x="280.5" y="112.61" font-size="12" text-anchor="middle" fill="#222222">11 %</text>
+</svg>

@@ -80,6 +80,7 @@ export const sidebar = [
       { text: 'Overview', link: '/abap-chart/' },
       { text: 'The data', link: '/abap-chart/data' },
       { text: 'Bar charts', link: '/abap-chart/bar-charts' },
+      { text: 'Line and pie charts', link: '/abap-chart/line-pie-charts' },
     ],
   },
   {

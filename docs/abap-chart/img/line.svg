@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Pallets in stock</title>
+<desc>Line chart: 6 categories from W01 to W06, 3 series (Warehouse Hamburg, Warehouse Leipzig, Warehouse Cologne), values from 150 to 495.</desc>
+<rect x="0" y="0" width="640" height="400" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Pallets in stock</text>
+<line x1="99.94" y1="380.8" x2="119.94" y2="380.8" stroke="#004488" stroke-width="2"/>
+<path d="M 105.94 380.8 A 4 4 0 0 1 113.94 380.8 A 4 4 0 0 1 105.94 380.8 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<text x="125.94" y="385.11" font-size="12" fill="#444444">Warehouse Hamburg</text>
+<line x1="257.97" y1="380.8" x2="277.97" y2="380.8" stroke="#DDAA33" stroke-width="2"/>
+<path d="M 264.57 377.4 L 271.37 377.4 L 271.37 384.2 L 264.57 384.2 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<text x="283.97" y="385.11" font-size="12" fill="#444444">Warehouse Leipzig</text>
+<line x1="404.68" y1="380.8" x2="424.68" y2="380.8" stroke="#BB5566" stroke-width="2"/>
+<path d="M 414.68 376.2 L 418.68 384.2 L 410.68 384.2 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<text x="430.68" y="385.11" font-size="12" fill="#444444">Warehouse Cologne</text>
+<text x="333" y="357.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Calendar week</text>
+<line x1="38.02" y1="269.57" x2="628" y2="269.57" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="38.02" y1="213.55" x2="628" y2="213.55" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="38.02" y1="157.54" x2="628" y2="157.54" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="38.02" y1="101.52" x2="628" y2="101.52" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="38.02" y1="45.51" x2="628" y2="45.51" stroke="#DDDDDD" stroke-width="1"/>
+<text x="32.02" y="329.89" font-size="12" text-anchor="end" fill="#444444">0</text>
+<text x="32.02" y="273.88" font-size="12" text-anchor="end" fill="#444444">100</text>
+<text x="32.02" y="217.86" font-size="12" text-anchor="end" fill="#444444">200</text>
+<text x="32.02" y="161.85" font-size="12" text-anchor="end" fill="#444444">300</text>
+<text x="32.02" y="105.83" font-size="12" text-anchor="end" fill="#444444">400</text>
+<text x="32.02" y="49.82" font-size="12" text-anchor="end" fill="#444444">500</text>
+<text x="87.18" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W01</text>
+<text x="185.51" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W02</text>
+<text x="283.84" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W03</text>
+<text x="382.17" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W04</text>
+<text x="480.5" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W05</text>
+<text x="578.83" y="340.2" font-size="12" text-anchor="middle" fill="#444444">W06</text>
+<line x1="38.02" y1="325.58" x2="628" y2="325.58" stroke="#666666" stroke-width="1"/>
+<path d="M 87.18 90.32 L 185.51 107.12 L 283.84 70.71 L 382.17 62.31 L 480.5 84.72 L 578.83 48.31" fill="none" stroke="#004488" stroke-width="2"/>
+<path d="M 87.18 151.94 L 185.51 137.93 L 283.84 157.54 L 382.17 168.74 L 480.5 129.53 L 578.83 121.13" fill="none" stroke="#DDAA33" stroke-width="2"/>
+<path d="M 87.18 241.56 L 185.51 224.76 L 283.84 191.15 L 382.17 179.94 L 480.5 151.94 L 578.83 160.34" fill="none" stroke="#BB5566" stroke-width="2"/>
+<path d="M 83.18 90.32 A 4 4 0 0 1 91.18 90.32 A 4 4 0 0 1 83.18 90.32 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 181.51 107.12 A 4 4 0 0 1 189.51 107.12 A 4 4 0 0 1 181.51 107.12 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 279.84 70.71 A 4 4 0 0 1 287.84 70.71 A 4 4 0 0 1 279.84 70.71 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 378.17 62.31 A 4 4 0 0 1 386.17 62.31 A 4 4 0 0 1 378.17 62.31 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 476.5 84.72 A 4 4 0 0 1 484.5 84.72 A 4 4 0 0 1 476.5 84.72 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 574.83 48.31 A 4 4 0 0 1 582.83 48.31 A 4 4 0 0 1 574.83 48.31 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 83.78 148.54 L 90.58 148.54 L 90.58 155.34 L 83.78 155.34 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 182.11 134.53 L 188.91 134.53 L 188.91 141.33 L 182.11 141.33 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 280.44 154.14 L 287.24 154.14 L 287.24 160.94 L 280.44 160.94 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 378.77 165.34 L 385.57 165.34 L 385.57 172.14 L 378.77 172.14 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 477.1 126.13 L 483.9 126.13 L 483.9 132.93 L 477.1 132.93 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 575.43 117.73 L 582.23 117.73 L 582.23 124.53 L 575.43 124.53 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 87.18 236.96 L 91.18 244.96 L 83.18 244.96 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 185.51 220.16 L 189.51 228.16 L 181.51 228.16 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 283.84 186.55 L 287.84 194.55 L 279.84 194.55 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 382.17 175.34 L 386.17 183.34 L 378.17 183.34 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 480.5 147.34 L 484.5 155.34 L 476.5 155.34 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 578.83 155.74 L 582.83 163.74 L 574.83 163.74 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+</svg>
