@@ -66,7 +66,7 @@ export const sidebar = [
     text: 'abap-label',
     collapsed: true,
     items: [
-      { text: 'abap-label', link: '/abap-label/' },
+      { text: 'Overview', link: '/abap-label/' },
     ],
   },
   {

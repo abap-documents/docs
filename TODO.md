@@ -159,7 +159,7 @@ describes - not before.
 Each page is written when [abap-label](https://github.com/abap-documents/abap-label) has what
 it describes - not before.
 
-- [ ] **7.1 Overview** - what a label printer takes instead of a PDF, and the shortest label.
+- [x] **7.1 Overview** - what a label printer takes instead of a PDF, and the shortest label.
 - [ ] **7.2 Building a label** - size and resolution, millimeters and dots, text, boxes and
   lines.
 - [ ] **7.3 Barcodes** - the types, module width and height, GS1 data.

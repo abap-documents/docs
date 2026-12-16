@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="30mm" viewBox="0 0 480 240">
+<rect width="480" height="240" fill="#fff"/>
+<text transform="translate(32,32)" y="32" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="40" xml:space="preserve">ACME GmbH</text>
+<path transform="translate(32,104)" d="M0 0h4v96h-4zM6 0h2v96h-2zM12 0h2v96h-2zM22 0h2v96h-2zM26 0h2v96h-2zM34 0h4v96h-4zM44 0h2v96h-2zM52 0h2v96h-2zM60 0h4v96h-4zM66 0h2v96h-2zM70 0h6v96h-6zM78 0h4v96h-4zM88 0h2v96h-2zM96 0h4v96h-4zM102 0h2v96h-2zM110 0h2v96h-2zM116 0h4v96h-4zM122 0h6v96h-6zM132 0h2v96h-2zM136 0h6v96h-6zM144 0h8v96h-8zM154 0h2v96h-2zM162 0h6v96h-6zM170 0h4v96h-4zM176 0h4v96h-4zM186 0h2v96h-2zM192 0h2v96h-2zM198 0h4v96h-4zM204 0h6v96h-6zM214 0h2v96h-2zM220 0h4v96h-4zM230 0h6v96h-6zM238 0h2v96h-2zM242 0h4v96h-4z" fill="#000"/>
+</svg>
