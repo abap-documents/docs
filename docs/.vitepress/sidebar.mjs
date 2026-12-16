@@ -1,0 +1,62 @@
+// The sidebar of the site: one group per chapter of README.md.
+// The checks and generate:llms read it from here - a page that is not
+// listed is not part of the site.
+
+export const sidebar = [
+  {
+    text: 'Get started',
+    collapsed: false,
+    items: [
+      { text: 'Get started', link: '/get-started/' },
+    ],
+  },
+  {
+    text: 'abap-pdf',
+    collapsed: true,
+    items: [
+      { text: 'abap-pdf', link: '/abap-pdf/' },
+    ],
+  },
+  {
+    text: 'abap-einvoice',
+    collapsed: true,
+    items: [
+      { text: 'abap-einvoice', link: '/abap-einvoice/' },
+    ],
+  },
+  {
+    text: 'abap-docx',
+    collapsed: true,
+    items: [
+      { text: 'abap-docx', link: '/abap-docx/' },
+    ],
+  },
+  {
+    text: 'abap-label',
+    collapsed: true,
+    items: [
+      { text: 'abap-label', link: '/abap-label/' },
+    ],
+  },
+  {
+    text: 'abap-chart',
+    collapsed: true,
+    items: [
+      { text: 'abap-chart', link: '/abap-chart/' },
+    ],
+  },
+  {
+    text: 'Samples',
+    collapsed: true,
+    items: [
+      { text: 'Samples', link: '/samples/' },
+    ],
+  },
+  {
+    text: 'Reference',
+    collapsed: true,
+    items: [
+      { text: 'Reference', link: '/reference/' },
+    ],
+  },
+];

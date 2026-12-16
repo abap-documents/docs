@@ -35,7 +35,7 @@ without further questions.
 
 ## 0 - The site
 
-- [ ] **0.1 VitePress.** `package.json` (`docs:dev`, `docs:build`, `docs:preview`, `check`),
+- [x] **0.1 VitePress.** `package.json` (`docs:dev`, `docs:build`, `docs:preview`, `check`),
   `.nvmrc`, `.gitignore`, `docs/.vitepress/config.mjs` with the title, the nav and a sidebar of
   the chapters of README, `docs/index.md` as the home page (`layout: home`). The default theme
   with one brand colour and nothing else.
