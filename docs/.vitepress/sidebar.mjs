@@ -73,6 +73,7 @@ export const sidebar = [
       { text: 'Building a label', link: '/abap-label/building' },
       { text: 'Fonts and text blocks', link: '/abap-label/fonts' },
       { text: 'Barcodes', link: '/abap-label/barcodes' },
+      { text: 'Images', link: '/abap-label/images' },
       { text: 'The preview', link: '/abap-label/preview' },
       { text: 'What is not supported', link: '/abap-label/not-supported' },
     ],
