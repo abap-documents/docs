@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Costs of ACME GmbH by kind</title>
+<desc>Donut chart: 5 categories from Personnel to Other, 1 series (EUR thousand), values from 670 to 4.200.</desc>
+<rect x="0" y="0" width="640" height="400" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Costs of ACME GmbH by kind</text>
+<rect x="55.61" y="375.8" width="10" height="10" fill="#004488"/>
+<text x="71.61" y="385.11" font-size="12" fill="#444444">Personnel (41 %)</text>
+<rect x="182.31" y="375.8" width="10" height="10" fill="#DDAA33"/>
+<text x="198.31" y="385.11" font-size="12" fill="#444444">Material (30 %)</text>
+<rect x="297.66" y="375.8" width="10" height="10" fill="#BB5566"/>
+<text x="313.66" y="385.11" font-size="12" fill="#444444">Energy (12 %)</text>
+<rect x="408.35" y="375.8" width="10" height="10" fill="#88CCEE"/>
+<text x="424.35" y="385.11" font-size="12" fill="#444444">Rent (10 %)</text>
+<rect x="506.37" y="375.8" width="10" height="10" fill="#117733"/>
+<text x="522.37" y="385.11" font-size="12" fill="#444444">Other (7 %)</text>
+<path d="M 320 45.4 A 157 157 0 0 1 402.65 335.88 L 365.46 275.82 A 86.35 86.35 0 0 0 320 116.05 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 402.65 335.88 A 157 157 0 0 1 166.63 235.99 L 235.65 220.87 A 86.35 86.35 0 0 0 365.46 275.82 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 166.63 235.99 A 157 157 0 0 1 186.52 119.75 L 246.58 156.94 A 86.35 86.35 0 0 0 235.65 220.87 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 186.52 119.75 A 157 157 0 0 1 257.03 58.58 L 285.36 123.3 A 86.35 86.35 0 0 0 246.58 156.94 Z" fill="#88CCEE" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 257.03 58.58 A 157 157 0 0 1 320 45.4 L 320 116.05 A 86.35 86.35 0 0 0 285.36 123.3 Z" fill="#117733" stroke="#FFFFFF" stroke-width="1"/>
+<text x="437.03" y="173.41" font-size="12" text-anchor="middle" fill="#FFFFFF">41 %</text>
+<text x="272.57" y="318.76" font-size="12" text-anchor="middle" fill="#222222">30 %</text>
+<text x="200.07" y="186.19" font-size="12" text-anchor="middle" fill="#FFFFFF">12 %</text>
+<text x="240.27" y="114.8" font-size="12" text-anchor="middle" fill="#222222">10 %</text>
+<text x="295.07" y="87.61" font-size="12" text-anchor="middle" fill="#FFFFFF">7 %</text>
+<text x="320" y="216.02" font-size="12" text-anchor="middle" fill="#444444">EUR thousand</text>
+<text x="320" y="199.4" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">10.200</text>
+</svg>

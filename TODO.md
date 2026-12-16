@@ -184,6 +184,8 @@ it describes - not before. Every example has a picture of its chart, made by run
 - [x] **8.2 The data** - an internal table, the category, one series per value component.
 - [x] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
 - [x] **8.4 Line and pie charts.**
+- [x] **8.9 Area, donut and scatter charts** - area (filled and stacked), donut (hole, total),
+  scatter (a number as category, two value axes); added when abap-chart built them.
 - [x] **8.5 Titles, axes, legend and number formats.**
 - [x] **8.6 Colors** - the default palette and a palette of one's own.
 - [x] **8.7 A chart in a PDF** - with abap-pdf.
