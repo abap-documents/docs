@@ -33,6 +33,34 @@ export function config(rules) {
   return new abaplint.Config(JSON.stringify(conf));
 }
 
+// The roots of the class-based exceptions, which the libraries' exception
+// classes inherit from: without them abaplint cannot resolve such a class
+// in a RAISING clause of an example. Only what an example may call.
+const STUBS = {
+  cx_root: `CLASS cx_root DEFINITION PUBLIC ABSTRACT CREATE PUBLIC.
+  PUBLIC SECTION.
+    DATA previous TYPE REF TO cx_root READ-ONLY.
+    DATA textid TYPE c LENGTH 32.
+    METHODS constructor IMPORTING textid LIKE textid OPTIONAL previous TYPE REF TO cx_root OPTIONAL.
+    METHODS get_text RETURNING VALUE(result) TYPE string.
+    METHODS get_longtext RETURNING VALUE(result) TYPE string.
+ENDCLASS.
+CLASS cx_root IMPLEMENTATION.
+  METHOD constructor.
+  ENDMETHOD.
+  METHOD get_text.
+  ENDMETHOD.
+  METHOD get_longtext.
+  ENDMETHOD.
+ENDCLASS.`,
+};
+for (const name of ['cx_static_check', 'cx_dynamic_check', 'cx_no_check']) {
+  STUBS[name] = `CLASS ${name} DEFINITION PUBLIC INHERITING FROM cx_root ABSTRACT CREATE PUBLIC.
+ENDCLASS.
+CLASS ${name} IMPLEMENTATION.
+ENDCLASS.`;
+}
+
 // A registry with every library's sources, parsed.
 export function libraryRegistry(rules = {}) {
   const pins = requireDeps(abapLibraries().map((pin) => pin.name));
@@ -42,6 +70,7 @@ export function libraryRegistry(rules = {}) {
       reg.addFile(new abaplint.MemoryFile(`/${pin.name}/${path.basename(file)}`, fs.readFileSync(file, 'utf8')));
     }
   }
+  for (const [name, source] of Object.entries(STUBS)) reg.addFile(new abaplint.MemoryFile(`/stubs/${name}.clas.abap`, source));
   reg.parse();
   return { reg, pins };
 }

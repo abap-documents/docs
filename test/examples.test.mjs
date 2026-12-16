@@ -37,3 +37,8 @@ test('skips a fragment, but only with a reason', () => {
   assert.deepEqual(checkExamples(page(fence('lo_pdf->nonsense( ).', '<!-- fragment: shows one call -->')), reg).errors, []);
   assert.match(checkExamples(page(fence('lo_pdf->nonsense( ).', '<!-- fragment: -->')), reg).errors.join('\n'), /has to say why/);
 });
+
+test('knows the exception classes of the libraries: a cx_no_check class is no RAISING in 7.50', () => {
+  const code = 'CLASS zcl_docs_raising DEFINITION PUBLIC.\n  PUBLIC SECTION.\n    METHODS run RAISING zabaputil_cx_util_pdf_error.\nENDCLASS.\nCLASS zcl_docs_raising IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.';
+  assert.match(checkExamples(page(fence(code)), reg).errors.join('\n'), /only subclasses of CX_STATIC_CHECK or CX_DYNAMIC_CHECK/);
+});
