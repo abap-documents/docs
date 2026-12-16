@@ -143,7 +143,7 @@ describes - not before.
 - [x] **6.1 Overview** - what the library does and the shortest template that is filled.
 - [x] **6.2 Filling a template** - `fill( )`, the placeholders and their formats, what happens
   to a name the data has no component for.
-- [ ] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
+- [x] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
   repeat, what is kept and what is removed.
 - [ ] **6.4 Images in a template.**
 - [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
