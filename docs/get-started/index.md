@@ -38,8 +38,10 @@ class of its own, which is part of its repository, so no other repository has to
 
 Two libraries can work together, and then both are installed:
 
-- a ZUGFeRD or Factur-X file is a PDF of abap-pdf with the XML of abap-einvoice attached;
-- a chart of abap-chart is an SVG picture that abap-pdf can draw.
+- a ZUGFeRD or Factur-X file is a PDF of abap-pdf with the XML of abap-einvoice attached - see
+  [ZUGFeRD files](/abap-pdf/zugferd);
+- a chart of abap-chart is an SVG picture that abap-pdf can draw - see
+  [A chart in a PDF](/abap-chart/chart-in-pdf).
 
 ## Update
 
