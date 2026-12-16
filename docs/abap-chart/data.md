@@ -4,7 +4,7 @@ A chart is drawn from any internal table with a structured row: one component is
 
 ## A table, a category, the series
 
-Each row of the table is one category - a bar group, a point of each line, a slice. The configuration names the component that holds the category in `category`, and one entry in `t_series` per value component:
+Each row of the table is one category - a bar group, a point of each line, a slice; in a scatter chart, the position of the points along the bottom. The configuration names the component that holds the category in `category`, and one entry in `t_series` per value component:
 
 <!-- picture: img/data-two-series.svg from lv_svg -->
 ```abap
@@ -48,6 +48,8 @@ The category is written as ABAP writes the component into a string template. A s
 
 Without `category`, the categories are the row numbers: `1`, `2`, `3` and so on.
 
+A scatter chart needs a number as category: it turns the text back into a number, so give a numeric component (or a text that holds a number) - see [A scatter chart](./area-donut-scatter#a-scatter-chart).
+
 ## An empty table
 
 A table without rows is no error: the chart has its background, its title and the words `No data` in the middle.
@@ -74,7 +76,7 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 
 ## Errors
 
-`svg( )` raises `zabaputil_cx_util_chart_error` before anything is drawn when the data cannot be read. The exception inherits from `cx_no_check`, so it needs no `RAISING` clause; catch it where a chart that cannot be drawn should not end the program.
+`svg( )` raises `zabaputil_cx_util_chart_error` and returns no SVG when the data cannot be read or cannot be drawn as the type asks. The exception inherits from `cx_no_check`, so it needs no `RAISING` clause; catch it where a chart that cannot be drawn should not end the program.
 
 | Raised when | Text of the exception |
 | --- | --- |
@@ -82,8 +84,9 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 | The rows have no component of the name in `category` | `Chart: the rows have no component ... for the category` |
 | The rows have no component of the name in `field` | `Chart: the rows have no component ... for a series` |
 | A value does not convert to a number | `Chart: the value of ... in row ... is no number: ...` |
-| `type` is not one of bar, line and pie | `Chart: the type ... is not built` |
-| A pie has a negative value | `Chart: a pie cannot show the negative value ...` |
+| `type` is not one of the six types of `zabaputil_cl_util_chart=>type` | `Chart: the type ... is not built` |
+| A pie or a donut has a negative value | `Chart: a pie cannot show the negative value ...` |
+| A category of a scatter chart is no number | `Chart: a scatter chart needs a number as category, not ...` |
 
 ## What the chart sees of the table
 
