@@ -172,7 +172,7 @@ it describes - not before.
 - [x] **7.6 Fonts and text blocks** - the bitmap fonts of the printer, how a size becomes their
   matrix, `text_block( )`; added when abap-label built them.
 - [x] **7.7 Images** - `image( )`, a monochrome bitmap from a BMP, how it is sent to the printer.
-- [ ] **7.8 Templates** - a label with placeholders, filled per label.
+- [x] **7.8 Templates** - a label with placeholders, filled per label.
 
 ## 8 - The chapter abap-chart
 
