@@ -31,6 +31,9 @@ What makes this possible is written into the code of `main`:
 - The downport is linted as 7.02, before it is pushed to `702`.
 - The unit tests run twice: on `main` and on the downported source.
 
+What a green run proves - and what it does not - is on
+[How the libraries are tested](./testing).
+
 ## Which commit this site describes
 
 Every chapter is written against one commit of its library's `main`, named in
