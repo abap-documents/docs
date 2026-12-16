@@ -43,9 +43,11 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 | `x_title` | The title of the category axis: centered below the category labels - for horizontal bars above the labels on the left |
 | `description` | Not drawn: the `<desc>` of the SVG, for screen readers |
 
+In a scatter chart, both axes are value axes: `x_title` stands below the one at the bottom, `y_title` above the one on the left.
+
 Every title stands horizontally; none is turned, so the title of the value axis is not written along it. A title that is too long for the width is shortened with `...`.
 
-Without `description`, the SVG gets one written from the data: the type, the number of categories with the first and the last, the series by label and the smallest and largest value in your number format - for example `Bar chart: 4 categories from Q1 to Q4, 1 series (ACME GmbH), values from 1200.5 to 1625.`
+Without `description`, the SVG gets one written from the data: the type, the number of categories with the first and the last, the series by label and the smallest and largest value in your number format - for example `Bar chart: 4 categories from Q1 to Q4, 1 series (ACME GmbH), values from 1200.5 to 1625.` A scatter chart counts its points instead: `Scatter chart: 7 points per series, ...`
 
 ## Size
 
@@ -53,7 +55,7 @@ Without `description`, the SVG gets one written from the data: the type, the num
 
 ## The axes
 
-- **The value axis** gets round ticks: 1, 2 or 5 times a power of ten (0, 10.000, 20.000, 30.000 in the example above). It takes fewer ticks until its labels fit, has a light grid line at every tick, and a darker line at zero. For bars and lines it always includes zero.
+- **The value axis** gets round ticks: 1, 2 or 5 times a power of ten (0, 10.000, 20.000, 30.000 in the example above). It takes fewer ticks until its labels fit, has a light grid line at every tick, and a darker line at zero. For bars, lines and areas it always includes zero; the two value axes of a scatter chart do not (see [A scatter chart](./area-donut-scatter#a-scatter-chart)).
 - **The category axis** has a label per category. Along the bottom, a label is written on one line; when that does not fit, every label is wrapped at blanks into two lines; then shortened with `...`; and when even that leaves too little room, only every n-th label is shown. On the left (horizontal bars) a label takes at most a third of the chart's width, on one or two lines.
 
 Labels never overlap and are never turned.
@@ -64,14 +66,14 @@ The legend stands below the plot: a swatch in the color of each series and its l
 
 | Chart | Legend |
 | --- | --- |
-| Bars, lines | With more than one series, unless `no_legend = abap_true` |
-| Pie | Always, an entry per slice with its share, unless `no_legend = abap_true` |
+| Bars, lines, areas, scatter | With more than one series, unless `no_legend = abap_true` |
+| Pie, donut | Always, an entry per slice with its share, unless `no_legend = abap_true` |
 
-A line chart shows a short line with the marker of the series instead of a square swatch.
+A line or an area chart shows a short line with the marker of the series instead of a square swatch; a scatter chart shows the marker alone.
 
 ## Number formats
 
-`format` (type `zabaputil_cl_util_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axis, the percentages of a pie (only its decimal separator) and the values in the description.
+`format` (type `zabaputil_cl_util_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axes, the total in a donut, the percentages of a pie or a donut (only its decimal separator) and the values in the description.
 
 | Component | Meaning | Empty |
 | --- | --- | --- |
