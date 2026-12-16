@@ -171,7 +171,7 @@ it describes - not before.
 Each page is written when [abap-chart](https://github.com/abap-documents/abap-chart) has what
 it describes - not before. Every example has a picture of its chart, made by running it.
 
-- [ ] **8.1 Overview** - what the library does and the shortest chart.
+- [x] **8.1 Overview** - what the library does and the shortest chart.
 - [ ] **8.2 The data** - an internal table, the category, one series per value component.
 - [ ] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
 - [ ] **8.4 Line and pie charts.**
