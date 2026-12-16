@@ -108,7 +108,7 @@ running the example.
 - [x] **3.14 Right-to-left languages.**
 - [x] **3.15 A page of an existing PDF** as a background or a letterhead.
 - [x] **3.16 The start from an Adobe form** - what is converted, what is left out.
-- [ ] **3.17 Without a form** - the document, the page and the layout called directly.
+- [x] **3.17 Without a form** - the document, the page and the layout called directly.
 
 *Done when (each):* the page is in the sidebar, its examples compile, and every method it names
 exists.
