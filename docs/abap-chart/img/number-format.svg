@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Return rate</title>
+<desc>Line chart: 4 categories from Jan to Apr, 1 series (Return rate), values from 1,8 % to 2,4 %.</desc>
+<rect x="0" y="0" width="640" height="260" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Return rate</text>
+<line x1="48.68" y1="168.76" x2="628" y2="168.76" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="48.68" y1="107.13" x2="628" y2="107.13" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="48.68" y1="45.51" x2="628" y2="45.51" stroke="#DDDDDD" stroke-width="1"/>
+<text x="42.68" y="234.69" font-size="12" text-anchor="end" fill="#444444">0,0 %</text>
+<text x="42.68" y="173.07" font-size="12" text-anchor="end" fill="#444444">1,0 %</text>
+<text x="42.68" y="111.44" font-size="12" text-anchor="end" fill="#444444">2,0 %</text>
+<text x="42.68" y="49.82" font-size="12" text-anchor="end" fill="#444444">3,0 %</text>
+<text x="121.1" y="245" font-size="12" text-anchor="middle" fill="#444444">Jan</text>
+<text x="265.93" y="245" font-size="12" text-anchor="middle" fill="#444444">Feb</text>
+<text x="410.76" y="245" font-size="12" text-anchor="middle" fill="#444444">Mar</text>
+<text x="555.59" y="245" font-size="12" text-anchor="middle" fill="#444444">Apr</text>
+<line x1="48.68" y1="230.38" x2="628" y2="230.38" stroke="#666666" stroke-width="1"/>
+<path d="M 121.1 82.48 L 265.93 97.89 L 410.76 119.46 L 555.59 110.21" fill="none" stroke="#004488" stroke-width="2"/>
+<path d="M 117.1 82.48 A 4 4 0 0 1 125.1 82.48 A 4 4 0 0 1 117.1 82.48 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 261.93 97.89 A 4 4 0 0 1 269.93 97.89 A 4 4 0 0 1 261.93 97.89 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 406.76 119.46 A 4 4 0 0 1 414.76 119.46 A 4 4 0 0 1 406.76 119.46 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 551.59 110.21 A 4 4 0 0 1 559.59 110.21 A 4 4 0 0 1 551.59 110.21 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Revenue per year</title>
+<desc>Revenue of ACME GmbH and Example AG from 2024 to 2026, both growing every year.</desc>
+<rect x="0" y="0" width="560" height="320" fill="#FFFFFF"/>
+<text x="280" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Revenue per year</text>
+<rect x="184.99" y="295.8" width="10" height="10" fill="#004488"/>
+<text x="200.99" y="305.11" font-size="12" fill="#444444">ACME GmbH</text>
+<rect x="291.66" y="295.8" width="10" height="10" fill="#DDAA33"/>
+<text x="307.66" y="305.11" font-size="12" fill="#444444">Example AG</text>
+<text x="12" y="49.82" font-size="12" font-weight="bold" fill="#444444">Revenue</text>
+<text x="316" y="277.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Fiscal year</text>
+<line x1="83.36" y1="185.69" x2="548" y2="185.69" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="83.36" y1="125.8" x2="548" y2="125.8" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="83.36" y1="65.91" x2="548" y2="65.91" stroke="#DDDDDD" stroke-width="1"/>
+<text x="77.36" y="249.89" font-size="12" text-anchor="end" fill="#444444">0 EUR</text>
+<text x="77.36" y="190" font-size="12" text-anchor="end" fill="#444444">10.000 EUR</text>
+<text x="77.36" y="130.11" font-size="12" text-anchor="end" fill="#444444">20.000 EUR</text>
+<text x="77.36" y="70.22" font-size="12" text-anchor="end" fill="#444444">30.000 EUR</text>
+<text x="160.8" y="260.2" font-size="12" text-anchor="middle" fill="#444444">2024</text>
+<text x="315.68" y="260.2" font-size="12" text-anchor="middle" fill="#444444">2025</text>
+<text x="470.56" y="260.2" font-size="12" text-anchor="middle" fill="#444444">2026</text>
+<rect x="99.35" y="136.28" width="60.95" height="109.3" fill="#004488"/>
+<rect x="161.3" y="171.32" width="60.95" height="74.27" fill="#DDAA33"/>
+<rect x="254.23" y="115.44" width="60.95" height="130.15" fill="#004488"/>
+<rect x="316.18" y="149.88" width="60.95" height="95.71" fill="#DDAA33"/>
+<rect x="409.11" y="99.38" width="60.95" height="146.2" fill="#004488"/>
+<rect x="471.06" y="131.67" width="60.95" height="113.92" fill="#DDAA33"/>
+<line x1="83.36" y1="245.58" x2="548" y2="245.58" stroke="#666666" stroke-width="1"/>
+</svg>
