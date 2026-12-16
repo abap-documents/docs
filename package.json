@@ -9,9 +9,11 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "check": "npm run docs:build"
+    "check": "npm test && npm run docs:build",
+    "test": "node scripts/check-sidebar.mjs && node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
+    "@abaplint/core": "^2.120.146",
     "vitepress": "1.6.4"
   }
 }

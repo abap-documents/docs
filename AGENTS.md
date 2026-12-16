@@ -57,6 +57,7 @@ npm run check         # every check below - green before a change is merged
 
 | Check | Decides |
 | --- | --- |
+| `test` | The sidebar against the pages (`scripts/check-sidebar.mjs`): every entry has its page, every page is in the sidebar, the text of an entry is the first heading of its page. Then the tests of all checks (`node --test`) |
 | `docs:build` | The site builds |
 
 ## Decisions
@@ -67,3 +68,6 @@ Where a task left a choice open, this is what was taken.
   so that the checks and generators read the same list the site shows.
 - **The pins are the commit of each library's `main`** at the time a chapter is written; a
   chapter is written against the checkout under `.deps/`, never against a branch.
+- **`npm test` is check 1.1 and the tests of the checks**: it runs the sidebar check on the
+  site, then `node --test` over `test/*.test.mjs`, where every check is fed pages it must
+  refuse. The home page (`layout: home`) is the one page without a sidebar entry.
