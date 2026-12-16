@@ -162,7 +162,7 @@ it describes - not before.
 - [x] **7.1 Overview** - what a label printer takes instead of a PDF, and the shortest label.
 - [x] **7.2 Building a label** - size and resolution, millimeters and dots, text, boxes and
   lines.
-- [ ] **7.3 Barcodes** - the types, module width and height, GS1 data.
+- [x] **7.3 Barcodes** - the types, module width and height, GS1 data.
 - [ ] **7.4 The preview** - `preview( )`, what it shows and what it does not.
 - [ ] **7.5 What is not supported** - sending the label to the printer is the caller's.
 
