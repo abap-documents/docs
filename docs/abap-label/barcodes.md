@@ -1,6 +1,6 @@
 # Barcodes
 
-After this page you can put Code 128, GS1-128, EAN-13, QR and Data Matrix symbols on a label, with the module width and height you need.
+After this page you can put Code 128, GS1-128, EAN-13, QR and Data Matrix symbols on a label, with the module width and height you need and the text of a linear code printed below or above its bars.
 
 <!-- picture: img/barcodes.svg from lv_svg -->
 ```abap
@@ -8,25 +8,23 @@ DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 100
                                                   height     = 70
                                                   resolution = 8 ).
 
-" an SSCC as GS1-128, its text below the bars as a text of its own
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-gs1_128
-                   x      = 4
-                   y      = 4
-                   height = 15
-                   data   = `(00)34012345000000001` ).
-lo_label->text( x      = 4
-                y      = 20
-                height = 3
-                text   = zabaputil_cl_util_label=>gs1_text( `(00)34012345000000001` ) ).
+" an SSCC as GS1-128, its text printed below the bars
+lo_label->barcode( type     = zabaputil_cl_util_label=>cs_barcode-gs1_128
+                   x        = 4
+                   y        = 4
+                   height   = 15
+                   data     = `(00)34012345000000001`
+                   readable = zabaputil_cl_util_label=>cs_readable-below ).
 
 lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-code128
                    x      = 4
                    y      = 28
                    data   = `ACME-4711` ).
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-ean13
-                   x      = 50
-                   y      = 28
-                   data   = `200123456789` ).
+lo_label->barcode( type     = zabaputil_cl_util_label=>cs_barcode-ean13
+                   x        = 50
+                   y        = 28
+                   data     = `200123456789`
+                   readable = zabaputil_cl_util_label=>cs_readable-below ).
 
 lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-qr
                    x      = 4
@@ -49,7 +47,7 @@ DATA(lv_zpl) = lo_label->render( ).
 DATA(lv_svg) = lo_label->preview( ).
 ```
 
-![A label of 100 by 70 millimeters with a GS1-128 barcode and its text (00)340123450000000017 below it, a Code 128 and an EAN-13 barcode side by side, a QR code and a smaller Data Matrix, and a Code 128 turned by 90 degrees at the right edge](./img/barcodes.svg)
+![A label of 100 by 70 millimeters with a GS1-128 barcode and its text (00)340123450000000017 below it, a Code 128 barcode and an EAN-13 barcode with its 13 digits below it side by side, a QR code and a smaller Data Matrix, and a Code 128 turned by 90 degrees at the right edge](./img/barcodes.svg)
 
 The printer encodes every barcode itself, with its own barcode commands. The preview draws the same symbol from its modules, computed in ABAP, so that both take the same room - see [The preview](./preview).
 
@@ -79,12 +77,14 @@ For Code 128 the library chooses the code sets itself - code set C for runs of d
 | `height` | The height of the bars of Code 128, GS1-128 and EAN-13, in millimeters; 10 mm by default |
 | `orientation` | One of the constants `cs_orientation`, normal by default - see [Building a label](./building#text) |
 | `ecc` | The error correction of a QR code |
+| `readable` | One of the constants `cs_readable`: `none` (the default), `below`, `above` - see [The interpretation line](#the-interpretation-line) |
+| `reverse` | `abap_true` prints the symbol in reverse - see [White on black](./building#white-on-black) |
 
 - **The module** defaults to 0.25 mm for the linear codes and to 0.5 mm for QR and Data Matrix. It is converted into dots and must be 1 dot at least; for every type but Data Matrix it must not be more than 10 dots. At 24 dots per millimeter the default module of a QR code is lowered to 10 dots.
 - **The size of a matrix code** follows from the module and the number of modules of the symbol; `height` does not apply. In the example the QR code has 25 by 25 modules of 4 dots, the Data Matrix 14 by 14.
 - **The width of a linear code** follows from the module and the data; a longer text gives a wider symbol.
 - **A QR code is printed upright only**: another orientation raises.
-- **No text is printed with the bars** and no quiet zone is added: put the text below a barcode as an element of its own, and leave free space around the symbol.
+- **No quiet zone** is added: leave free space around the symbol.
 
 ## GS1 data
 
@@ -94,13 +94,43 @@ GS1-128 takes the data as pairs of an application identifier in parentheses and 
 - An application identifier the library does not know raises.
 - FNC1 is written behind the start and behind every value of a variable length that is followed by another.
 
-For the SSCC of the example, the program has the start in code set C, FNC1 and the 18 digits with the check digit 7 added:
+For the SSCC of the example, the program has the font of its interpretation line, then the start in code set C, FNC1 and the 18 digits with the check digit 7 added:
 
 ```text
-^FO32,32^BY2^BCN,120,N,N,N,N^FD>;>800340123450000000017^FS
+^FO32,32^A0N,20,20^BY2^BCN,120,Y,N,N,N^FD>;>800340123450000000017^FS
 ```
 
-`zabaputil_cl_util_label=>gs1_text( )` returns the data as it is printed below the bars, with the check digits the barcode adds: `(00)34012345000000001` becomes `(00)340123450000000017`. Pass it to `text( )`, as the example does.
+`zabaputil_cl_util_label=>gs1_text( )` returns the data as it is printed below the bars, with the check digits the barcode adds: `(00)34012345000000001` becomes `(00)340123450000000017`. Pass it to `text( )` to place the text yourself, in a font and at a place of your choice:
+
+```abap
+DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 100
+                                                  height     = 30
+                                                  resolution = 8 ).
+lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-gs1_128
+                   x      = 4
+                   y      = 4
+                   height = 15
+                   data   = `(00)34012345000000001` ).
+lo_label->text( x      = 4
+                y      = 21
+                height = 3
+                text   = zabaputil_cl_util_label=>gs1_text( `(00)34012345000000001` ) ).
+```
+
+## The interpretation line
+
+`readable` has the printer print the text of a linear code - Code 128, GS1-128, EAN-13 - below or above its bars:
+
+| `readable` | The text |
+| --- | --- |
+| `cs_readable-none` | None; the default |
+| `cs_readable-below` | Below the bars |
+| `cs_readable-above` | Above the bars |
+
+- The printer prints the text in the scalable font, at the height of the constant `zabaputil_cl_util_label=>readable_height` - 2.5 mm, and 10 dots at least. The library writes that font (`^A0N,20,20` at 8 dots per millimeter) before the barcode, so that printer and preview agree on its size - see the program of the SSCC under [GS1 data](#gs1-data).
+- The text takes room of its own: below the bars it adds about the height of the text to the symbol, above them the bars move down by it. Leave that room on the label.
+- The preview draws the data, GS1 data in parentheses with its check digits, and the 13 digits of an EAN-13. Where exactly the printer puts the text is approximated - see [The preview](./preview).
+- A QR code or a Data Matrix with `readable` other than `none` raises: the printer prints a text with a linear code only.
 
 ## What is still open
 
@@ -108,3 +138,5 @@ The library names questions that only a printer can answer; the unit tests do no
 
 - A QR code gets the length of its data in bytes of UTF-8. Whether every printer counts the bytes so is to be checked on a printer.
 - A Data Matrix with characters above U+007F: the preview encodes them as Latin-1, the printer gets them in UTF-8. Whether the printer encodes them the same way is open.
+- A Data Matrix gets its number of rows and columns. Older firmware takes sizes up to 49 by 49 modules only; whether that limit still matters is open.
+- The interpretation line of GS1-128: the printer gets the code sets and FNC1 in the data. Whether its line shows the parentheses around the application identifiers, as the preview does, is open.
