@@ -128,7 +128,7 @@ exists.
 Each page is written when [abap-einvoice](https://github.com/abap-documents/abap-einvoice) has
 what it describes - not before.
 
-- [ ] **5.1 Overview** - what an e-invoice is, the formats, what the library does.
+- [x] **5.1 Overview** - what an e-invoice is, the formats, what the library does.
 - [ ] **5.2 The invoice as data** - the model, field by field in groups.
 - [ ] **5.3 Creating** - `write( )`, syntaxes and profiles, the totals.
 - [ ] **5.4 Reading** - `read( )`, what is skipped.

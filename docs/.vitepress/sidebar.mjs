@@ -43,7 +43,7 @@ export const sidebar = [
     text: 'abap-einvoice',
     collapsed: true,
     items: [
-      { text: 'abap-einvoice', link: '/abap-einvoice/' },
+      { text: 'Overview', link: '/abap-einvoice/' },
     ],
   },
   {
