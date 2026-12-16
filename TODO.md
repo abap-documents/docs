@@ -132,7 +132,7 @@ what it describes - not before.
 - [x] **5.2 The invoice as data** - the model, field by field in groups.
 - [x] **5.3 Creating** - `write( )`, syntaxes and profiles, the totals.
 - [x] **5.4 Reading** - `read( )`, what is skipped.
-- [ ] **5.5 Validating** - `validate( )`, findings, which rules run for which profile.
+- [x] **5.5 Validating** - `validate( )`, findings, which rules run for which profile.
 - [ ] **5.6 What is not supported.**
 
 ## 6 - The chapter abap-docx

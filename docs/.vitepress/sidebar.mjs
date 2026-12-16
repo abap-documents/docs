@@ -47,6 +47,7 @@ export const sidebar = [
       { text: 'The invoice as data', link: '/abap-einvoice/model' },
       { text: 'Creating', link: '/abap-einvoice/creating' },
       { text: 'Reading', link: '/abap-einvoice/reading' },
+      { text: 'Validating', link: '/abap-einvoice/validating' },
     ],
   },
   {
