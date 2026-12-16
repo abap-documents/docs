@@ -106,7 +106,7 @@ running the example.
 - [x] **3.12 Tagged PDF** for screen readers.
 - [x] **3.13 Signatures and password protection.**
 - [x] **3.14 Right-to-left languages.**
-- [ ] **3.15 A page of an existing PDF** as a background or a letterhead.
+- [x] **3.15 A page of an existing PDF** as a background or a letterhead.
 - [ ] **3.16 The start from an Adobe form** - what is converted, what is left out.
 - [ ] **3.17 Without a form** - the document, the page and the layout called directly.
 
