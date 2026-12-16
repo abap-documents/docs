@@ -1,1 +1,58 @@
 # docs
+
+The documentation of the libraries of [abap-documents](https://github.com/abap-documents) - one
+site for all of them.
+
+> **Status: plan.** Nothing is built yet. This file says what the site is going to be;
+> [TODO.md](TODO.md) is the list of tasks it is built by, in their order.
+
+## What it is
+
+One site, built by [VitePress](https://vitepress.dev) from this repository and published on
+GitHub Pages. Every library has a chapter; what all of them share - installation, releases, how
+they are tested - is said once.
+
+## Who it is for
+
+Developers who use the libraries. A page answers a question somebody has while writing code:
+how do I print a table over several pages, how do I write an XRechnung, what does this
+parameter do.
+
+## What is written where
+
+| Place | Holds |
+| --- | --- |
+| The README of a library | What it is, how to install it, one example. Short |
+| This site | Everything else: the guide of each library, its reference, the samples |
+| `AGENTS.md` of a library | How its code is built and tested - for whoever changes it |
+
+Nothing is said twice. A README links to its chapter here instead of repeating it.
+
+## The chapters
+
+| Chapter | Pages |
+| --- | --- |
+| Get started | Installation with abapGit, the releases (ABAP Cloud, Standard ABAP from 7.50, the branch `702`), how the libraries are tested, licence |
+| abap-pdf | A form is a class, printing, the editor, texts and tables, images and fonts, barcodes, PDF/A and attachments, ZUGFeRD files, tagged PDF, signatures, languages, password protection, a page of an existing PDF, the start from an Adobe form |
+| abap-einvoice | Creating, reading and validating an invoice, the formats and profiles - written as the library gets them |
+| Samples | The sample programs, each with what it shows |
+| Reference | The public methods of every library, generated from their source |
+
+A chapter is added with every library.
+
+## What keeps it right
+
+A documentation has no compiler for its prose, but some things in it can be decided, and those
+are decided before a change is merged:
+
+- **The site builds.**
+- **Every ABAP example compiles** against the libraries it names, at the commits this
+  repository pins.
+- **Every class and method named on a page exists** in the library.
+- **The reference is generated**, never typed, and a check fails when it is stale.
+- **No dead link**, inside the site and into the repositories.
+- **A page documents what exists.** Nothing planned is described as if it were there.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
