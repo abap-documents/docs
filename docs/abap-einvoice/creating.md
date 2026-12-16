@@ -1,12 +1,12 @@
 # Creating
 
-After this page you can turn an invoice held as ABAP data into an XRechnung or EN 16931 XML file in the CII or the UBL syntax, with its totals calculated.
+After this page you can turn an invoice held as ABAP data into an e-invoice XML file - EN 16931 or XRechnung in the CII or the UBL syntax, or one of the profiles of ZUGFeRD in CII - with its totals calculated.
 
 The method is `zabaputil_cl_util_einv=>write( )`: the invoice, a syntax and a profile go in, the XML comes out as an `xstring` in UTF-8.
 
 ## The shortest call
 
-The examples of this page take their invoice from a small class of their own:
+The examples of this page take their invoice from a small class of their own. To try `write( )` without one, `zabaputil_cl_util_einv_demo=>invoice( )` returns a complete invoice - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
 
 ```abap
 CLASS zcl_einvoice_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -93,18 +93,96 @@ To store or send the file, take the `xstring` as it is: it is the content of the
 | Parameter | Values | Default |
 | --- | --- | --- |
 | `syntax` | `syntaxes-cii` (`CII`), `syntaxes-ubl` (`UBL`) | `CII` |
-| `profile` | `profiles-en16931` (`EN 16931`), `profiles-xrechnung` (`XRECHNUNG`) | none - always give one |
+| `profile` | a constant of `profiles`, see below | none - always give one |
 
 Both are case-insensitive. The profile decides the specification identifier (`BT-24`) written into the file - whatever `specification_id` holds, `write( )` writes the one of the profile:
 
-| Profile | `BT-24` |
-| --- | --- |
-| `EN 16931` | `urn:cen.eu:en16931:2017` |
-| `XRECHNUNG` | `urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0` |
+| Profile | Constant | `BT-24` | CII | UBL |
+| --- | --- | --- | --- | --- |
+| `EN 16931` | `profiles-en16931` | `urn:cen.eu:en16931:2017` | yes | yes |
+| `XRECHNUNG` | `profiles-xrechnung` | `urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0` | yes | yes |
+| `MINIMUM` | `profiles-minimum` | `urn:factur-x.eu:1p0:minimum` | yes | - |
+| `BASIC WL` | `profiles-basic_wl` | `urn:factur-x.eu:1p0:basicwl` | yes | - |
+| `BASIC` | `profiles-basic` | `urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic` | yes | - |
+| `EXTENDED` | `profiles-extended` | `urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended` | yes | - |
+
+The last four are the profiles of ZUGFeRD and Factur-X, which embed CII only; in UBL they raise the exception. What they write is described [below](#the-profiles-of-zugferd).
 
 With `XRECHNUNG`, an empty business process (`BT-23`) is written as `urn:fdc:peppol.eu:2017:poacc:billing:01:1.0`, since XRechnung asks for one.
 
 The two classes behind the facade can be called directly with the same parameters (without `syntax`): `zabaputil_cl_util_einv_cii=>write( )` and `zabaputil_cl_util_einv_ubl=>write( )`.
+
+## The profiles of ZUGFeRD
+
+`MINIMUM`, `BASIC WL` and `BASIC` are subsets: their schemas have no place for a part of what EN 16931 holds. `write( )` writes the same invoice as for `EN 16931` and leaves out every element - with all it contains - whose path is not in the schema of the profile. `EXTENDED` writes everything the model holds, as `EN 16931` does, with its own `BT-24`.
+
+| Profile | What `write( )` leaves out |
+| --- | --- |
+| `MINIMUM` | Most of the invoice: no lines, no VAT breakdown, no payment, no addresses but the seller's country. What stays is the business process, the number, type code, issue date, buyer reference, purchase order reference, seller and buyer with name, legal and tax registration identifiers, the currency and four totals (`BT-109`, `BT-110`, `BT-112`, `BT-115`) |
+| `BASIC WL` | The lines and what else its schema has no place for, such as the contact of the seller |
+| `BASIC` | What its schema has no place for, such as the contact of the seller, the description and seller's identifier of an item, the name of a credit transfer account |
+| `EXTENDED` | Nothing |
+
+The element paths of each subset are generated from the Factur-X schemas that Mustang ships, as the library's `AGENTS.md` says. `zabaputil_cl_util_einv_cii=>left_out( )` tells beforehand what a profile leaves out of an invoice:
+
+```abap
+DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
+
+" the paths of the elements MINIMUM has no place for
+DATA(lt_left_out) = zabaputil_cl_util_einv_cii=>left_out( invoice = ls_invoice
+                                                          profile = zabaputil_cl_util_einv=>profiles-minimum ).
+
+DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
+                                              profile = zabaputil_cl_util_einv=>profiles-minimum ).
+```
+
+For the invoice of this page `lt_left_out` holds 13 paths, the local names from below the root, each once, in the order of the document. Its first rows:
+
+```text
+SupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem
+SupplyChainTradeTransaction/ApplicableHeaderTradeAgreement/SellerTradeParty/DefinedTradeContact
+SupplyChainTradeTransaction/ApplicableHeaderTradeAgreement/SellerTradeParty/PostalTradeAddress/PostcodeCode
+```
+
+An element left out with its content is one row: the line is listed, not its parts. A zero amount that the writer puts where EN 16931 asks for one is no field filled and is not listed. For `EN 16931`, `XRECHNUNG` and `EXTENDED` the list is empty.
+
+The XML of `MINIMUM` then reads:
+
+```xml
+  <rsm:SupplyChainTradeTransaction>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:BuyerReference>04011000-12345-34</ram:BuyerReference>
+      <ram:SellerTradeParty>
+        <ram:Name>ACME GmbH</ram:Name>
+        <ram:PostalTradeAddress>
+          <ram:CountryID>DE</ram:CountryID>
+        </ram:PostalTradeAddress>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="VA">DE123456789</ram:ID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>Example AG</ram:Name>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeDelivery/>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:TaxBasisTotalAmount>1200.00</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount currencyID="EUR">228.00</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>1428.00</ram:GrandTotalAmount>
+        <ram:DuePayableAmount>1428.00</ram:DuePayableAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+```
+
+The delivery has no content in `MINIMUM`; an element without content is written as `<name/>`. `validate( )` reports each path left out as a warning `NOT-IN-PROFILE` - see [Validating](./validating#the-profiles-of-zugferd).
+
+`EXTENDED` adds fields beyond EN 16931 that the model does not hold; they are not written - see [What is not supported](./not-supported#profiles-and-versions).
+
+The XML is what ZUGFeRD and Factur-X embed into a PDF/A-3. abap-einvoice does not make the PDF; [ZUGFeRD files](/abap-pdf/zugferd) of the abap-pdf chapter shows how `attach_invoice( )` embeds the XML. Its `level` takes the same text as the `profile` of `write( )`.
 
 ## Invoice and credit note
 
@@ -209,17 +287,22 @@ Every class raises `zabaputil_cx_util_einv_error`. It inherits from `cx_no_check
 ```abap
 TRY.
     DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = zcl_einvoice_sample=>invoice( )
-                                                  profile = `BASIC` ).
+                                                  syntax  = zabaputil_cl_util_einv=>syntaxes-ubl
+                                                  profile = zabaputil_cl_util_einv=>profiles-basic ).
   CATCH zabaputil_cx_util_einv_error INTO DATA(lx_error).
-    " Profile BASIC is not supported
+    " Profile BASIC does not exist in UBL
     DATA(lv_text) = lx_error->get_text( ).
 ENDTRY.
 ```
 
-`write( )` raises for a profile other than `EN 16931` and `XRECHNUNG`, a syntax other than `CII` and `UBL`, and a document type other than `380` and `381`. The profile is checked first, so an unknown profile raises for either syntax.
+`write( )` raises for a profile that is none of the six, a profile of ZUGFeRD in UBL, a syntax other than `CII` and `UBL`, and a document type other than `380` and `381`. The profile is checked first, so an unknown profile raises for either syntax.
 
 `write( )` does not check the invoice: it writes what the structure holds. Check the result with [`validate( )`](./validating).
 
 ## What checks the files
 
-Every XML file the unit tests of the library write - one per profile and document type and the invoices of the writer tests, in both syntaxes - is validated in a workflow of the library by the KoSIT validator 1.6.3 with the configuration for XRechnung 3.0.2 (release 2026-08-31) and by Mustang-CLI 2.27.0; any error fails the workflow. A file these validators accept is valid for these validators - not more. See [How the libraries are tested](/get-started/testing).
+The sample invoices of the library's unit tests - for `EN 16931` and `XRECHNUNG` in both syntaxes, among them the invoice of `zabaputil_cl_util_einv_demo` - are written and validated in the workflow `einvoice_validate` of the library by the KoSIT validator 1.6.3 with the configuration for XRechnung 3.0.2 (release 2026-08-31) and by Mustang-CLI 2.27.0. The workflow has at least one file per profile: those of `MINIMUM`, `BASIC WL`, `BASIC` and `EXTENDED` are CII and validated by Mustang alone, since the KoSIT configuration has no scenario for them. Any error fails the workflow.
+
+The workflow `zugferd_pdf` prints one sample invoice per profile as a PDF/A-3b with abap-pdf at a pinned commit and embeds the XML with `attach_invoice( )`; Mustang has to find each whole file valid.
+
+A file these validators accept is valid for these validators - not more. See [How the libraries are tested](/get-started/testing).
