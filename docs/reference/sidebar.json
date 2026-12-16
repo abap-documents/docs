@@ -1,0 +1,264 @@
+[
+  {
+    "text": "abap-pdf",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabaputil_cl_util_pdf",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_barcode",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_barcode"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_bidi",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_bidi"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_context",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_context"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_crypt",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_crypt"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_demo",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_demo"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_font_std",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_font_std"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_font_ttf",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_font_ttf"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_form",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_form"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_html",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_html"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_image",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_image"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_layout",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_layout"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_page",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_page"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_reader",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_reader"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_source",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_source"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_struct",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_struct"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_svg",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_svg"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_writer",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_writer"
+      },
+      {
+        "text": "zabaputil_cl_util_pdf_xdp",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_xdp"
+      },
+      {
+        "text": "zabaputil_cx_util_pdf_error",
+        "link": "/reference/abap-pdf/zabaputil_cx_util_pdf_error"
+      },
+      {
+        "text": "zabaputil_if_util_pdf_data",
+        "link": "/reference/abap-pdf/zabaputil_if_util_pdf_data"
+      },
+      {
+        "text": "zabaputil_if_util_pdf_font",
+        "link": "/reference/abap-pdf/zabaputil_if_util_pdf_font"
+      },
+      {
+        "text": "zabaputil_if_util_pdf_signer",
+        "link": "/reference/abap-pdf/zabaputil_if_util_pdf_signer"
+      }
+    ]
+  },
+  {
+    "text": "abap-einvoice",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabaputil_cl_util_einv",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_cii",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_cii"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_code",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_code"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_context",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_context"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_rule",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_rule"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_rule_de",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_rule_de"
+      },
+      {
+        "text": "zabaputil_cl_util_einv_ubl",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_ubl"
+      },
+      {
+        "text": "zabaputil_cx_util_einv_error",
+        "link": "/reference/abap-einvoice/zabaputil_cx_util_einv_error"
+      }
+    ]
+  },
+  {
+    "text": "abap-docx",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabaputil_cl_util_docx",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx"
+      },
+      {
+        "text": "zabaputil_cl_util_docx_context",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_context"
+      },
+      {
+        "text": "zabaputil_cl_util_docx_pkg",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_pkg"
+      },
+      {
+        "text": "zabaputil_cl_util_docx_tpl",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_tpl"
+      },
+      {
+        "text": "zabaputil_cx_util_docx_error",
+        "link": "/reference/abap-docx/zabaputil_cx_util_docx_error"
+      }
+    ]
+  },
+  {
+    "text": "abap-label",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabaputil_cl_util_label",
+        "link": "/reference/abap-label/zabaputil_cl_util_label"
+      },
+      {
+        "text": "zabaputil_cl_util_label_bcode",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_bcode"
+      },
+      {
+        "text": "zabaputil_cl_util_label_ctx",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_ctx"
+      },
+      {
+        "text": "zabaputil_cl_util_label_render",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_render"
+      },
+      {
+        "text": "zabaputil_cl_util_label_svg",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_svg"
+      },
+      {
+        "text": "zabaputil_cx_util_label_error",
+        "link": "/reference/abap-label/zabaputil_cx_util_label_error"
+      }
+    ]
+  },
+  {
+    "text": "abap-chart",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabaputil_cl_util_chart",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_axis",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_axis"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_bar",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_bar"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_color",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_color"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_ctx",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_ctx"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_format",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_format"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_layout",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_layout"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_legend",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_legend"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_line",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_line"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_pie",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_pie"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_scale",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_scale"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_svg",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_svg"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_text",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_text"
+      },
+      {
+        "text": "zabaputil_cx_util_chart_error",
+        "link": "/reference/abap-chart/zabaputil_cx_util_chart_error"
+      },
+      {
+        "text": "zabaputil_if_util_chart_draw",
+        "link": "/reference/abap-chart/zabaputil_if_util_chart_draw"
+      },
+      {
+        "text": "zabaputil_if_util_chart_font",
+        "link": "/reference/abap-chart/zabaputil_if_util_chart_font"
+      }
+    ]
+  }
+]

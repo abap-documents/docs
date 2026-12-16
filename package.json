@@ -9,12 +9,14 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "npm run generate:llms && vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "check": "npm run deps && npm test && npm run check:examples && npm run check:api-names && npm run docs:build && npm run check:links",
+    "check": "npm run deps && npm test && npm run check:examples && npm run check:api-names && npm run check:reference && npm run docs:build && npm run check:links",
     "test": "node scripts/check-sidebar.mjs && node --test \"test/*.test.mjs\"",
     "check:examples": "node scripts/check-examples.mjs",
     "check:api-names": "node scripts/check-api-names.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "generate:llms": "node scripts/generate-llms.mjs"
+    "generate:llms": "node scripts/generate-llms.mjs",
+    "generate:reference": "node scripts/generate-reference.mjs",
+    "check:reference": "node scripts/check-reference.mjs"
   },
   "devDependencies": {
     "@abaplint/core": "^2.120.146",

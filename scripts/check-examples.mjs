@@ -60,7 +60,8 @@ export function checkExamples(pages, reg = libraryRegistry(RULES).reg) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const pages = markdownFiles().map((file) => ({ name: path.relative(process.cwd(), file), text: fs.readFileSync(file, 'utf8') }));
+  const files = process.argv.length > 2 ? process.argv.slice(2).map((f) => path.resolve(f)) : markdownFiles();
+  const pages = files.map((file) => ({ name: path.relative(process.cwd(), file), text: fs.readFileSync(file, 'utf8') }));
   const { errors, count } = checkExamples(pages);
   for (const error of errors) console.error(`check:examples: ${error}`);
   if (errors.length > 0) process.exit(1);

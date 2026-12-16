@@ -14,11 +14,16 @@ import { nameIndex, unknownName } from './lib/names.mjs';
 
 const NAME = /\b(zabaputil_\w+)(?:(=>|->|~)(\w+)(?:~(\w+))?)?/gi;
 
-// The lines of a page outside fenced code, with their numbers.
+// The lines of a page outside fenced code and outside a generated part of
+// the reference (its text is the ABAP Doc of the library), with their numbers.
 function proseLines(text) {
   const result = [];
   let fence = null;
+  let generated = false;
   text.split(/\r?\n/).forEach((line, i) => {
+    if (line.startsWith('<!-- generated:start')) generated = true;
+    if (line.startsWith('<!-- generated:end')) { generated = false; return; }
+    if (generated) return;
     const m = /^\s*(```|~~~)/.exec(line);
     if (m) {
       if (fence === null) fence = m[1];
@@ -49,7 +54,8 @@ export function checkApiNames(pages, index) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const index = nameIndex(libraryRegistry({}).reg);
-  const pages = markdownFiles().map((file) => ({ name: path.relative(process.cwd(), file), text: fs.readFileSync(file, 'utf8') }));
+  const files = process.argv.length > 2 ? process.argv.slice(2).map((f) => path.resolve(f)) : markdownFiles();
+  const pages = files.map((file) => ({ name: path.relative(process.cwd(), file), text: fs.readFileSync(file, 'utf8') }));
   const { errors, count } = checkApiNames(pages, index);
   for (const error of errors) console.error(`check:api-names: ${error}`);
   if (errors.length > 0) process.exit(1);

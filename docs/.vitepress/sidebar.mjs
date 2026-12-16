@@ -1,6 +1,9 @@
 // The sidebar of the site: one group per chapter of README.md.
 // The checks and generate:llms read it from here - a page that is not
-// listed is not part of the site.
+// listed is not part of the site. The part of the reference is generated
+// (docs/reference/sidebar.json, npm run generate:reference).
+
+import reference from '../reference/sidebar.json' with { type: 'json' };
 
 export const sidebar = [
   {
@@ -60,6 +63,7 @@ export const sidebar = [
     collapsed: true,
     items: [
       { text: 'Reference', link: '/reference/' },
+      ...reference,
     ],
   },
 ];

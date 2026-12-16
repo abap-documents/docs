@@ -115,7 +115,7 @@ exists.
 
 ## 4 - The reference
 
-- [ ] **4.1 `generate:reference`.** For every library: its public classes, their public methods
+- [x] **4.1 `generate:reference`.** For every library: its public classes, their public methods
   with parameters, types, defaults and the text of their ABAP Doc - one page per class, written
   into `docs/reference/` between two marker lines. `check:reference` regenerates and compares
   byte for byte.
