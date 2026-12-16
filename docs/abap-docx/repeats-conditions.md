@@ -114,6 +114,7 @@ A table cell that loses its last paragraph gets an empty paragraph.
 
 Inside a repeat, a name is looked up in the row first, then in the data around it - so `{NAME}` of the delivery can stand inside the block of an item.
 A table that is a component of the row can be repeated again inside; the unit tests cover two levels.
+A picture inside a repeat gets the image of its row - see [An image per row](./images#an-image-per-row).
 
 <!-- picture: img/nested.xml from lv_xml -->
 ```abap
