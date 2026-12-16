@@ -83,6 +83,7 @@ export const sidebar = [
       { text: 'Line and pie charts', link: '/abap-chart/line-pie-charts' },
       { text: 'Titles, axes, legend and number formats', link: '/abap-chart/titles-axes' },
       { text: 'Colors', link: '/abap-chart/colors' },
+      { text: 'A chart in a PDF', link: '/abap-chart/chart-in-pdf' },
     ],
   },
   {
