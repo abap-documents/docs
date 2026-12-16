@@ -69,6 +69,7 @@ export const sidebar = [
       { text: 'Overview', link: '/abap-label/' },
       { text: 'Building a label', link: '/abap-label/building' },
       { text: 'Barcodes', link: '/abap-label/barcodes' },
+      { text: 'The preview', link: '/abap-label/preview' },
     ],
   },
   {
