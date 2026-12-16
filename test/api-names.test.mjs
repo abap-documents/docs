@@ -29,3 +29,7 @@ test('refuses a method that is not public', () => {
   const hidden = [...index2.methods].find((m) => !index2.publicMethods.has(m));
   assert.match(check(`\`zabaputil_cl_util_pdf_form=>${hidden}( )\``).join('\n'), /is not public/);
 });
+
+test('accepts a structured constant (CONSTANTS: BEGIN OF)', () => {
+  assert.deepEqual(check('`zabaputil_cl_util_label=>cs_resolution`'), []);
+});

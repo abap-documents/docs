@@ -6,13 +6,19 @@ import { abaplint } from './abap.mjs';
 
 const lower = (s) => s.toLowerCase();
 
+// Types and structured constants and attributes (BEGIN OF), which the
+// information of abaplint does not list.
 function declaredTypes(obj) {
   const result = [];
   for (const file of obj.getABAPFiles()) {
     for (const statement of file.getStatements()) {
       const s = statement.get();
+      // the definition part only - not the locals of a method
+      if (s instanceof abaplint.Statements.ClassImplementation) break;
       if (s instanceof abaplint.Statements.Type || s instanceof abaplint.Statements.TypeBegin
-          || s instanceof abaplint.Statements.TypeEnumBegin || s instanceof abaplint.Statements.TypeEnum) {
+          || s instanceof abaplint.Statements.TypeEnumBegin || s instanceof abaplint.Statements.TypeEnum
+          || s instanceof abaplint.Statements.ConstantBegin || s instanceof abaplint.Statements.DataBegin
+          || s instanceof abaplint.Statements.ClassDataBegin) {
         const name = statement.findFirstExpression(abaplint.Expressions.NamespaceSimpleName)
           ?? statement.findFirstExpression(abaplint.Expressions.DefinitionName);
         if (name) result.push(lower(name.getFirstToken().getStr()));
