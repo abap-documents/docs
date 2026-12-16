@@ -118,6 +118,10 @@
         "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_context"
       },
       {
+        "text": "zabaputil_cl_util_einv_demo",
+        "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_demo"
+      },
+      {
         "text": "zabaputil_cl_util_einv_rule",
         "link": "/reference/abap-einvoice/zabaputil_cl_util_einv_rule"
       },
@@ -148,8 +152,20 @@
         "link": "/reference/abap-docx/zabaputil_cl_util_docx_context"
       },
       {
+        "text": "zabaputil_cl_util_docx_demo",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_demo"
+      },
+      {
+        "text": "zabaputil_cl_util_docx_doc",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_doc"
+      },
+      {
         "text": "zabaputil_cl_util_docx_pkg",
         "link": "/reference/abap-docx/zabaputil_cl_util_docx_pkg"
+      },
+      {
+        "text": "zabaputil_cl_util_docx_reader",
+        "link": "/reference/abap-docx/zabaputil_cl_util_docx_reader"
       },
       {
         "text": "zabaputil_cl_util_docx_tpl",
@@ -178,12 +194,24 @@
         "link": "/reference/abap-label/zabaputil_cl_util_label_ctx"
       },
       {
+        "text": "zabaputil_cl_util_label_demo",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_demo"
+      },
+      {
+        "text": "zabaputil_cl_util_label_image",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_image"
+      },
+      {
         "text": "zabaputil_cl_util_label_render",
         "link": "/reference/abap-label/zabaputil_cl_util_label_render"
       },
       {
         "text": "zabaputil_cl_util_label_svg",
         "link": "/reference/abap-label/zabaputil_cl_util_label_svg"
+      },
+      {
+        "text": "zabaputil_cl_util_label_tmpl",
+        "link": "/reference/abap-label/zabaputil_cl_util_label_tmpl"
       },
       {
         "text": "zabaputil_cx_util_label_error",
@@ -216,6 +244,10 @@
         "link": "/reference/abap-chart/zabaputil_cl_util_chart_ctx"
       },
       {
+        "text": "zabaputil_cl_util_chart_demo",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_demo"
+      },
+      {
         "text": "zabaputil_cl_util_chart_format",
         "link": "/reference/abap-chart/zabaputil_cl_util_chart_format"
       },
@@ -234,6 +266,10 @@
       {
         "text": "zabaputil_cl_util_chart_pie",
         "link": "/reference/abap-chart/zabaputil_cl_util_chart_pie"
+      },
+      {
+        "text": "zabaputil_cl_util_chart_point",
+        "link": "/reference/abap-chart/zabaputil_cl_util_chart_point"
       },
       {
         "text": "zabaputil_cl_util_chart_scale",

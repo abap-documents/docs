@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Interface of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_if_util_chart_draw.intf.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_if_util_chart_draw.intf.abap)
+Interface of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_if_util_chart_draw.intf.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_if_util_chart_draw.intf.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - drawing interface&lt;/p&gt; What a chart draws with: lines, rectangles, paths and texts. The core of the chart classes computes a chart and draws it against this interface; zabaputil_cl_util_chart_svg writes what is drawn as SVG, and another writer can implement it without a change to the core. Coordinates are pixels of the picture, from its top left corner, x to the right and y down. A text stands on its baseline and is never turned.
 

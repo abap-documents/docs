@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart_axis.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_axis.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - axes&lt;/p&gt; An axis of a chart: a value axis with its ticks, grid lines and the line at zero, or a category axis with a label per category. It says how much room its labels take beside the plot, and it places them so that they never overlap and never turn: - a value axis takes fewer ticks until its labels fit; - a category axis along the bottom writes a label on one line, else wraps it at blanks into two, else shortens it with ..., and when even that leaves too little room shows only every n-th label; - a category axis on the left gives a label at most max_room, on one or two lines, and thins out the labels when a band is lower than a line. The layout asks fit( length ) and room( ) - twice, as the room of one axis changes the length of the other - then place( box ) with the plot; a chart takes position( ) or bands( ) from it.
 

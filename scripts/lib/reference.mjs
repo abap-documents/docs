@@ -200,7 +200,8 @@ export function expectedReference(reg, pins, read = (rel) => {
   const files = {};
   const sidebar = [];
   const index = [];
-  for (const pin of pins) {
+  // the samples are no library: their page is generated from their README
+  for (const pin of pins.filter((p) => p.name !== 'samples')) {
     const objects = [...reg.getObjects()]
       .filter((o) => (o.getType() === 'CLAS' || o.getType() === 'INTF') && o.getFiles().some((f) => f.getFilename().startsWith(`/${pin.name}/`)))
       .map((o) => describe(o))

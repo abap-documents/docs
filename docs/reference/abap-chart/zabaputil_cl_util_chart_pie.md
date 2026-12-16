@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart_pie.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_pie.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;chart - pie chart&lt;/p&gt; A pie: the first series, a slice per category, clockwise from the top, each in the colour of its category's place in the palette and parted from the next by a white line. The percentage stands in a slice where it fits; the legend names every category with its percentage, so that no share is lost when a slice is too narrow for its text. Zero values are left out, negative values raise - a pie cannot show them. Called by zabaputil_cl_util_chart=&gt;draw( ) for the type pie.
+&lt;p class="shorttext synchronized"&gt;chart - pie chart&lt;/p&gt; A pie: the first series, a slice per category, clockwise from the top, each in the colour of its category's place in the palette and parted from the next by a white line. The percentage stands in a slice where it fits; the legend names every category with its percentage, so that no share is lost when a slice is too narrow for its text. Zero values are left out, negative values raise - a pie cannot show them. A donut is the same with a hole - its size by the configuration (hole, per cent of the radius) - and the total in the middle. Called by zabaputil_cl_util_chart=&gt;draw( ) for the types pie and donut.
 
 ## Methods
 
@@ -14,7 +14,7 @@ Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_ch
 | --- | --- |
 | [`draw`](#draw) | Draws the pie chart of the data |
 | [`slices`](#slices) | The slices of the values: a slice per value above zero |
-| [`path`](#path) | The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines |
+| [`path`](#path) | The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines. |
 | [`point`](#point) | The point at a share of the circle from the top, clockwise |
 | [`percent`](#percent) | A percentage as text: 42 %, below one &lt;1 % |
 
@@ -41,7 +41,7 @@ Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_ch
 
 ### path
 
-*Static method.* The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines
+*Static method.* The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines. With an inner radius a segment of a ring: along the outer circle clockwise, back along the inner one; a whole ring is the outer circle clockwise and the inner one the other way round, so that it stays empty under the nonzero rule
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_ch
 | `radius` | importing | `f` |  | the radius |
 | `from` | importing | `f` |  | where it starts, a share of the circle from the top |
 | `!to TYPE f` | importing |  |  |  |
+| `inner` | importing | `f` | `0` | the radius of the hole; 0 for a slice of a pie |
 | `result` | returning | `zabaputil_if_util_chart_draw=>ty_t_segment` |  |  |
 
 ### point

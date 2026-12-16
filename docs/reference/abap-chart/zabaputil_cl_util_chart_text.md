@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart_text.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart_text.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart_text.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_text.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - text widths&lt;/p&gt; The width of a text in Helvetica - the font abap-pdf draws an SVG text in, and close to Arial and the other sans-serif fonts a browser takes for it. The widths of the printable ASCII characters are those of the font metrics (AFM) of Helvetica and Helvetica-Bold; every other character counts as wide as a digit. fit( ) and wrap( ) make a text fit a width - with any implementation of zabaputil_if_util_chart_font.
 

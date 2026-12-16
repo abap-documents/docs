@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx_context.clas.abap](https://github.com/abap-documents/abap-docx/blob/532611eced65ede96777ae0c155784c227d41d0b/src/zabaputil_cl_util_docx_context.clas.abap)
+Class of [abap-docx](/abap-docx/) at `984d966` - source: [zabaputil_cl_util_docx_context.clas.abap](https://github.com/abap-documents/abap-docx/blob/984d966cb83aee9d3547bc0fe4658b1443a2a974/src/zabaputil_cl_util_docx_context.clas.abap)
 
 ## Methods
 
@@ -19,12 +19,17 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | [`expand_components`](#expand-components) | Resolves the includes of a component table recursively, at most 16 levels deep. |
 | [`unassign_data`](#unassign-data) | Dereferences a reference to a data reference; initial if it is not bound |
 | [`rtti_get_classname_by_ref`](#rtti-get-classname-by-ref) | Class name of an object reference. |
+| [`time_get_timestampl`](#time-get-timestampl) | Current UTC timestamp, long form |
+| [`time_subtract_seconds`](#time-subtract-seconds) | Subtracts seconds from a timestamp. |
 | [`c_trim`](#c-trim) | Removes leading and trailing blanks and tabs - line breaks stay |
 | [`rtti_get_t_attri_by_oref`](#rtti-get-t-attri-by-oref) | All attributes of an object, public or not, with their type descriptions. |
 | [`rtti_get_t_attri_by_any`](#rtti-get-t-attri-by-any) | Components of a structure, a table line or a reference to one, includes resolved. |
 | [`rtti_get_type_kind`](#rtti-get-type-kind) | Type kind of a data object (cl_abap_typedescr=&gt;typekind_*) |
 | [`rtti_check_clike`](#rtti-check-clike) | True if the data object is character-like |
 | [`rtti_check_typekind_number`](#rtti-check-typekind-number) | whether a type kind is a number: i, int1, int2, int8, p, f, decfloat16, decfloat34 - the one list the number checks share. |
+| [`time_add_seconds`](#time-add-seconds) | Adds seconds to a timestamp. |
+| [`conv_string_to_date`](#conv-string-to-date) | Parses a date given as text in the format named (default YYYY-MM-DD). |
+| [`check_is_date_valid`](#check-is-date-valid) | True if the text is a date of the calendar in the format named. |
 | [`check_abap_cloud`](#check-abap-cloud) | True if the system is ABAP Cloud - decided once by whether the classic DDIC can be described. |
 | [`sy_get`](#sy-get) | Date, time, user, system id and release of the current session. |
 | [`uuid_get_c32`](#uuid-get-c32) | Creates a UUID, 32 characters (cl_system_uuid, then GUID_CREATE). |
@@ -45,8 +50,10 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | [`cur_get_decimals`](#cur-get-decimals) | Number of decimals of a currency. |
 | [`cur_amount_to_external`](#cur-amount-to-external) | Converts an amount from the internal two-decimal form to the decimals of its currency. |
 | [`conv_get_text_by_user`](#conv-get-text-by-user) | A value as the current user reads it: a date or a time in the user's format (DATE = USER, TIME = USER), a number with the user's separators (NUMBER = USER). |
+| [`time_get_iso_by_stamp`](#time-get-iso-by-stamp) | A UTC time stamp as an ISO 8601 instant, `YYYY-MM-DDTHH:MM:SSZ` - `0000-00-00T00:00:00Z` for an initial one and for one that is no valid point in time. |
 | [`currency_get_decimals`](#currency-get-decimals) | The decimals of a currency: TCURX on premise, I_Currency on ABAP Cloud - 2 for one the system does not list (SAP's rule: a currency without an entry has two). |
 | [`unit_get_decimals`](#unit-get-decimals) | The decimals a unit of measure is shown with: T006-DECAN on premise, I_UnitOfMeasure on ABAP Cloud - -1 for a unit the system does not list, or that cannot be read. |
+| [`time_get_stampl_by_iso`](#time-get-stampl-by-iso) | The UTC time stamp of a point in time in RFC 3339 / ISO 8601 form: 2026-03-29T14:05:09Z, 2026-03-29T16:05:09.25+02:00. |
 
 ### class_constructor
 
@@ -127,6 +134,24 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | `val` | importing | `REF TO object` |  | the object reference; an unbound one gives an empty name |
 | `result` | returning | `string` |  | the class name without the CLASS= prefix of the absolute name |
 
+### time_get_timestampl
+
+*Static method.* Current UTC timestamp, long form
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `timestampl` |  | the current moment in UTC, as YYYYMMDDhhmmss with seven decimals |
+
+### time_subtract_seconds
+
+*Static method.* Subtracts seconds from a timestamp. Raises for a time stamp that is no valid point in time.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!time TYPE timestampl` | importing |  |  |  |
+| `!seconds TYPE i` | importing |  |  |  |
+| `result` | returning | `timestampl` |  | the time stamp that many seconds earlier |
+
 ### c_trim
 
 *Static method.* Removes leading and trailing blanks and tabs - line breaks stay
@@ -180,6 +205,36 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | --- | --- | --- | --- | --- |
 | `val` | importing | `clike` |  | the type kind, as rtti_get_type_kind or the type_kind of a type description gives it |
 | `result` | returning | `abap_bool` |  | abap_false for every other kind - numeric text (n) and the generic decfloat kind are no numbers here |
+
+### time_add_seconds
+
+*Static method.* Adds seconds to a timestamp. Raises for a time stamp that is no valid point in time.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!time TYPE timestampl` | importing |  |  |  |
+| `!seconds TYPE i` | importing |  |  |  |
+| `result` | returning | `timestampl` |  | the time stamp that many seconds later |
+
+### conv_string_to_date
+
+*Static method.* Parses a date given as text in the format named (default YYYY-MM-DD). Never raises. The result is not checked for a date that exists: day 31 of month 02 comes back as it was written.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `clike` |  | the date as text; with separators it is read part by part (5.3.2024), a time behind it is ignored |
+| `format` | importing | `clike` | `` `YYYY-MM-DD` `` | the letters Y, M and D in upper case give the order and the lengths (YYYY, MM or M, DD or D - one letter reads one or two digits of a part); every other character is ignored |
+| `result` | returning | `d` |  | initial when the text has fewer digits than the format or a part longer than the format allows, and for a format without a year of four digits, a month and a day |
+
+### check_is_date_valid
+
+*Static method.* True if the text is a date of the calendar in the format named. Never raises: whatever cannot be read as a date in this format is abap_false.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `clike` |  | the date as text; with separators a day or a month may have one digit (`5.3.2024`), digits in one run are as many as the format has letters |
+| `format` | importing | `clike` | `` `YYYY-MM-DD` `` | the pattern of Y, M and D in upper case, e.g. `DD.MM.YYYY` or `YYYYMMDD`; any other character is a separator |
+| `result` | returning | `abap_bool` |  | abap_false for a day or a month the calendar does not have (30 February), for the year 0 and for a text that is no date |
 
 ### check_abap_cloud
 
@@ -367,6 +422,15 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | `decimals` | importing | `i` | `-1` | the decimals to show, at most 14; negative (default -1): by the currency, by the unit, else as the value has |
 | `result` | returning | `string` |  | the text; empty for an initial date, for an empty text and for a text of blanks |
 
+### time_get_iso_by_stamp
+
+*Static method.* A UTC time stamp as an ISO 8601 instant, `YYYY-MM-DDTHH:MM:SSZ` - `0000-00-00T00:00:00Z` for an initial one and for one that is no valid point in time. Statement for statement what z2ui5_cl_ajson's lcl_abap_to_json=&gt;format_timestamp does, because a caller writes it into a document next to what ajson wrote (z2ui5_cl_ui5_srv_model=&gt;json_row): the two must not differ in a single character, whatever the platform makes of an odd value. Never raises: the return code of the conversion is not checked.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `timestamp` |  | the UTC time stamp in whole seconds, YYYYMMDDhhmmss |
+| `result` | returning | `string` |  | always 20 characters, e.g. 2026-11-23T14:05:09Z |
+
 ### currency_get_decimals
 
 *Static method.* The decimals of a currency: TCURX on premise, I_Currency on ABAP Cloud - 2 for one the system does not list (SAP's rule: a currency without an entry has two). Never raises. Where the table cannot be read the decimals come from a built-in ISO 4217 list: 0 for JPY, KRW and the like, 3 for BHD, KWD and the like, else 2.
@@ -384,6 +448,15 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | --- | --- | --- | --- | --- |
 | `unit` | importing | `clike` |  | the internal unit key, upper or lower case; an empty key gives -1 |
 | `result` | returning | `i` |  | the decimals for display; -1 when the unit is not known |
+
+### time_get_stampl_by_iso
+
+*Static method.* The UTC time stamp of a point in time in RFC 3339 / ISO 8601 form: 2026-03-29T14:05:09Z, 2026-03-29T16:05:09.25+02:00. Raises for a text of another form, for a date or time that does not exist and for a text without zone - Z or an offset - because the point in time is not known without one.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `clike` |  | the text; T or a blank between date and time, z for Z, an offset as +hh:mm, +hhmm or +hh, a fraction of up to seven digits (more are cut) |
+| `result` | returning | `timestampl` |  | the time stamp in UTC, the fraction kept |
 
 :::
 

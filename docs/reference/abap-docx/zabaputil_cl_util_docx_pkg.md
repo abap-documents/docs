@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/532611eced65ede96777ae0c155784c227d41d0b/src/zabaputil_cl_util_docx_pkg.clas.abap)
+Class of [abap-docx](/abap-docx/) at `984d966` - source: [zabaputil_cl_util_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/984d966cb83aee9d3547bc0fe4658b1443a2a974/src/zabaputil_cl_util_docx_pkg.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - the package: ZIP, parts, relationships&lt;/p&gt; A package of the Open Packaging Conventions (ECMA-376 Part 2): the ZIP, the parts in it, their content types and their relationships. It knows nothing about Word - a library for another Office format can take it. A part is named as in the ZIP, without a leading slash (word/document.xml); names are compared without regard to case, as the conventions compare them. The relationships of the package itself are those of the part with the empty name. The XML of [Content_Types].xml and of a relationships part is changed where a change needs it and kept as it came in everywhere else; a part that was not changed goes into render( ) byte for byte as load( ) found it. The class also holds the small scanner of XML tags the DOCX classes share: xml_tags( ) finds the tags of a text with their offsets, so that a caller changes a document where it has to and leaves the rest untouched.
 
@@ -26,6 +26,8 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | [`render`](#render) | The package as a ZIP. |
 | [`rels_name`](#rels-name) | The name of the part that holds the relationships of a part. |
 | [`xml_tags`](#xml-tags) | The tags of an XML text, in their order. |
+| [`xml_nodes`](#xml-nodes) | The tags of an XML text with their place in the tree: for every tag the index of its counterpart (match) and of the element it stands in (parent). |
+| [`xml_prefix`](#xml-prefix) | The prefix the root element binds to a namespace, with its colon. |
 | [`xml_attr`](#xml-attr) | The value of an attribute of a tag, its references resolved. |
 
 ### load
@@ -172,6 +174,30 @@ Raises `zabaputil_cx_util_docx_error` - the ZIP cannot be written.
 | --- | --- | --- | --- | --- |
 | `!xml TYPE string` | importing |  |  |  |
 | `result` | returning | `ty_t_tag` |  | offset, length, name and kind of every tag |
+
+Raises `zabaputil_cx_util_docx_error` - a tag is not closed.
+
+### xml_nodes
+
+*Static method.* The tags of an XML text with their place in the tree: for every tag the index of its counterpart (match) and of the element it stands in (parent). A close tag without its open tag - in a piece of a document - has no match.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!xml TYPE string` | importing |  |  |  |
+| `result` | returning | `ty_t_node` |  | the tags of xml_tags( ) with match and parent |
+
+Raises `zabaputil_cx_util_docx_error` - a tag is not closed.
+
+### xml_prefix
+
+*Static method.* The prefix the root element binds to a namespace, with its colon.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!xml TYPE string` | importing |  |  |  |
+| `!namespace TYPE string` | importing |  |  |  |
+| `!fallback TYPE string` | importing |  | optional |  |
+| `result` | returning | `string` |  | w: for xmlns:w="...", empty for xmlns="...", else the fallback |
 
 Raises `zabaputil_cx_util_docx_error` - a tag is not closed.
 

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - charts as SVG&lt;/p&gt; Charts computed in plain ABAP: the data is an internal table, the chart comes back as SVG. DATA(lv_svg) = zabaputil_cl_util_chart=&gt;svg( data = lt_revenue config = VALUE #( type = zabaputil_cl_util_chart=&gt;type-bar category = `QUARTER` t_series = VALUE #( ( field = `ACME` label = `ACME GmbH` ) ) title = `Revenue per quarter` ) ). draw( ) draws the same chart on any implementation of zabaputil_if_util_chart_draw; read( ) is what the charts see of the table.
 

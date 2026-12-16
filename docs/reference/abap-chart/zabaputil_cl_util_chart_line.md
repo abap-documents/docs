@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart_line.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart_line.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart_line.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_line.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;chart - line chart&lt;/p&gt; Lines: a line per series through the centre of the band of each category, a marker on every point. The markers differ by series - circle, square, triangle, diamond - so that the series stay apart in greyscale print, where their colours may not. Called by zabaputil_cl_util_chart=&gt;draw( ) for the type line.
+&lt;p class="shorttext synchronized"&gt;chart - line chart&lt;/p&gt; Lines: a line per series through the centre of the band of each category, a marker on every point. The markers differ by series - circle, square, triangle, diamond - so that the series stay apart in greyscale print, where their colours may not. An area chart fills the room between each line and zero in a lighter tint of its colour - no transparency, which abap-pdf and print lose - and with stacked set the series are stacked as stacked bars are: positive values up from zero, negative ones down. Called by zabaputil_cl_util_chart=&gt;draw( ) for the types line and area.
 
 ## Methods
 

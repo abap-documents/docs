@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `5019fbd` - source: [zabaputil_cl_util_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/5019fbd9b2b062fdf9cada01e8c08b425055d568/src/zabaputil_cl_util_einv_cii.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `9bbeaff` - source: [zabaputil_cl_util_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9bbeaffb580f4a7d8c6c8b6e9fd319901338849c/src/zabaputil_cl_util_einv_cii.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabaputil_cl_util_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model.
 
@@ -13,6 +13,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `5019fbd` - source: [zabaputil_cl_u
 | Method | |
 | --- | --- |
 | [`write`](#write) | The invoice as CII XML. |
+| [`left_out`](#left-out) | What write( ) leaves out of the invoice for the profile: the path of every element the profile has no place for (local names from below the root, separated by /), each once, in the order of the document. |
 | [`guideline_id`](#guideline-id) | The specification identifier (BT-24) a profile writes |
 | [`read`](#read) | The invoice of a CII document. |
 | [`skipped`](#skipped) | What the last read( ) left out: the path of each element the model has no place for (local names from the root, separated by /), and of each value that could not be read (a number or a date that is none) with its text behind a blank |
@@ -24,9 +25,19 @@ Class of [abap-einvoice](/abap-einvoice/) at `5019fbd` - source: [zabaputil_cl_u
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `invoice` | importing | `zabaputil_cl_util_einv=>ty_s_invoice` |  | the invoice; an empty type code is written as 380 |
-| `profile` | importing | `clike` |  | zabaputil_cl_util_einv=&amp;gt;profiles-en16931 or -xrechnung |
+| `invoice` | importing | `zabaputil_cl_util_einv=>ty_s_invoice` |  | the invoice; an empty type code is written as 380 The profiles MINIMUM, BASIC WL and BASIC carry a part of the model only: what they have no place for is left out - left_out( ) lists it. EXTENDED writes all the model holds; the fields EXTENDED adds beyond EN 16931 are not in the model. |
+| `profile` | importing | `clike` |  | a constant of zabaputil_cl_util_einv=&amp;gt;profiles |
 | `result` | returning | `xstring` |  | the XML, UTF-8 |
+
+### left_out
+
+*Static method.* What write( ) leaves out of the invoice for the profile: the path of every element the profile has no place for (local names from below the root, separated by /), each once, in the order of the document. Empty for EN 16931, XRECHNUNG and EXTENDED.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `invoice` | importing | `zabaputil_cl_util_einv=>ty_s_invoice` |  | the invoice |
+| `profile` | importing | `clike` |  | a constant of zabaputil_cl_util_einv=&amp;gt;profiles |
+| `result` | returning | `string_table` |  | the paths |
 
 ### guideline_id
 
@@ -34,7 +45,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `5019fbd` - source: [zabaputil_cl_u
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `profile` | importing | `clike` |  | zabaputil_cl_util_einv=&amp;gt;profiles-en16931 or -xrechnung |
+| `profile` | importing | `clike` |  | a constant of zabaputil_cl_util_einv=&amp;gt;profiles |
 | `result` | returning | `string` |  | the identifier |
 
 ### read

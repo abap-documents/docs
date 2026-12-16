@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/532611eced65ede96777ae0c155784c227d41d0b/src/zabaputil_cl_util_docx.clas.abap)
+Class of [abap-docx](/abap-docx/) at `984d966` - source: [zabaputil_cl_util_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/984d966cb83aee9d3547bc0fe4658b1443a2a974/src/zabaputil_cl_util_docx.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template; create( ) and read( ) follow.
+&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
 
 ## Methods
 
@@ -14,6 +14,9 @@ Class of [abap-docx](/abap-docx/) at `532611e` - source: [zabaputil_cl_util_docx
 | --- | --- |
 | [`fill`](#fill) | Fills a template: every placeholder {NAME} gets the value of the component NAME of the data - see zabaputil_cl_util_docx_tpl. |
 | [`fill_with_log`](#fill-with-log) | Fills a template and tells what was not replaced. |
+| [`create`](#create) | A new document without a template - see zabaputil_cl_util_docx_doc. |
+| [`read`](#read) | Opens a document for reading - see zabaputil_cl_util_docx_reader. |
+| [`set_properties`](#set-properties) | Sets the core properties of a document: title, author, created and changed - those that are not initial. |
 
 ### fill
 
@@ -38,6 +41,37 @@ Raises `zabaputil_cx_util_docx_error` - the template is no document of Wordproce
 | `result` | returning | `REF TO zabaputil_cl_util_docx_tpl` |  | document( ) is the filled document, missing( ) the placeholders that stay |
 
 Raises `zabaputil_cx_util_docx_error` - the template is no document of WordprocessingML.
+
+### create
+
+*Static method.* A new document without a template - see zabaputil_cl_util_docx_doc.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `REF TO zabaputil_cl_util_docx_doc` |  | the document: add its content, then render( ) |
+
+### read
+
+*Static method.* Opens a document for reading - see zabaputil_cl_util_docx_reader.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `xstring` |  | the DOCX |
+| `result` | returning | `REF TO zabaputil_cl_util_docx_reader` |  | the reader: paragraphs( ), text( ) |
+
+Raises `zabaputil_cx_util_docx_error` - the bytes are no package, or it has no main document.
+
+### set_properties
+
+*Static method.* Sets the core properties of a document: title, author, created and changed - those that are not initial. The part of the core properties (docProps/core.xml) is made when the document has none.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!docx TYPE xstring` | importing |  |  |  |
+| `!properties TYPE zabaputil_cl_util_docx_reader=>ty_s_properties` | importing |  |  |  |
+| `result` | returning | `xstring` |  | the DOCX with the properties |
+
+Raises `zabaputil_cx_util_docx_error` - the bytes are no package.
 
 :::
 

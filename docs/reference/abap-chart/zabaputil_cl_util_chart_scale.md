@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7479096` - source: [zabaputil_cl_util_chart_scale.clas.abap](https://github.com/abap-documents/abap-chart/blob/7479096828822efc103b8ebf38605ab1553a15de/src/zabaputil_cl_util_chart_scale.clas.abap)
+Class of [abap-chart](/abap-chart/) at `0f860d0` - source: [zabaputil_cl_util_chart_scale.clas.abap](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_scale.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - scales&lt;/p&gt; How a value becomes a position. A linear scale for values: from the smallest and largest value and the number of ticks wanted, a "nice" step - 1, 2 or 5 times a power of ten - and a domain rounded outward to it, so that the ticks read 0, 20, 40 and not 0, 17.3, 34.6. And bands for categories: a band per category, with room between them. DATA(lo_scale) = zabaputil_cl_util_chart_scale=&gt;linear( min = -35 max = 80 count = 5 ). " ticks -40, -20, 0, ..., 80 lo_scale-&gt;set_range( from = 300 to = 20 ). DATA(lv_y) = lo_scale-&gt;position( 0 ).
 

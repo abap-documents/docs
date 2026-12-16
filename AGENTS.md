@@ -125,3 +125,5 @@ Where a task left a choice open, this is what was taken.
   pages corrected by whoever reviews the pull request, which lists the moved libraries with a
   link that compares the commits. The pull request is opened with the workflow's token, so the
   check workflow does not start on it by itself; the reviewer runs `npm run check`.
+- **The samples are not in the reference**: they are examples, not a library to call. Their
+  classes are still known to `check:examples` and `check:api-names`.
