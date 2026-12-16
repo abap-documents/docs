@@ -11,6 +11,11 @@ export function readPins() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, '.github', 'upstream.json'), 'utf8')).libraries;
 }
 
+// What the scripts need beside the libraries, pinned the same way.
+export function readTools() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, '.github', 'upstream.json'), 'utf8')).tools ?? [];
+}
+
 export function depDir(name) {
   return path.join(ROOT, '.deps', name);
 }

@@ -28,6 +28,7 @@ npm run deps          # check out the libraries at their pins under .deps/
 npm run docs:dev      # the site with live reload
 npm run docs:build    # the site into docs/.vitepress/dist
 npm run generate:reference   # after a pin moved: the reference anew
+npm run deps -- open-abap-core && npm run pictures -- docs/abap-pdf/index.md   # the pictures of a page
 npm run check         # every check below - green before a change is merged
 ```
 
@@ -52,6 +53,18 @@ npm run check         # every check below - green before a change is merged
    validator; no page says that an invoice meets the law.
 9. **Do not build what VitePress has.** The bar, the search, the sidebar, the outline and the
    home page are the default theme's.
+
+## Pictures
+
+A picture of a result - a PDF page, a label, a chart - is made by running the example of its
+page, never drawn. The marker `<!-- picture: img/<file> from <variable> -->` right above the
+fence of a method body names the file and the variable that holds the result;
+`npm run pictures -- <page>` (`scripts/pictures.mjs`) transpiles the libraries the page names,
+the whole classes of the page and the body with the abaplint transpiler, runs it in Node.js
+with [open-abap-core](https://github.com/open-abap/open-abap-core) (pinned under `tools` in
+`.github/upstream.json`) and writes the file next to the page: a string as it is (an SVG, an
+XML), a PDF as a PNG of its pages (`pdftoppm` and ImageMagick; options `pages 1-2`, `dpi 90`,
+`crop`). The pictures are committed; run the script again when an example or a pin changes.
 
 ## Checks
 
@@ -103,3 +116,7 @@ Where a task left a choice open, this is what was taken.
   so that the links of the chapters into the reference have a target in every commit.
 - **The checks take a list of pages** (`node scripts/check-examples.mjs docs/abap-pdf/*.md`), to
   check one chapter while another is being written; without one they check every page.
+- **The transpiler of `npm run pictures` is the version four of the five libraries lock**
+  (`@abaplint/transpiler-cli` and `@abaplint/runtime` 2.14.41). A newer abaplint refuses a
+  line of abap-pdf at its pin (`zabaputil_cl_util_pdf_xdp`, a comparison of `abs( )` with the
+  literal `'0.01'`), and the transpiler runs abaplint's syntax check on all it transpiles.

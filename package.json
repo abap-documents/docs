@@ -15,11 +15,14 @@
     "check:api-names": "node scripts/check-api-names.mjs",
     "check:links": "node scripts/check-links.mjs",
     "generate:llms": "node scripts/generate-llms.mjs",
+    "pictures": "node scripts/pictures.mjs",
     "generate:reference": "node scripts/generate-reference.mjs",
     "check:reference": "node scripts/check-reference.mjs"
   },
   "devDependencies": {
     "@abaplint/core": "^2.120.146",
+    "@abaplint/runtime": "2.14.41",
+    "@abaplint/transpiler-cli": "2.14.41",
     "vitepress": "1.6.4"
   }
 }

@@ -20,7 +20,7 @@ export const sidebar = [
     text: 'abap-pdf',
     collapsed: true,
     items: [
-      { text: 'abap-pdf', link: '/abap-pdf/' },
+      { text: 'Overview', link: '/abap-pdf/' },
     ],
   },
   {

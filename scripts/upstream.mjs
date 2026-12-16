@@ -4,17 +4,19 @@
 // so a second run does nothing.
 //
 //   node scripts/upstream.mjs              all libraries
-//   node scripts/upstream.mjs abap-pdf     only the ones named
+//   node scripts/upstream.mjs abap-pdf     only the ones named - a tool of
+//                                          upstream.json only when named
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readPins } from './lib/pins.mjs';
+import { ROOT, readPins, readTools } from './lib/pins.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 const wanted = process.argv.slice(2);
-const pins = readPins().filter((pin) => wanted.length === 0 || wanted.includes(pin.name));
+const all = [...readPins(), ...(wanted.length > 0 ? readTools() : [])];
+const pins = all.filter((pin) => wanted.length === 0 || wanted.includes(pin.name));
 if (wanted.length > 0 && pins.length !== wanted.length) {
   console.error(`upstream: unknown library in ${wanted.join(', ')}`);
   process.exit(2);

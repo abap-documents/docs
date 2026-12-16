@@ -30,5 +30,13 @@
       "repository": "https://github.com/abap-documents/samples",
       "commit": "e8105d56a3a82efa79e550bef83b6bcaf17d7716"
     }
+  ],
+  "tools": [
+    {
+      "name": "open-abap-core",
+      "repository": "https://github.com/open-abap/open-abap-core",
+      "commit": "1a2e3379d87d1239e67477517eed00008d70e04b",
+      "for": "the runtime library of the transpiler, for npm run pictures"
+    }
   ]
 }

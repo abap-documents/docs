@@ -92,7 +92,7 @@ One page per line, each from the code of
 `check:examples` compiles and, where a picture says more, a picture of the result made by
 running the example.
 
-- [ ] **3.1 Overview** - what the library does and the shortest form that prints.
+- [x] **3.1 Overview** - what the library does and the shortest form that prints.
 - [ ] **3.2 A form is a class** - the definition holds the data, the implementation the layout.
 - [ ] **3.3 Printing** - `print( )`, what comes back, a form in several languages.
 - [ ] **3.4 The editor** - what it is, where it runs, import and export of a class.
