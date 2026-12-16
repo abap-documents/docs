@@ -41,10 +41,12 @@ without further questions.
   with one brand colour and nothing else.
   *Done when:* `npm ci && npm run docs:build` builds a site with the home page and an empty
   page per chapter.
-- [ ] **0.2 Publishing.** A workflow builds the site on every push to `main` and publishes it on
+- [x] **0.2 Publishing.** A workflow builds the site on every push to `main` and publishes it on
   GitHub Pages; a second one runs `npm run check` on every pull request.
   *Done when:* the site is reachable under the Pages address of this repository, and the
   address is in README and in the description of the repository.
+  *Open, for the owner:* turn Pages on in the settings (source: GitHub Actions) and put the
+  address into the description of the repository - neither can be done from a pull request.
 - [ ] **0.3 The pins.** `.github/upstream.json` names every library with its repository and a
   commit. `scripts/upstream.mjs` checks them out under `.deps/` (ignored by git). Everything
   that reads a library reads it from there.

@@ -3,8 +3,10 @@
 The documentation of the libraries of [abap-documents](https://github.com/abap-documents) - one
 site for all of them.
 
-> **Status: plan.** Nothing is built yet. This file says what the site is going to be;
-> [TODO.md](TODO.md) is the list of tasks it is built by, in their order.
+**The site: <https://abap-documents.github.io/docs/>**
+
+> **Status: first state.** The site builds and its checks run; [TODO.md](TODO.md) is the list
+> of tasks it is built by, in their order, and says which are done.
 
 ## What it is
 
