@@ -95,7 +95,7 @@ running the example.
 - [x] **3.1 Overview** - what the library does and the shortest form that prints.
 - [x] **3.2 A form is a class** - the definition holds the data, the implementation the layout.
 - [x] **3.3 Printing** - `print( )`, what comes back, a form in several languages.
-- [ ] **3.4 The editor** - what it is, where it runs, import and export of a class.
+- [x] **3.4 The editor** - what it is, where it runs, import and export of a class.
 - [ ] **3.5 Texts** - wrapping, alignment, markup, placeholders and their formats.
 - [ ] **3.6 Tables** - columns, sums, page breaks, carry-over, header rows.
 - [ ] **3.7 Headers, footers and page numbers.**

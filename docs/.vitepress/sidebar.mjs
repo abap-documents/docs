@@ -23,6 +23,7 @@ export const sidebar = [
       { text: 'Overview', link: '/abap-pdf/' },
       { text: 'A form is a class', link: '/abap-pdf/form-class' },
       { text: 'Printing', link: '/abap-pdf/printing' },
+      { text: 'The editor', link: '/abap-pdf/editor' },
     ],
   },
   {
