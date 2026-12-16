@@ -30,6 +30,7 @@ export const sidebar = [
       { text: 'Images and fonts', link: '/abap-pdf/images-fonts' },
       { text: 'Barcodes', link: '/abap-pdf/barcodes' },
       { text: 'PDF/A and attachments', link: '/abap-pdf/pdfa-attachments' },
+      { text: 'ZUGFeRD files', link: '/abap-pdf/zugferd' },
     ],
   },
   {

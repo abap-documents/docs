@@ -102,7 +102,7 @@ running the example.
 - [x] **3.8 Images and fonts** - PNG, JPEG, SVG; standard fonts and embedded TrueType fonts.
 - [x] **3.9 Barcodes** - Code 128, GS1-128, EAN-13, QR, Data Matrix; quiet zones.
 - [x] **3.10 PDF/A and attachments.**
-- [ ] **3.11 ZUGFeRD files** - `attach_invoice( )` and its levels; where the XML comes from.
+- [x] **3.11 ZUGFeRD files** - `attach_invoice( )` and its levels; where the XML comes from.
 - [ ] **3.12 Tagged PDF** for screen readers.
 - [ ] **3.13 Signatures and password protection.**
 - [ ] **3.14 Right-to-left languages.**
