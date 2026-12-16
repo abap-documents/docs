@@ -133,15 +133,58 @@ what it describes - not before.
 - [ ] **5.5 Validating** - `validate( )`, findings, which rules run for which profile.
 - [ ] **5.6 What is not supported.**
 
-## 6 - Samples
+## 6 - The chapter abap-docx
 
-- [ ] **6.1 The samples page**, generated from
+Each page is written when [abap-docx](https://github.com/abap-documents/abap-docx) has what it
+describes - not before.
+
+- [ ] **6.1 Overview** - what the library does and the shortest template that is filled.
+- [ ] **6.2 Filling a template** - `fill( )`, the placeholders and their formats, what happens
+  to a name the data has no component for.
+- [ ] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
+  repeat, what is kept and what is removed.
+- [ ] **6.4 Images in a template.**
+- [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
+  a template uses.
+- [ ] **6.6 Creating a document without a template.**
+- [ ] **6.7 Reading a document.**
+- [ ] **6.8 What is not supported.**
+
+## 7 - The chapter abap-label
+
+Each page is written when [abap-label](https://github.com/abap-documents/abap-label) has what
+it describes - not before.
+
+- [ ] **7.1 Overview** - what a label printer takes instead of a PDF, and the shortest label.
+- [ ] **7.2 Building a label** - size and resolution, millimeters and dots, text, boxes and
+  lines.
+- [ ] **7.3 Barcodes** - the types, module width and height, GS1 data.
+- [ ] **7.4 The preview** - `preview( )`, what it shows and what it does not.
+- [ ] **7.5 What is not supported** - sending the label to the printer is the caller's.
+
+## 8 - The chapter abap-chart
+
+Each page is written when [abap-chart](https://github.com/abap-documents/abap-chart) has what
+it describes - not before. Every example has a picture of its chart, made by running it.
+
+- [ ] **8.1 Overview** - what the library does and the shortest chart.
+- [ ] **8.2 The data** - an internal table, the category, one series per value component.
+- [ ] **8.3 Bar charts** - vertical and horizontal, grouped and stacked.
+- [ ] **8.4 Line and pie charts.**
+- [ ] **8.5 Titles, axes, legend and number formats.**
+- [ ] **8.6 Colors** - the default palette and a palette of one's own.
+- [ ] **8.7 A chart in a PDF** - with abap-pdf.
+- [ ] **8.8 What is not supported.**
+
+## 9 - Samples
+
+- [ ] **9.1 The samples page**, generated from
   [samples](https://github.com/abap-documents/samples) at its pin: every sample with its class,
   the sentence that says what it shows, and a link to its source. A check fails when the page
   is stale.
 
-## 7 - Later
+## 10 - Later
 
-- [ ] **7.1 A chapter per library that is added**, as its tasks are written here.
-- [ ] **7.2 The READMEs of the libraries** are cut down to what README says belongs there, each
+- [ ] **10.1 A chapter per library that is added**, as its tasks are written here.
+- [ ] **10.2 The READMEs of the libraries** are cut down to what README says belongs there, each
   with a link to its chapter - a pull request in each library.
