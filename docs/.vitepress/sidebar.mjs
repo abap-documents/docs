@@ -70,6 +70,7 @@ export const sidebar = [
       { text: 'Building a label', link: '/abap-label/building' },
       { text: 'Barcodes', link: '/abap-label/barcodes' },
       { text: 'The preview', link: '/abap-label/preview' },
+      { text: 'What is not supported', link: '/abap-label/not-supported' },
     ],
   },
   {

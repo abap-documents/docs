@@ -164,7 +164,7 @@ it describes - not before.
   lines.
 - [x] **7.3 Barcodes** - the types, module width and height, GS1 data.
 - [x] **7.4 The preview** - `preview( )`, what it shows and what it does not.
-- [ ] **7.5 What is not supported** - sending the label to the printer is the caller's.
+- [x] **7.5 What is not supported** - sending the label to the printer is the caller's.
 
 ## 8 - The chapter abap-chart
 
