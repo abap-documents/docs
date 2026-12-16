@@ -7,30 +7,33 @@ After this page you know what abap-label leaves to you - above all, sending the 
 abap-label builds the program; it does not print it. `render( )` returns a string, and getting it to the printer is up to you - through the spool, a socket, a print service or a cloud print service. The library calls none of them.
 
 - The program declares UTF-8 as its character set (`^CI28`), so the bytes you send must be UTF-8.
-- One call of `render( )` returns one label, from `^XA` to `^XZ`.
+- One call of `render( )` returns one label, from `^XA` to `^XZ` - printed as many times as [`copies( )`](./building#copies) asks.
 
 ## Not part of the library
 
 The library leaves these out on purpose:
 
 - **Sending the label to the printer**, as above.
-- **Converting a color image** into a black-and-white bitmap.
-- **Printer settings** that are not part of a label: calibration, network, media type.
-- **The fonts of the printer as files**: the preview uses fonts of the browser - see [The preview](./preview).
+- **Converting a color image** into a black-and-white bitmap, and image formats other than a BMP of 1 bit per pixel - see [Images](./images).
+- **Scaling an image**: one character of its rows is one dot of the printer.
+- **Printer settings** that are not part of a label: calibration, network, media type, darkness, speed.
+- **The fonts of the printer as files**, fonts downloaded to the printer, and code pages other than UTF-8. The preview uses fonts of the browser - see [The preview](./preview).
+- **Further barcodes** that the printer knows - Code 39, PDF417 and the others; the five of [Barcodes](./barcodes) are those the library has.
+- **A hanging indent** in a text block.
+- **Serial numbers** counted up by the printer, and **formats stored in the printer**.
+
+## What the elements do not take
+
+- **A QR code** is printed upright only; another orientation raises.
+- **The interpretation line** is printed with a linear code only - Code 128, GS1-128, EAN-13 -, in the scalable font at a fixed height; a QR code or a Data Matrix with one raises.
+- **An image** has no orientation and no placeholders in a [template](./templates).
 
 ## Not in the library at this version
 
-What a label can hold today is text in the scalable font, boxes, lines and five barcodes - see [Building a label](./building) and [Barcodes](./barcodes). The library does not have:
+These are planned for abap-label and not built at the version this site describes:
 
-- **Other printer languages**: it writes ZPL II only.
-- **Images**: no bitmap or logo on a label.
-- **Other fonts** than the scalable font `0`, and **text blocks** that wrap a text over several lines.
-- **White on black**: reverse printing, white boxes and lines.
-- **Ellipses and circles.**
-- **Copies**: the number of copies of a label.
-- **The interpretation line** of a barcode printed by the printer: put the text below the bars yourself, with `zabaputil_cl_util_label=>gs1_text( )` for GS1 data.
-- **Templates**: a label with placeholders, filled with data.
-- **Several labels in one output** from a table of data.
+- **Several labels in one output** from a table of data, for one print job. Fill a [template](./templates) once per label instead.
 - **Reading a program back** into a label, to preview a program written elsewhere.
+- **Other printer languages**: the library writes ZPL II only.
 
 What is printed is checked only as far as the unit tests go: they compare the program and the SVG exactly, under the abaplint transpiler, not on a printer ([Testing](/get-started/testing)).
