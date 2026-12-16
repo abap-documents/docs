@@ -58,6 +58,7 @@ export const sidebar = [
       { text: 'Overview', link: '/abap-docx/' },
       { text: 'Filling a template', link: '/abap-docx/filling' },
       { text: 'Repeats and conditions', link: '/abap-docx/repeats-conditions' },
+      { text: 'Writing a template in Word', link: '/abap-docx/writing-templates' },
     ],
   },
   {

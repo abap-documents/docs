@@ -148,6 +148,8 @@ describes - not before.
 - [ ] **6.4 Images in a template.**
 - [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
   a template uses.
+  *Written in part:* the page says what to watch for; listing the placeholders waits for
+  `placeholders( )` in abap-docx (its task 5.3).
 - [ ] **6.6 Creating a document without a template.**
 - [ ] **6.7 Reading a document.**
 - [ ] **6.8 What is not supported.**
