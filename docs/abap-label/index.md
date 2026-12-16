@@ -54,10 +54,16 @@ The barcode data carries the code sets the library chose: `>:` starts in code se
 | You call | You get |
 | --- | --- |
 | `create( )` | A label of a width and height in millimeters, for a printer of 8, 12 or 24 dots per millimeter |
-| `text( )`, `box( )`, `line( )` | Text in the scalable font of the printer, frames, filled boxes and lines - see [Building a label](./building) |
-| `barcode( )` | Code 128, GS1-128, EAN-13, QR and Data Matrix, encoded by the printer - see [Barcodes](./barcodes) |
+| `text( )`, `box( )`, `line( )`, `ellipse( )` | Text, frames, filled boxes, lines, ellipses and circles, in black or white, and text printed in reverse - see [Building a label](./building) |
+| `copies( )` | The number of labels the printer prints of this one - see [Copies](./building#copies) |
+| `text( )` with `font`, `text_block( )` | The bitmap fonts of the printer, and a text wrapped into a block of lines - see [Fonts and text blocks](./fonts) |
+| `barcode( )` | Code 128, GS1-128, EAN-13, QR and Data Matrix, encoded by the printer, a linear code with its text below or above it - see [Barcodes](./barcodes) |
+| `image( )` | A monochrome bitmap, also read from a BMP file - see [Images](./images) |
+| `template( )` | A label with placeholders, filled with the data of each label - see [Templates](./templates) |
 | `render( )` | The program for the printer, as a string |
 | `preview( )` | The label as SVG, to look at without a printer - see [The preview](./preview) |
+
+`zabaputil_cl_util_label_demo=>label( )` returns a complete sample label to try the classes with: a shipping label of 100 by 150 millimeters with every kind of element.
 
 Sending the program to the printer is up to you - see [What is not supported](./not-supported).
 

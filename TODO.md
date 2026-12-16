@@ -169,6 +169,10 @@ it describes - not before.
 - [x] **7.3 Barcodes** - the types, module width and height, GS1 data.
 - [x] **7.4 The preview** - `preview( )`, what it shows and what it does not.
 - [x] **7.5 What is not supported** - sending the label to the printer is the caller's.
+- [ ] **7.6 Fonts and text blocks** - the bitmap fonts of the printer, how a size becomes their
+  matrix, `text_block( )`; added when abap-label built them.
+- [ ] **7.7 Images** - `image( )`, a monochrome bitmap from a BMP, how it is sent to the printer.
+- [ ] **7.8 Templates** - a label with placeholders, filled per label.
 
 ## 8 - The chapter abap-chart
 
