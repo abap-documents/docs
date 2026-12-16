@@ -78,7 +78,7 @@ feeds it a page it must refuse.
 
 - [x] **2.1 Installation.** What abapGit is in two sentences, the pull of a library step by
   step, that no library needs another one installed first, how to update.
-- [ ] **2.2 Releases.** Which branch for which system: `main` for ABAP Cloud and Standard ABAP
+- [x] **2.2 Releases.** Which branch for which system: `main` for ABAP Cloud and Standard ABAP
   from 7.50 on, `702` for older ones; what differs between them (nothing in function).
 - [ ] **2.3 How the libraries are tested.** What a green run proves and what it does not, and
   which tools check the files the libraries write.

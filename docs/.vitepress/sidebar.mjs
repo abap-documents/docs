@@ -8,6 +8,7 @@ export const sidebar = [
     collapsed: false,
     items: [
       { text: 'Installation', link: '/get-started/' },
+      { text: 'Releases', link: '/get-started/releases' },
     ],
   },
   {

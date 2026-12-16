@@ -1,0 +1,38 @@
+# Releases
+
+Every library comes in two branches, and you pull the one that fits your system.
+
+| Your system | Branch |
+| --- | --- |
+| ABAP Cloud | `main` |
+| Standard ABAP from release 7.50 on | `main` |
+| Standard ABAP from 7.02 to 7.40 | `702` |
+
+## What differs between them
+
+Nothing in function: the branch `702` is the source of `main` in the syntax of release 7.02.
+Nobody writes it - on every push to `main`, a workflow of the library rewrites the source with
+the downport of [abaplint](https://abaplint.org) and pushes the result to `702`. Newer syntax,
+such as inline declarations and constructor expressions like `NEW` and `VALUE`, becomes
+statements that 7.02 knows. The classes, their methods and their
+parameters are the same, so the pages of this site hold for both branches.
+
+What makes this possible is written into the code of `main`:
+
+- **Only API that both worlds have.** The libraries call the system only through their own
+  context class, and the code is linted against the API that is released in ABAP Cloud *and*
+  available in 7.02.
+- **No construct the downport cannot rewrite**, for example no method with `RETURNING` next to
+  `EXPORTING` or `CHANGING`, which does not compile before 7.40.
+
+## How both are checked
+
+- `main` is linted as Standard ABAP 7.50 and as ABAP Cloud.
+- The downport is linted as 7.02, before it is pushed to `702`.
+- The unit tests run twice: on `main` and on the downported source.
+
+## Which commit this site describes
+
+Every chapter is written against one commit of its library's `main`, named in
+[`.github/upstream.json`](https://github.com/abap-documents/docs/blob/main/.github/upstream.json)
+of this site. The reference is generated from the same commits.
