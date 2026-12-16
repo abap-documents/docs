@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="30mm" viewBox="0 0 640 240">
+<rect width="640" height="240" fill="#fff"/>
+<rect x="32" y="32" width="240" height="80" fill="#000"/>
+<text fill="#fff" style="mix-blend-mode:difference" transform="translate(48,48)" y="38.4" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="48" xml:space="preserve">KEEP DRY!!</text>
+<rect x="32" y="136" width="576" height="80" fill="#000"/>
+<rect x="32" y="176" width="576" height="4" fill="#fff"/>
+<path transform="translate(400,152)" d="M0 0h4v48h-4zM6 0h2v48h-2zM12 0h6v48h-6zM22 0h2v48h-2zM30 0h6v48h-6zM38 0h4v48h-4zM44 0h4v48h-4zM54 0h2v48h-2zM60 0h2v48h-2zM66 0h2v48h-2zM72 0h4v48h-4zM78 0h2v48h-2zM88 0h4v48h-4zM98 0h6v48h-6zM106 0h2v48h-2zM110 0h4v48h-4z" fill="#fff" style="mix-blend-mode:difference"/>
+</svg>
