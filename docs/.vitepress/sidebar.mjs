@@ -27,6 +27,7 @@ export const sidebar = [
       { text: 'Texts', link: '/abap-pdf/texts' },
       { text: 'Tables', link: '/abap-pdf/tables' },
       { text: 'Headers, footers and page numbers', link: '/abap-pdf/headers-footers' },
+      { text: 'Images and fonts', link: '/abap-pdf/images-fonts' },
     ],
   },
   {

@@ -99,7 +99,7 @@ running the example.
 - [x] **3.5 Texts** - wrapping, alignment, markup, placeholders and their formats.
 - [x] **3.6 Tables** - columns, sums, page breaks, carry-over, header rows.
 - [x] **3.7 Headers, footers and page numbers.**
-- [ ] **3.8 Images and fonts** - PNG, JPEG, SVG; standard fonts and embedded TrueType fonts.
+- [x] **3.8 Images and fonts** - PNG, JPEG, SVG; standard fonts and embedded TrueType fonts.
 - [ ] **3.9 Barcodes** - Code 128, GS1-128, EAN-13, QR, Data Matrix; quiet zones.
 - [ ] **3.10 PDF/A and attachments.**
 - [ ] **3.11 ZUGFeRD files** - `attach_invoice( )` and its levels; where the XML comes from.
