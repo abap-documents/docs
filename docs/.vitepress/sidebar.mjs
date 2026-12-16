@@ -84,6 +84,7 @@ export const sidebar = [
       { text: 'Titles, axes, legend and number formats', link: '/abap-chart/titles-axes' },
       { text: 'Colors', link: '/abap-chart/colors' },
       { text: 'A chart in a PDF', link: '/abap-chart/chart-in-pdf' },
+      { text: 'What is not supported', link: '/abap-chart/not-supported' },
     ],
   },
   {
