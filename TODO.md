@@ -93,7 +93,7 @@ One page per line, each from the code of
 running the example.
 
 - [x] **3.1 Overview** - what the library does and the shortest form that prints.
-- [ ] **3.2 A form is a class** - the definition holds the data, the implementation the layout.
+- [x] **3.2 A form is a class** - the definition holds the data, the implementation the layout.
 - [ ] **3.3 Printing** - `print( )`, what comes back, a form in several languages.
 - [ ] **3.4 The editor** - what it is, where it runs, import and export of a class.
 - [ ] **3.5 Texts** - wrapping, alignment, markup, placeholders and their formats.
