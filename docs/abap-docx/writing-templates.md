@@ -1,6 +1,6 @@
 # Writing a template in Word
 
-After this page you can write a template in Word whose placeholders abap-docx finds, and check a template against the data it is filled with.
+After this page you can write a template in Word whose placeholders abap-docx finds, list the placeholders a template uses, and check a template against the data it is filled with.
 
 ## The rules in short
 
@@ -9,7 +9,8 @@ After this page you can write a template in Word whose placeholders abap-docx fi
 - Give every placeholder one formatting; the value takes the formatting of its first character.
 - Put nothing inside a placeholder: no tab, line break, picture, field, hyperlink, bookmark, comment or tracked change.
 - Put the markers of a [repeat or a condition](./repeats-conditions) in one paragraph, in one table row, or in two paragraphs of their own at the same level.
-- Fill the template once with test data and look at `missing( )` - see [below](#checking-a-template-against-the-data).
+- For an image, insert a picture as a stand-in and set its alternative text to the placeholder - see [Images in a template](./images).
+- List the placeholders with `placeholders( )`, and fill the template once with test data and look at `missing( )` - see [below](#listing-the-placeholders-of-a-template).
 
 ## How Word stores a placeholder
 
@@ -112,7 +113,8 @@ A text in braces that is no placeholder - `{ see below }` - stays as it is.
 ## Placeholders in headers, footers and notes
 
 Placeholders are filled in the body, in headers and footers, in footnotes and endnotes, and in text boxes in any of these.
-Elsewhere - in comments, in the document properties, in the alternative text of a picture - a placeholder is not filled.
+The alternative text of a picture is a placeholder for an image, not for a text - see [Images in a template](./images).
+Elsewhere - in comments, in the document properties, in a chart - a placeholder is not filled.
 
 ## The form of the file
 
@@ -121,6 +123,62 @@ A document saved as **Strict Open XML Document** refers to its main document by 
 The old binary format `.doc` is no DOCX and is not read.
 
 What abap-docx does not know - styles, settings, themes, fonts, extensions of later Word versions - goes into the result unchanged.
+
+## Listing the placeholders of a template
+
+`zabaputil_cl_util_docx=>read( )` opens a template, and the `placeholders( )` of the reader lists every placeholder it uses, with what it is - without any data:
+
+<!-- picture: img/placeholders.txt from lv_result -->
+```abap
+DATA(lv_template) = zcl_sample_template=>build(
+     `<w:p><w:r><w:t>Order {NUMBER} of {DATE:date}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>{?NOTE}Note: {NOTE}{/NOTE}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>{#T_ITEMS}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>{MATNR}: {MENGE:quantity:MEINS}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>Serial numbers: {#T_SERIALS}{SERNR} {/T_SERIALS}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>{/T_ITEMS}</w:t></w:r></w:p>`
+  && `<w:p><w:r><w:t>Total: {</w:t></w:r><w:proofErr w:type="spellStart"/><w:r><w:t>NETWR:amount:WAERS}</w:t></w:r></w:p>` ).
+
+DATA(lv_result) = ``.
+LOOP AT zabaputil_cl_util_docx=>read( lv_template )->placeholders( ) INTO DATA(ls_placeholder).
+  lv_result = |{ lv_result }\| { ls_placeholder-name } \| { ls_placeholder-format } \| |
+           && |{ ls_placeholder-kind } \| { ls_placeholder-table } \|\n|.
+ENDLOOP.
+```
+
+`lv_result` is then - name, format, kind and table of each placeholder:
+
+```text
+| NUMBER |  | value |  |
+| DATE | date | value |  |
+| NOTE |  | condition |  |
+| NOTE |  | value |  |
+| T_ITEMS |  | repeat |  |
+| MATNR |  | value | T_ITEMS |
+| MENGE | quantity:MEINS | value | T_ITEMS |
+| T_SERIALS |  | repeat | T_ITEMS |
+| SERNR |  | value | T_SERIALS |
+| NETWR | amount:WAERS | value |  |
+```
+
+`placeholders( )` returns a table of `zabaputil_cl_util_docx_reader=>ty_t_placeholder`:
+
+| Component | Holds |
+| --- | --- |
+| `name` | The name as it is written, without braces and marker: `CUSTOMER-NAME`, `T_ITEMS` |
+| `format` | What follows the name behind the first colon: `date`, `amount:WAERS`; empty for none |
+| `kind` | `value` (`{NAME}`), `repeat` (`{#NAME}`), `condition` (`{?NAME}` and `{!NAME}`) or `image` (a picture with the alternative text `{NAME}`) - the constants of `zabaputil_cl_util_docx_reader=>cs_placeholder` |
+| `table` | For a placeholder inside a repeat, the table of the innermost repeat around it; for a repeat inside a repeat, the outer table. A condition does not count: `NOTE` inside `{?NOTE}` has none |
+
+The placeholders are read where `fill( )` looks for them - the body, headers, footers, footnotes, endnotes and the text boxes in them - after the pieces are joined as `fill( )` joins them, so `{NETWR:amount:WAERS}` above is found although it stands in two runs.
+They are listed in the order of the parts and of their text, each name once for the same format, kind and table; `NOTE` is listed twice above, as a condition and as a value.
+End markers (`{/NAME}`) are not listed.
+
+What `placeholders( )` does not tell:
+
+- The components a format names: `WAERS` and `MEINS` are not listed, though the data needs them.
+- Whether the template is right: a start marker without its end, or markers where no [shape](./repeats-conditions#the-three-shapes-of-a-repeat) fits, are listed like any other.
+- A placeholder that `fill( )` does not see either - one split by a tab or a hyperlink - is not listed; see [above](#what-keeps-a-placeholder-from-being-found).
 
 ## Checking a template against the data
 
@@ -152,7 +210,7 @@ ENDCLASS.
 
 `missing( )` names the placeholders the data cannot fill, not every placeholder of the template.
 A placeholder inside a repeat with no rows, or inside a condition that removes its part, is never looked at - so the test data should have at least one row in every table and a value in every field.
-abap-docx has no method that lists all placeholders of a template.
+[`placeholders( )`](#listing-the-placeholders-of-a-template) lists them all, data or not.
 
 ## What the unit tests cover
 

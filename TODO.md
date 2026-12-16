@@ -152,10 +152,8 @@ describes - not before.
 - [x] **6.3 Repeats and conditions** - a row or a block per row of a table, a repeat inside a
   repeat, what is kept and what is removed.
 - [x] **6.4 Images in a template.**
-- [ ] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
+- [x] **6.5 Writing a template in Word** - what to watch for, and how to list the placeholders
   a template uses.
-  *Written in part:* the page says what to watch for; listing the placeholders waits for
-  `placeholders( )` in abap-docx (its task 5.3).
 - [ ] **6.6 Creating a document without a template.**
   *Not built yet* at the pin of abap-docx (creating a document is phase 6 of abap-docx) - not written.
 - [ ] **6.7 Reading a document.**
