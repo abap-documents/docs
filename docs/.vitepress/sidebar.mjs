@@ -56,6 +56,7 @@ export const sidebar = [
     collapsed: true,
     items: [
       { text: 'Overview', link: '/abap-docx/' },
+      { text: 'Filling a template', link: '/abap-docx/filling' },
     ],
   },
   {
