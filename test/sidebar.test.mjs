@@ -28,3 +28,9 @@ test('refuses a label that is not the first heading', () => {
   const docs = folder({ 'chapter/index.md': '# Overview\n', 'chapter/printing.md': '# Print a form\n' });
   assert.match(checkSidebar(sidebar, docs).join('\n'), /sidebar says "Printing", the first heading "Print a form"/);
 });
+
+test('an underscore inside a name is no emphasis', () => {
+  const docs = folder({ 'chapter/index.md': '# Overview\n', 'chapter/printing.md': '# zabaputil_cl_util_pdf_form\n' });
+  const bar = [{ text: 'Chapter', items: [{ text: 'Overview', link: '/chapter/' }, { text: 'zabaputil_cl_util_pdf_form', link: '/chapter/printing' }] }];
+  assert.deepEqual(checkSidebar(bar, docs), []);
+});

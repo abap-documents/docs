@@ -76,6 +76,8 @@ export function plainText(markdown) {
   return markdown
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, '$1')
+    .replace(/\*{1,2}([^*]+)\*{1,2}/g, '$1')
+    // an underscore inside a word is no emphasis (CommonMark)
+    .replace(/(^|[^\w])_{1,2}([^_]+)_{1,2}(?=[^\w]|$)/g, '$1$2')
     .trim();
 }
