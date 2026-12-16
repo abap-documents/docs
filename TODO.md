@@ -131,7 +131,7 @@ what it describes - not before.
 - [x] **5.1 Overview** - what an e-invoice is, the formats, what the library does.
 - [x] **5.2 The invoice as data** - the model, field by field in groups.
 - [x] **5.3 Creating** - `write( )`, syntaxes and profiles, the totals.
-- [ ] **5.4 Reading** - `read( )`, what is skipped.
+- [x] **5.4 Reading** - `read( )`, what is skipped.
 - [ ] **5.5 Validating** - `validate( )`, findings, which rules run for which profile.
 - [ ] **5.6 What is not supported.**
 

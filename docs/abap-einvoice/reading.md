@@ -1,0 +1,106 @@
+# Reading
+
+After this page you can turn a received XML invoice - CII or UBL - into the ABAP structure `ty_s_invoice`, and see what of it the structure has no place for.
+
+The method is `zabaputil_cl_util_einv=>read( )`: the XML goes in as an `xstring`, the invoice comes out. The syntax is told by the root element, so you do not need to know it in advance.
+
+## The shortest call
+
+```abap
+" an invoice as it arrives - here one written a moment ago
+DATA(lv_xml) = zabaputil_cl_util_einv=>write(
+                   invoice = VALUE #( number     = `RE-2027-0003`
+                                      issue_date = `20270301`
+                                      currency   = `EUR`
+                                      seller     = VALUE #( name = `ACME GmbH` vat_id = `DE123456789` )
+                                      buyer      = VALUE #( name = `Example AG` ) )
+                   syntax  = zabaputil_cl_util_einv=>syntaxes-ubl
+                   profile = zabaputil_cl_util_einv=>profiles-en16931 ).
+
+DATA(ls_invoice) = zabaputil_cl_util_einv=>read( lv_xml ).
+" ls_invoice-number is RE-2027-0003, ls_invoice-seller-vat_id DE123456789
+```
+
+| Root element | Syntax | Read by |
+| --- | --- | --- |
+| `CrossIndustryInvoice` | CII | `zabaputil_cl_util_einv_cii=>read( )` |
+| `Invoice`, `CreditNote` | UBL | `zabaputil_cl_util_einv_ubl=>read( )` |
+
+Any other root, or an XML that is not well-formed, raises `zabaputil_cx_util_einv_error`. The elements are recognized by their local names along their path from the root, so the namespace prefixes may be any - `ram:`, `cac:`, a default namespace or others.
+
+## What is skipped
+
+An element the model has no place for is left out, with everything inside it. `read( )` cannot return that list beside the invoice, so the class of the syntax keeps it until the next read: `skipped( )` of `zabaputil_cl_util_einv_cii` or `zabaputil_cl_util_einv_ubl` returns it. Call the class of the syntax directly when you want the list:
+
+```abap
+CLASS zcl_inbound_invoice DEFINITION PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    "! A received CII invoice, and what of it was left out
+    METHODS receive
+      IMPORTING
+        xml     TYPE xstring
+      EXPORTING
+        invoice TYPE zabaputil_cl_util_einv=>ty_s_invoice
+        skipped TYPE string_table.
+ENDCLASS.
+
+CLASS zcl_inbound_invoice IMPLEMENTATION.
+  METHOD receive.
+    invoice = zabaputil_cl_util_einv_cii=>read( xml ).
+    skipped = zabaputil_cl_util_einv_cii=>skipped( ).
+  ENDMETHOD.
+ENDCLASS.
+```
+
+`skipped( )` holds one row per entry, in the order of the document:
+
+- **an element the model has no place for**: its path, the local names from the root separated by `/`;
+- **a value that could not be read** - a number or a date that is none: its path, a blank, and the text as it was.
+
+For a CII invoice whose delivery names a ship-from party (`ShipFromTradeParty`, which the model has no field for) and whose quantity reads `twelve`, the list is:
+
+```text
+/CrossIndustryInvoice/SupplyChainTradeTransaction/IncludedSupplyChainTradeLineItem/SpecifiedLineTradeDelivery/BilledQuantity twelve
+/CrossIndustryInvoice/SupplyChainTradeTransaction/ApplicableHeaderTradeDelivery/ShipFromTradeParty
+```
+
+The field of a value that could not be read stays initial - here the quantity of the line is 0. An empty list means: everything the document held has a field in the invoice. The UBL reader writes its paths from its root, `/Invoice/...` or `/CreditNote/...`.
+
+Some elements are read in a way the model asks for, rather than skipped:
+
+| In the XML | In the invoice |
+| --- | --- |
+| CII: several notes of one line, several payment term descriptions | One text, the parts joined with a line feed |
+| CII: several payment means | Type code and text of the first; the accounts of all of them |
+| CII `AdditionalReferencedDocument` of the header | By its type code: `916` an attachment, `50` the tender reference (`BT-17`), `130` the invoiced object (`BT-18`); any other is skipped |
+| CII `SpecifiedTaxRegistration/ID` | By its scheme: `VA` the VAT identifier, `FC` the tax registration identifier; any other is skipped |
+| CII `SpecifiedProcuringProject/Name` | Read and dropped: the model holds the project identifier (`BT-11`) only |
+| UBL note `#code#text` | Subject code (`BT-21`) and text (`BT-22`) |
+| UBL order identifier `NA` | No purchase order reference (`BT-13`) |
+| UBL `AdditionalDocumentReference` | Without type code or `916` an attachment, `130` `BT-18`, `50` `BT-11`; any other is skipped |
+| UBL `BT-8` codes `3`, `35`, `432` | The codes of CII, `5`, `29`, `72` |
+| UBL network of a payment card | Dropped - the model has no field for it |
+
+Texts are taken as they are; numbers and dates are condensed first.
+
+## Amounts with more than 2 decimals
+
+An amount of the model has 2 decimals, so reading would round a third decimal away silently. The readers note it instead: `findings( )` of `zabaputil_cl_util_einv_cii` or `zabaputil_cl_util_einv_ubl` lists every amount written with more than 2 decimals, as a finding of its rule (`BR-DEC-n`), with the path of the element in the XML. [`validate( )`](./validating) returns these findings together with those of the rules.
+
+## Document types
+
+`read( )` takes any type code (`BT-3`) - a corrected invoice (`384`) is read like any other. `write( )` writes only `380` and `381`, so such an invoice cannot be written again as it is.
+
+## Round trip
+
+What `write( )` writes, `read( )` returns as the same data - the unit tests show it for every sample invoice of the library and for an invoice with every field of the model filled, in both syntaxes. A few values differ by design: `BT-24` is the one of the profile written, and `BT-111` comes back only when the VAT accounting currency differs from the invoice currency.
+
+The library also reads the valid CII instances of two public test collections (the XRechnung test suite `v2026-08-31` and the ZUGFeRD corpus), writes each again and reads it again; its `AGENTS.md` records **52 of 55** with the same data. The three that differ have the type codes `384` and `389`, which the writer does not write.
+
+## Large files
+
+Under the transpiler a very large document is slow: the library's `AGENTS.md` notes that the 25 MB invoice of 26,000 lines of the ZUGFeRD corpus does not finish within 5 minutes there. On an SAP system the XML reader of the kernel does that work; the library gives no figure for it.
+
+## Reading a PDF
+
+`read( )` reads XML. To read a ZUGFeRD or Factur-X PDF, the XML has to be taken out of the PDF first - abap-einvoice does not do that, see [What is not supported](./not-supported).
