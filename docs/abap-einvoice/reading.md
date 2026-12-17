@@ -103,6 +103,40 @@ The library also reads the valid CII instances of two public test collections (t
 
 Under the transpiler a very large document is slow: the library's `AGENTS.md` notes that the 25 MB invoice of 26,000 lines of the ZUGFeRD corpus does not finish within 5 minutes there. On an SAP system the XML reader of the kernel does that work; the library gives no figure for it.
 
-## Reading a PDF
+## Reading a received PDF
 
-`read( )` reads XML. To read a ZUGFeRD or Factur-X PDF, the XML has to be taken out of the PDF first. abap-einvoice does not do that, and abap-pdf has no method yet that returns the attachments of a file - see [What is not supported](./not-supported#pdf).
+A ZUGFeRD or Factur-X file is a PDF with the XML embedded. abap-pdf takes the embedded files out with `zabaputil_cl_util_pdf_reader=>attachments( )`; `read( )` and `validate( )` then take the one that is an invoice:
+
+```abap
+CLASS zcl_received_zugferd DEFINITION PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    METHODS read_pdf
+      IMPORTING
+        iv_pdf     TYPE xstring
+      EXPORTING
+        es_invoice TYPE zabaputil_cl_util_einv=>ty_s_invoice
+        et_finding TYPE zabaputil_cl_util_einv=>ty_t_finding.
+ENDCLASS.
+
+CLASS zcl_received_zugferd IMPLEMENTATION.
+  METHOD read_pdf.
+    " the files embedded into the PDF - abap-pdf
+    DATA(lt_attachment) = zabaputil_cl_util_pdf_reader=>attachments( iv_pdf ).
+
+    " the invoice is the attachment read( ) takes - CII or UBL; it raises for any other file
+    LOOP AT lt_attachment INTO DATA(ls_attachment).
+      TRY.
+          es_invoice = zabaputil_cl_util_einv=>read( ls_attachment-content ).
+          et_finding = zabaputil_cl_util_einv=>validate( ls_attachment-content ).
+          RETURN.
+        CATCH zabaputil_cx_util_einv_error ##NO_HANDLER.
+      ENDTRY.
+    ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+- **Two libraries.** `attachments( )` is part of abap-pdf, so both are installed - see [ZUGFeRD files](/abap-pdf/zugferd).
+- **Each attachment** comes with its name, media type, description, the relation PDF/A-3 gives it (`Data`, `Alternative`, ...) and its bytes. The loop above does not rely on the name `factur-x.xml`: it takes the first file `read( )` accepts.
+- **What raises:** `attachments( )` raises `zabaputil_cx_util_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter other than FlateDecode.
+- **How it is checked:** the library's workflow `zugferd_pdf` writes one invoice of each profile as a PDF with abap-pdf, has Mustang validate the file, reads it back with `attachments( )` and `read( )` and compares the invoice with the one that went in.

@@ -25,7 +25,7 @@ This page lists what abap-einvoice does not do, so that you know before you buil
 ## PDF
 
 - **No PDF.** A ZUGFeRD or Factur-X file is a PDF/A-3 with the CII XML embedded. abap-einvoice writes the XML only. The PDF is the work of abap-pdf, whose method `attach_invoice( )` of `zabaputil_cl_util_pdf` embeds an XML - see [ZUGFeRD files](/abap-pdf/zugferd). The two libraries are installed separately; the workflow `zugferd_pdf` of abap-einvoice uses abap-pdf at a pinned commit to make one file per profile for Mustang.
-- **No XML from a received PDF.** `read( )` takes XML. Taking the XML out of a ZUGFeRD or Factur-X PDF needs a method that returns the attachments of a file, which abap-pdf does not have yet.
+- **A received PDF takes two libraries.** abap-einvoice reads XML; the XML is taken out of a ZUGFeRD or Factur-X PDF by `attachments( )` of abap-pdf - see [Reading a received PDF](./reading#reading-a-received-pdf).
 
 ## Around the invoice
 

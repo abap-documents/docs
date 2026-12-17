@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `9bbeaff` - source: [zabaputil_cx_util_einv_error.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9bbeaffb580f4a7d8c6c8b6e9fd319901338849c/src/zabaputil_cx_util_einv_error.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `bdced0d` - source: [zabaputil_cx_util_einv_error.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/bdced0d4dd683446516d9efe5c670290f797f2d4/src/zabaputil_cx_util_einv_error.clas.abap)
 
 Inherits from `cx_no_check`.
 

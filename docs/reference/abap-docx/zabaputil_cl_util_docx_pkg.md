@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `984d966` - source: [zabaputil_cl_util_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/984d966cb83aee9d3547bc0fe4658b1443a2a974/src/zabaputil_cl_util_docx_pkg.clas.abap)
+Class of [abap-docx](/abap-docx/) at `3a9034e` - source: [zabaputil_cl_util_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/3a9034e36aea6263a64a90a4e450815ed733b186/src/zabaputil_cl_util_docx_pkg.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - the package: ZIP, parts, relationships&lt;/p&gt; A package of the Open Packaging Conventions (ECMA-376 Part 2): the ZIP, the parts in it, their content types and their relationships. It knows nothing about Word - a library for another Office format can take it. A part is named as in the ZIP, without a leading slash (word/document.xml); names are compared without regard to case, as the conventions compare them. The relationships of the package itself are those of the part with the empty name. The XML of [Content_Types].xml and of a relationships part is changed where a change needs it and kept as it came in everywhere else; a part that was not changed goes into render( ) byte for byte as load( ) found it. The class also holds the small scanner of XML tags the DOCX classes share: xml_tags( ) finds the tags of a text with their offsets, so that a caller changes a document where it has to and leaves the rest untouched.
 
