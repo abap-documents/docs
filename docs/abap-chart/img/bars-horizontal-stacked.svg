@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Hours per team</title>
+<desc>Stacked horizontal bar chart: 3 categories from Warehouse to Service, 2 series (Planned, Overtime), values from 30 to 640.</desc>
+<rect x="0" y="0" width="640" height="260" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Hours per team</text>
+<rect x="248.65" y="235.8" width="10" height="10" fill="#004488"/>
+<text x="264.65" y="245.11" font-size="12" fill="#444444">Planned</text>
+<rect x="326.68" y="235.8" width="10" height="10" fill="#DDAA33"/>
+<text x="342.68" y="245.11" font-size="12" fill="#444444">Overtime</text>
+<text x="73.36" y="72.97" font-size="12" text-anchor="end" fill="#444444">Warehouse</text>
+<text x="73.36" y="127.9" font-size="12" text-anchor="end" fill="#444444">Shipping</text>
+<text x="73.36" y="182.83" font-size="12" text-anchor="end" fill="#444444">Service</text>
+<line x1="146.69" y1="41.2" x2="146.69" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="214.02" y1="41.2" x2="214.02" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="281.34" y1="41.2" x2="281.34" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="348.67" y1="41.2" x2="348.67" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="416" y1="41.2" x2="416" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="483.33" y1="41.2" x2="483.33" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="550.66" y1="41.2" x2="550.66" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<line x1="617.99" y1="41.2" x2="617.99" y2="205.98" stroke="#DDDDDD" stroke-width="1"/>
+<text x="79.36" y="220.6" font-size="12" text-anchor="middle" fill="#444444">0</text>
+<text x="146.69" y="220.6" font-size="12" text-anchor="middle" fill="#444444">100</text>
+<text x="214.02" y="220.6" font-size="12" text-anchor="middle" fill="#444444">200</text>
+<text x="281.34" y="220.6" font-size="12" text-anchor="middle" fill="#444444">300</text>
+<text x="348.67" y="220.6" font-size="12" text-anchor="middle" fill="#444444">400</text>
+<text x="416" y="220.6" font-size="12" text-anchor="middle" fill="#444444">500</text>
+<text x="483.33" y="220.6" font-size="12" text-anchor="middle" fill="#444444">600</text>
+<text x="550.66" y="220.6" font-size="12" text-anchor="middle" fill="#444444">700</text>
+<text x="617.99" y="220.6" font-size="12" text-anchor="middle" fill="#444444">800</text>
+<rect x="79.36" y="46.69" width="430.91" height="43.94" fill="#004488"/>
+<rect x="510.26" y="46.69" width="57.23" height="43.94" fill="#DDAA33"/>
+<rect x="79.36" y="101.62" width="323.18" height="43.94" fill="#004488"/>
+<rect x="402.54" y="101.62" width="80.8" height="43.94" fill="#DDAA33"/>
+<rect x="79.36" y="156.55" width="215.45" height="43.94" fill="#004488"/>
+<rect x="294.81" y="156.55" width="20.2" height="43.94" fill="#DDAA33"/>
+<line x1="79.36" y1="41.2" x2="79.36" y2="205.98" stroke="#666666" stroke-width="1"/>
+</svg>

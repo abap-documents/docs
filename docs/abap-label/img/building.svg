@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="50mm" viewBox="0 0 640 400">
+<rect width="640" height="400" fill="#fff"/>
+<rect x="10" y="10" width="620" height="380" fill="none" stroke="#000" stroke-width="4"/>
+<rect x="496" y="32" width="112" height="48" fill="#000"/>
+<text transform="translate(32,32)" y="38.4" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="48" xml:space="preserve">Example AG</text>
+<text transform="translate(32,112)" y="25.6" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve">Musterstraße 1</text>
+<text transform="translate(32,160) scale(0.75,1)" y="25.6" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve">12345 Example City</text>
+<rect x="8" y="216" width="624" height="2" fill="#000"/>
+<rect x="400" y="216" width="2" height="176" fill="#000"/>
+<path d="M432 368H436L600 240H596Z" fill="#000"/>
+<rect x="33.5" y="249.5" width="333" height="109" rx="26.5" fill="none" stroke="#000" stroke-width="3"/>
+<text transform="translate(56,280)" y="38.4" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="48" xml:space="preserve">BIN 04-12</text>
+<text transform="translate(600,96) rotate(90)" y="19.2" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="24" xml:space="preserve">FRAGILE</text>
+</svg>

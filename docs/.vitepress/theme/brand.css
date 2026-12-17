@@ -1,0 +1,20 @@
+/* The one brand color of the site, the red of abap-documents - everything
+   else is the default theme. Contrast (WCAG 2): light mode, a link #C0454F
+   on white 4.99:1, hover #A2393F 6.58:1, white on a button 4.99:1 and
+   6.58:1 on hover; dark mode, a link #DF6970 on #1b1b1f 5.23:1, its hover
+   #E8868C 6.72:1, white on a button as in light mode. */
+:root {
+  --vp-c-brand-1: #C0454F;
+  --vp-c-brand-2: #A2393F;
+  --vp-c-brand-3: #C0454F;
+  --vp-c-brand-soft: rgba(192, 69, 79, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #DF6970;
+  --vp-c-brand-2: #E8868C;
+  --vp-c-brand-3: #C0454F;
+  --vp-c-brand-soft: rgba(223, 105, 112, 0.16);
+  --vp-button-brand-hover-bg: #A2393F;
+  --vp-button-brand-active-bg: #A2393F;
+}

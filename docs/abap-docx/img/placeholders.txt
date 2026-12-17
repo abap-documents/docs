@@ -1,0 +1,10 @@
+| NUMBER |  | value |  |
+| DATE | date | value |  |
+| NOTE |  | condition |  |
+| NOTE |  | value |  |
+| T_ITEMS |  | repeat |  |
+| MATNR |  | value | T_ITEMS |
+| MENGE | quantity:MEINS | value | T_ITEMS |
+| T_SERIALS |  | repeat | T_ITEMS |
+| SERNR |  | value | T_SERIALS |
+| NETWR | amount:WAERS | value |  |

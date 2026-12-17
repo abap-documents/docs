@@ -1,0 +1,4 @@
+<w:p><w:r><w:t xml:space="preserve">A-100</w:t></w:r></w:p><w:p><w:r>[picture]</w:r></w:p><w:p><w:r><w:t xml:space="preserve">B-200</w:t></w:r></w:p><w:p></w:p><w:p><w:r><w:t xml:space="preserve">C-300</w:t></w:r></w:p><w:p><w:r>[picture]</w:r></w:p>
+rIdImage1 -> word/media/image1.png
+rId2 -> word/media/image_filled1.png
+rId3 -> word/media/image_filled2.png

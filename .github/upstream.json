@@ -1,0 +1,42 @@
+{
+  "libraries": [
+    {
+      "name": "abap-pdf",
+      "repository": "https://github.com/abap-util/abap-pdf",
+      "commit": "41e59886654559e1f7131d20531a8b9b1a75b2fb"
+    },
+    {
+      "name": "abap-einvoice",
+      "repository": "https://github.com/abap-documents/abap-einvoice",
+      "commit": "9bbeaffb580f4a7d8c6c8b6e9fd319901338849c"
+    },
+    {
+      "name": "abap-docx",
+      "repository": "https://github.com/abap-documents/abap-docx",
+      "commit": "984d966cb83aee9d3547bc0fe4658b1443a2a974"
+    },
+    {
+      "name": "abap-label",
+      "repository": "https://github.com/abap-documents/abap-label",
+      "commit": "2f0e8c68ec4340f51ceb81b9cffd75948c1cb84b"
+    },
+    {
+      "name": "abap-chart",
+      "repository": "https://github.com/abap-documents/abap-chart",
+      "commit": "0f860d08b478f30dc3fbd88a0d3dfb96c65772cd"
+    },
+    {
+      "name": "samples",
+      "repository": "https://github.com/abap-documents/samples",
+      "commit": "db0f69d6894023528affd271df2224225d775e6b"
+    }
+  ],
+  "tools": [
+    {
+      "name": "open-abap-core",
+      "repository": "https://github.com/open-abap/open-abap-core",
+      "commit": "1a2e3379d87d1239e67477517eed00008d70e04b",
+      "for": "the runtime library of the transpiler, for npm run pictures"
+    }
+  ]
+}

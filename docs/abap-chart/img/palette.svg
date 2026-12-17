@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>The default palette</title>
+<desc>Pie chart: 8 categories from North to Hills, 1 series (SHARE), values from 8 to 8.</desc>
+<rect x="0" y="0" width="640" height="320" fill="#FFFFFF"/>
+<text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">The default palette</text>
+<rect x="27.61" y="281.4" width="10" height="10" fill="#004488"/>
+<text x="43.61" y="290.71" font-size="12" fill="#444444">North (13 %)</text>
+<rect x="129.62" y="281.4" width="10" height="10" fill="#DDAA33"/>
+<text x="145.62" y="290.71" font-size="12" fill="#444444">East (13 %)</text>
+<rect x="226.31" y="281.4" width="10" height="10" fill="#BB5566"/>
+<text x="242.31" y="290.71" font-size="12" fill="#444444">South (13 %)</text>
+<rect x="330.34" y="281.4" width="10" height="10" fill="#88CCEE"/>
+<text x="346.34" y="290.71" font-size="12" fill="#444444">West (13 %)</text>
+<rect x="430.36" y="281.4" width="10" height="10" fill="#117733"/>
+<text x="446.36" y="290.71" font-size="12" fill="#444444">Alps (13 %)</text>
+<rect x="526.37" y="281.4" width="10" height="10" fill="#882255"/>
+<text x="542.37" y="290.71" font-size="12" fill="#444444">Coast (13 %)</text>
+<rect x="228.99" y="295.8" width="10" height="10" fill="#999933"/>
+<text x="244.99" y="305.11" font-size="12" fill="#444444">Lakes (13 %)</text>
+<rect x="333.68" y="295.8" width="10" height="10" fill="#AA4499"/>
+<text x="349.68" y="305.11" font-size="12" fill="#444444">Hills (13 %)</text>
+<path d="M 320 155.2 L 320 45.2 A 110 110 0 0 1 397.78 77.42 Z" fill="#004488" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 397.78 77.42 A 110 110 0 0 1 430 155.2 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 430 155.2 A 110 110 0 0 1 397.78 232.98 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 397.78 232.98 A 110 110 0 0 1 320 265.2 Z" fill="#88CCEE" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 320 265.2 A 110 110 0 0 1 242.22 232.98 Z" fill="#117733" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 242.22 232.98 A 110 110 0 0 1 210 155.2 Z" fill="#882255" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 210 155.2 A 110 110 0 0 1 242.22 77.42 Z" fill="#999933" stroke="#FFFFFF" stroke-width="1"/>
+<path d="M 320 155.2 L 242.22 77.42 A 110 110 0 0 1 320 45.2 Z" fill="#AA4499" stroke="#FFFFFF" stroke-width="1"/>
+<text x="347.36" y="93.45" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+<text x="386.06" y="132.15" font-size="12" text-anchor="middle" fill="#222222">13 %</text>
+<text x="386.06" y="186.87" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+<text x="347.36" y="225.57" font-size="12" text-anchor="middle" fill="#222222">13 %</text>
+<text x="292.64" y="225.57" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+<text x="253.94" y="186.87" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+<text x="253.94" y="132.15" font-size="12" text-anchor="middle" fill="#222222">13 %</text>
+<text x="292.64" y="93.45" font-size="12" text-anchor="middle" fill="#FFFFFF">13 %</text>
+</svg>

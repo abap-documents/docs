@@ -1,0 +1,2 @@
+DOCX_PACKAGE - the data is no ZIP archive
+ZIP_PARSE_ERROR - the data is no ZIP archive

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="55mm" viewBox="0 0 800 440">
+<rect width="800" height="440" fill="#fff"/>
+<text transform="translate(32,32) scale(0.9259,1)" y="28.8" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="36" xml:space="preserve">A Bin 04-12</text>
+<text transform="translate(32,80) scale(1.0606,1)" y="26.4" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="33" xml:space="preserve">B Bin 04-12</text>
+<text transform="translate(32,128) scale(0.9259,1)" y="28.8" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="36" xml:space="preserve">D Bin 04-12</text>
+<text transform="translate(32,176) scale(0.8929,1)" y="22.4" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="28" xml:space="preserve">E 4711</text>
+<text transform="translate(32,224) scale(0.8333,1)" y="20.8" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="26" xml:space="preserve">F Bin 04-12</text>
+<text transform="translate(32,272) scale(1.0317,1)" y="33.6" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="42" xml:space="preserve">H 4711</text>
+<text transform="translate(32,336) scale(1.1111,1)" y="48" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-weight="normal" font-size="60" xml:space="preserve">G XL</text>
+<text transform="translate(368,32)" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="24" xml:space="preserve"><tspan x="0" y="19.2" textLength="400" lengthAdjust="spacing">Store dry and upright. Do not</tspan><tspan x="0" y="43.2" textLength="400" lengthAdjust="spacing">stack more than two pallets.</tspan><tspan x="0" y="67.2" textLength="400" lengthAdjust="spacing">Return the pallet to ACME</tspan><tspan x="0" y="91.2">GmbH.</tspan></text>
+<text transform="translate(368,240)" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve"><tspan x="200" y="25.6">Example AG</tspan><tspan x="200" y="57.6">Musterstraße 1</tspan><tspan x="200" y="89.6">12345 Example City</tspan></text>
+</svg>

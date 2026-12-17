@@ -1,0 +1,4 @@
+| Item | Material | Quantity | Delivery date |
+| 000010 | A-100 Bracket | 12 | 12/16/2026 |
+| 000020 | B-200 Cable
+5 m | 2.5 | 12/18/2026 |

@@ -1,0 +1,30 @@
+{
+  "name": "abap-documents-docs",
+  "private": true,
+  "type": "module",
+  "description": "The documentation of the libraries of abap-documents",
+  "license": "MIT",
+  "scripts": {
+    "deps": "node scripts/upstream.mjs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "npm run generate:llms && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "check": "npm run deps && npm test && npm run check:examples && npm run check:api-names && npm run check:reference && npm run check:samples && npm run docs:build && npm run check:links",
+    "test": "node scripts/check-sidebar.mjs && node --test \"test/*.test.mjs\"",
+    "check:examples": "node scripts/check-examples.mjs",
+    "check:api-names": "node scripts/check-api-names.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "generate:llms": "node scripts/generate-llms.mjs",
+    "pictures": "node scripts/pictures.mjs",
+    "generate:reference": "node scripts/generate-reference.mjs",
+    "check:reference": "node scripts/check-reference.mjs",
+    "generate:samples": "node scripts/generate-samples.mjs",
+    "check:samples": "node scripts/check-samples.mjs"
+  },
+  "devDependencies": {
+    "@abaplint/core": "^2.120.146",
+    "@abaplint/runtime": "2.14.41",
+    "@abaplint/transpiler-cli": "2.14.41",
+    "vitepress": "1.6.4"
+  }
+}
