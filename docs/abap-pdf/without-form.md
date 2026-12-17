@@ -41,7 +41,7 @@ DATA(lv_pdf) = lo_pdf->render( ).
 | `add_page( )` | A new page at the end, of the size of the document - or of its own `format`, `orientation`, or `width` and `height` in the unit of the document |
 | `page( val )`, `page_count( )` | A page by its number (from 1), the number of pages |
 | `font( name )` | A standard font: `Helvetica`, `Times-Roman`, `Courier` and their cuts - see [Images and fonts](./images-fonts) |
-| `font_ttf( content )` | A TrueType or OpenType font, embedded |
+| `font_ttf( content )` | A TrueType or OpenType font, embedded - a file of your own or the [built-in font](./images-fonts#the-built-in-font) |
 | `image( content )` | A PNG or JPEG file, to be placed on pages as often as needed; the file holds it once |
 | `set_info( title author subject keywords creator )` | The document properties a viewer shows |
 | `add_bookmark( title page y level )` | An entry of the outline a viewer shows beside the pages |

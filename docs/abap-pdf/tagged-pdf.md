@@ -6,52 +6,48 @@ A tagged PDF has a structure tree beside its pages: it says what is a heading, a
 
 ## A tagged form
 
+<!-- picture: img/accessible-note.png from lv_pdf dpi 50 -->
 ```abap
-CLASS zcl_accessible_note DEFINITION PUBLIC FINAL CREATE PUBLIC.
-  PUBLIC SECTION.
-    "! @parameter font | the bytes of a TrueType file (.ttf)
-    "! @parameter logo | a PNG or JPEG file
-    CLASS-METHODS render
-      IMPORTING
-        font          TYPE xstring
-        logo          TYPE xstring
-      RETURNING
-        VALUE(result) TYPE xstring.
-ENDCLASS.
+TYPES: BEGIN OF ty_s_item,
+         text     TYPE string,
+         quantity TYPE i,
+       END OF ty_s_item.
+TYPES: BEGIN OF ty_s_note,
+         t_item TYPE STANDARD TABLE OF ty_s_item WITH EMPTY KEY,
+       END OF ty_s_note.
 
-CLASS zcl_accessible_note IMPLEMENTATION.
-  METHOD render.
-    TYPES: BEGIN OF ty_s_item,
-             text     TYPE string,
-             quantity TYPE i,
-           END OF ty_s_item.
-    TYPES: BEGIN OF ty_s_note,
-             t_item TYPE STANDARD TABLE OF ty_s_item WITH EMPTY KEY,
-           END OF ty_s_note.
+DATA(ls_note) = VALUE ty_s_note( t_item = VALUE #( ( text = `Pump` quantity = 2 )
+                                                   ( text = `Valve` quantity = 10 ) ) ).
 
-    DATA(ls_note) = VALUE ty_s_note( t_item = VALUE #( ( text = `Pump` quantity = 2 )
-                                                       ( text = `Valve` quantity = 10 ) ) ).
+" the logo: an 8 x 8 pixel PNG file in blue and yellow stripes
+DATA lv_logo TYPE xstring.
+lv_logo = `89504E470D0A1A0A0000000D49484452000000080000000808020000004B6D29DC000000244944`
+       && `415478DA63908F5F01449FB6B30211329B01AB2890C18055142A81D534063AD8010069555A81D9`
+       && `730F920000000049454E44AE426082`.
 
-    DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-    ls_form-title = `Delivery note 80004711`.
-    ls_form-language = `en`.
-    ls_form-pdfua = abap_true.
-    ls_form-fallback_font = font.
-    ls_form-footer = `Page {page} of {pages}`.
-    ls_form-t_element = VALUE #(
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-image fixed = abap_true x = 150 y = 15 w = 40
-        image = logo alt = `ACME GmbH` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 16 bookmark = 1 text = `Delivery note 80004711` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `ACME GmbH delivers to Example AG:` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_ITEM`
-        t_column = VALUE #( ( name = `TEXT` title = `Item` )
-                            ( name = `QUANTITY` title = `Quantity` align = `R` ) ) )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode text = `80004711` size = 8 ) ).
-    result = zabaputil_cl_util_pdf_form=>render( val  = ls_form
-                                                 data = ls_note ).
-  ENDMETHOD.
-ENDCLASS.
+DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+ls_form-title = `Delivery note 80004711`.
+ls_form-language = `en`.
+ls_form-pdfua = abap_true.
+ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+ls_form-margin_top = 40.
+ls_form-footer = `Page {page} of {pages}`.
+ls_form-t_element = VALUE #(
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-image fixed = abap_true x = 175 y = 15 w = 15
+    image = lv_logo alt = `ACME GmbH` )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 16 bookmark = 1 text = `Delivery note 80004711` )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `ACME GmbH delivers to Example AG:` )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_ITEM`
+    t_column = VALUE #( ( name = `TEXT` title = `Item` )
+                        ( name = `QUANTITY` title = `Quantity` align = `R` ) ) )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode text = `80004711` size = 8 ) ).
+DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( val  = ls_form
+                                                   data = ls_note ).
 ```
+
+![An A4 page: the striped logo at the top right, the heading "Delivery note 80004711", a sentence, a table of two items, a barcode and "Page 1 of 1" at the bottom](./img/accessible-note.png)
+
+What a sighted reader sees is the same as without `pdfua`; what changes is the structure tree beside the page.
 
 A form with `pdfua` needs:
 
@@ -59,7 +55,7 @@ A form with `pdfua` needs:
 | --- | --- |
 | `title` | A viewer shows it instead of the file name |
 | `language` | What a screen reader reads the texts in: `en`, `de-DE` |
-| `fallback_font` | Every font is embedded, as in [PDF/A](./pdfa-attachments): every text is written in this TrueType font |
+| `fallback_font` | Every font is embedded, as in [PDF/A](./pdfa-attachments): every text is written in this TrueType font - the [built-in font](./images-fonts#the-built-in-font) or a file of your own |
 
 Without a title or a language `build( )` raises `zabaputil_cx_util_pdf_error` (`PDF/UA: the form needs a title and a language`), without a fallback font too. `pdfua` and `pdfa` may be set together.
 
@@ -86,8 +82,6 @@ In a flow form the fixed elements are drawn last and read first; an absolute for
 CLASS zcl_accessible_page DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
     CLASS-METHODS render
-      IMPORTING
-        font          TYPE xstring
       RETURNING
         VALUE(result) TYPE xstring.
 ENDCLASS.
@@ -99,7 +93,7 @@ CLASS zcl_accessible_page IMPLEMENTATION.
     lo_pdf->set_info( title = `Opening hours` ).
     lo_pdf->set_language( `en` ).
 
-    DATA(lo_font) = lo_pdf->font_ttf( font ).
+    DATA(lo_font) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>regular( ) ).
     DATA(lo_layout) = NEW zabaputil_cl_util_pdf_layout( lo_pdf ).
     lo_layout->set_font( font = lo_font
                          size = 18 ).

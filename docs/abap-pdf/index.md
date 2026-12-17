@@ -85,9 +85,9 @@ Nobody has to write the text of `get( )` by hand: the [editor](./editor) draws t
 - Tables over several pages with their header row repeated, sums, subtotals and carry-over - [Tables](./tables)
 - Headers and footers with page numbers, a header of its own on the first page - [Headers, footers and page numbers](./headers-footers)
 - One form in several languages - [Printing](./printing)
-- Images (PNG, JPEG, SVG drawn as lines), the standard fonts and embedded TrueType fonts - [Images and fonts](./images-fonts)
+- Images (PNG, JPEG, SVG drawn as lines), the standard fonts, embedded TrueType fonts and a built-in font for the Latin languages of Europe - [Images and fonts](./images-fonts)
 - Barcodes: Code 128, GS1-128, EAN-13, QR, Data Matrix - [Barcodes](./barcodes)
-- PDF/A-3b and attachments - [PDF/A and attachments](./pdfa-attachments), and ZUGFeRD / Factur-X files - [ZUGFeRD files](./zugferd)
+- PDF/A-3b without a font file of your own, attachments, and reading the attachments of a PDF - [PDF/A and attachments](./pdfa-attachments); ZUGFeRD / Factur-X files, written and read - [ZUGFeRD files](./zugferd)
 
 ## Where it runs
 

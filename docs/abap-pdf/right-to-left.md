@@ -45,7 +45,7 @@ ENDCLASS.
 ```
 
 - **The text is written in the order it is read** - as it comes from the database. The library turns every line into the order it is drawn in.
-- **A font**: the standard fonts have no Hebrew or Arabic letters, so the form needs a `fallback_font` that has them - see [Images and fonts](./images-fonts). For Arabic it needs glyphs for the Arabic presentation forms of Unicode (DejaVu Sans, Noto Naskh Arabic and most Arabic fonts have them); a font that joins letters only through its OpenType tables shows isolated letters.
+- **A font**: the standard fonts have no Hebrew or Arabic letters, and neither has the [built-in font](./images-fonts#the-built-in-font), so the form needs a font file of your own as `fallback_font` that has them. For Arabic it needs glyphs for the Arabic presentation forms of Unicode (the full DejaVu Sans, Noto Naskh Arabic and most Arabic fonts have them); a font that joins letters only through its OpenType tables shows isolated letters.
 - **`rtl` of the form** mirrors its tables - the first column at the right margin, the next ones to its left - and ends a text that has no `align` of its own at the right margin.
 
 Without `rtl` the lines are still drawn from right to left; only the alignment and the order of the columns stay as they are.
