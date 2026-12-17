@@ -28,6 +28,10 @@
         "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_demo"
       },
       {
+        "text": "zabaputil_cl_util_pdf_font_emb",
+        "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_font_emb"
+      },
+      {
         "text": "zabaputil_cl_util_pdf_font_std",
         "link": "/reference/abap-pdf/zabaputil_cl_util_pdf_font_std"
       },

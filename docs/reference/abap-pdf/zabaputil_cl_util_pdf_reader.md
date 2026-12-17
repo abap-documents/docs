@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `41e5988` - source: [zabaputil_cl_util_pdf_reader.clas.abap](https://github.com/abap-util/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/src/zabaputil_cl_util_pdf_reader.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `5a9dc00` - source: [zabaputil_cl_util_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/5a9dc00534174ccafc2680fd6cda1fb28292e3dc/src/zabaputil_cl_util_pdf_reader.clas.abap)
 
 ## Methods
 
@@ -22,6 +22,7 @@ Class of [abap-pdf](/abap-pdf/) at `41e5988` - source: [zabaputil_cl_util_pdf_re
 | [`origin_y`](#origin-y) |  |
 | [`tokens`](#tokens) | The tokens of a text of PDF syntax: numbers, names, strings, brackets, keywords - for the structure, not for content streams |
 | [`dict_value`](#dict-value) | The value of a key of a dictionary, as it is written: `12 0 R`, `[0 0 595 842]`, `&lt;&lt; ... |
+| [`attachments`](#attachments) | The files embedded into a PDF: those of the /EmbeddedFiles name tree of the catalog, then those of its /AF array that the tree does not have - each once. |
 
 ### constructor
 
@@ -30,7 +31,7 @@ Class of [abap-pdf](/abap-pdf/) at `41e5988` - source: [zabaputil_cl_util_pdf_re
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `content` | importing | `xstring` |  | the bytes of the PDF file |
-| `page` | importing | `i` | `1` | the page to import, from 1 |
+| `page` | importing | `i` | `1` | the page to import, from 1; 0 chooses none - the file is read, write( ) raises |
 | `resource` | importing | `clike` | `` `P1` `` | the name in the resource dictionary, `P1` |
 
 ### resource
@@ -129,6 +130,17 @@ Class of [abap-pdf](/abap-pdf/) at `41e5988` - source: [zabaputil_cl_util_pdf_re
 | `dict` | importing | `string` |  | the dictionary, with or without its brackets |
 | `key` | importing | `clike` |  | the key without the slash |
 | `result` | returning | `string` |  |  |
+
+### attachments
+
+*Static method.* The files embedded into a PDF: those of the /EmbeddedFiles name tree of the catalog, then those of its /AF array that the tree does not have - each once. A file specification without an embedded file (a reference to a file outside) is not one. Raises for a file that is no PDF or is encrypted, a name tree that is damaged, and a stream with a filter other than FlateDecode
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `content` | importing | `xstring` |  | the bytes of the PDF file |
+| `result` | returning | `ty_t_attachment` |  |  |
+
+Raises `zabaputil_cx_util_pdf_error`.
 
 :::
 

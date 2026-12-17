@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `41e5988` - source: [zabaputil_cl_util_pdf_image.clas.abap](https://github.com/abap-util/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/src/zabaputil_cl_util_pdf_image.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `5a9dc00` - source: [zabaputil_cl_util_pdf_image.clas.abap](https://github.com/abap-documents/abap-pdf/blob/5a9dc00534174ccafc2680fd6cda1fb28292e3dc/src/zabaputil_cl_util_pdf_image.clas.abap)
 
 ## Methods
 

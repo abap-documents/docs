@@ -18,7 +18,7 @@ program.
 
    | Library | Repository |
    | --- | --- |
-   | abap-pdf | `https://github.com/abap-util/abap-pdf` |
+   | abap-pdf | `https://github.com/abap-documents/abap-pdf` |
    | abap-einvoice | `https://github.com/abap-documents/abap-einvoice` |
    | abap-docx | `https://github.com/abap-documents/abap-docx` |
    | abap-label | `https://github.com/abap-documents/abap-label` |
