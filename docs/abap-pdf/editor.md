@@ -20,7 +20,7 @@ What a class holds is the text `zabaputil_cl_util_pdf_form=>stringify( )` writes
 - `zabaputil_cl_util_pdf_source=>with_form( )` puts a form into the source of an existing class: the body of its `get( )` is replaced, everything else stays as it was written. A class without the method gets it.
 - `zabaputil_cl_util_pdf_source=>class_of_form( )` writes a whole class for a form that has none: an attribute for every field the form names - a text for a placeholder, a date for `{BSTDK:date}`, a time for `:time`, a packed number for `:number`, `:amount` and `:quantity`, a table with a text component per column for a `TABLE` element, `xstring` for an image from the data - and a `get( )` that returns the text.
 
-In both, the text is cut into literals of 100 characters joined by `&&`, as in the [demo class](https://github.com/abap-util/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/src/zabaputil_cl_util_pdf_demo.clas.abap) of the library.
+In both, the text is cut into literals of 100 characters joined by `&&`, as in the [demo class](https://github.com/abap-documents/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/src/zabaputil_cl_util_pdf_demo.clas.abap) of the library.
 
 ```abap
 DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).

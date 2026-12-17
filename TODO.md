@@ -94,7 +94,7 @@ feeds it a page it must refuse.
 ## 3 - The chapter abap-pdf
 
 One page per line, each from the code of
-[abap-pdf](https://github.com/abap-util/abap-pdf) at its pin, each with an example that
+[abap-pdf](https://github.com/abap-documents/abap-pdf) at its pin, each with an example that
 `check:examples` compiles and, where a picture says more, a picture of the result made by
 running the example.
 

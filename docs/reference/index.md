@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `41e5988` of [abap-util/abap-pdf](https://github.com/abap-util/abap-pdf/tree/41e59886654559e1f7131d20531a8b9b1a75b2fb).
+At `5a9dc00` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/5a9dc00534174ccafc2680fd6cda1fb28292e3dc).
 
 | Class | |
 | --- | --- |
@@ -20,6 +20,7 @@ At `41e5988` of [abap-util/abap-pdf](https://github.com/abap-util/abap-pdf/tree/
 | [`zabaputil_cl_util_pdf_context`](./abap-pdf/zabaputil_cl_util_pdf_context) |  |
 | [`zabaputil_cl_util_pdf_crypt`](./abap-pdf/zabaputil_cl_util_pdf_crypt) |  |
 | [`zabaputil_cl_util_pdf_demo`](./abap-pdf/zabaputil_cl_util_pdf_demo) |  |
+| [`zabaputil_cl_util_pdf_font_emb`](./abap-pdf/zabaputil_cl_util_pdf_font_emb) |  |
 | [`zabaputil_cl_util_pdf_font_std`](./abap-pdf/zabaputil_cl_util_pdf_font_std) |  |
 | [`zabaputil_cl_util_pdf_font_ttf`](./abap-pdf/zabaputil_cl_util_pdf_font_ttf) |  |
 | [`zabaputil_cl_util_pdf_form`](./abap-pdf/zabaputil_cl_util_pdf_form) |  |

@@ -2,8 +2,8 @@
   "libraries": [
     {
       "name": "abap-pdf",
-      "repository": "https://github.com/abap-util/abap-pdf",
-      "commit": "41e59886654559e1f7131d20531a8b9b1a75b2fb"
+      "repository": "https://github.com/abap-documents/abap-pdf",
+      "commit": "5a9dc00534174ccafc2680fd6cda1fb28292e3dc"
     },
     {
       "name": "abap-einvoice",

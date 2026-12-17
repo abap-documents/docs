@@ -125,7 +125,7 @@ The unit tests compare what the classes write, operator by operator - they do no
 
 | Part | Checked by |
 | --- | --- |
-| PDF/A-3b | **veraPDF** (inside Mustang) in the library's workflow [`pdf_validate.yaml`](https://github.com/abap-util/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/.github/workflows/pdf_validate.yaml): [`pdf-validate.mjs`](https://github.com/abap-util/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/.github/scripts/pdf-validate.mjs) prints a form as PDF/A-3b with the transpiled classes - an embedded TrueType font, Polish and Greek, a GS1-128 barcode, a table with a Code 128 and a QR column, a bookmark - and veraPDF reports no failed assertion. Before that with qpdf/pikepdf and pypdf |
+| PDF/A-3b | **veraPDF** (inside Mustang) in the library's workflow [`pdf_validate.yaml`](https://github.com/abap-documents/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/.github/workflows/pdf_validate.yaml): [`pdf-validate.mjs`](https://github.com/abap-documents/abap-pdf/blob/41e59886654559e1f7131d20531a8b9b1a75b2fb/.github/scripts/pdf-validate.mjs) prints a form as PDF/A-3b with the transpiled classes - an embedded TrueType font, Polish and Greek, a GS1-128 barcode, a table with a Code 128 and a QR column, a bookmark - and veraPDF reports no failed assertion. Before that with qpdf/pikepdf and pypdf |
 | Attachments | **pypdf**: the bytes come back as they went in |
 | A Factur-X file as a whole | **Mustang** in the same workflow, for a MINIMUM invoice attached to that form - see [ZUGFeRD files](./zugferd) |
 
