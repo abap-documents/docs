@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `9bbeaff` - source: [zabaputil_cl_util_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9bbeaffb580f4a7d8c6c8b6e9fd319901338849c/src/zabaputil_cl_util_einv_cii.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `bdced0d` - source: [zabaputil_cl_util_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/bdced0d4dd683446516d9efe5c670290f797f2d4/src/zabaputil_cl_util_einv_cii.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabaputil_cl_util_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model.
 

@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `5a9dc00` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/5a9dc00534174ccafc2680fd6cda1fb28292e3dc).
+At `5500695` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/55006954731cd3a65f051d97400086414ffd9eef).
 
 | Class | |
 | --- | --- |
@@ -41,7 +41,7 @@ At `5a9dc00` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `9bbeaff` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/9bbeaffb580f4a7d8c6c8b6e9fd319901338849c).
+At `bdced0d` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/bdced0d4dd683446516d9efe5c670290f797f2d4).
 
 | Class | |
 | --- | --- |
@@ -57,7 +57,7 @@ At `9bbeaff` of [abap-documents/abap-einvoice](https://github.com/abap-documents
 
 ## abap-docx
 
-At `984d966` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/984d966cb83aee9d3547bc0fe4658b1443a2a974).
+At `3a9034e` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/3a9034e36aea6263a64a90a4e450815ed733b186).
 
 | Class | |
 | --- | --- |
@@ -72,7 +72,7 @@ At `984d966` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `2f0e8c6` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/2f0e8c68ec4340f51ceb81b9cffd75948c1cb84b).
+At `734398a` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/734398a1896fd4fd0ed7fadb4b2d19d6cec08379).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `2f0e8c6` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `0f860d0` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd).
+At `f4ad860` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/f4ad8608264e5535d51aeab1a80a3f0b56c4d1ed).
 
 | Class | |
 | --- | --- |
