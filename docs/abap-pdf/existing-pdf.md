@@ -87,7 +87,7 @@ ENDCLASS.
 
 ## What is read
 
-The imported page becomes a form XObject of the new file: its content, decoded and joined, and its resources - fonts, images - with every object they refer to, copied byte for byte with new numbers. The rest of the file is not taken over: not its other pages, not its bookmarks, links or fields.
+The imported page becomes a form XObject of the new file: its content, decoded and joined, and its resources - fonts, images - with every object they refer to, copied byte for byte with new numbers. The rest of the file is not taken over: not its other pages, not its bookmarks, links, fields or attachments. The attachments of a file are read by `zabaputil_cl_util_pdf_reader=>attachments( )` - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf).
 
 The reader knows cross-reference tables and streams, object streams and incremental updates. FlateDecode is the one filter it decodes, and only where it has to - the content of the page, cross-reference and object streams; every other stream is copied as it is, whatever its filter.
 

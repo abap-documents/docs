@@ -1,6 +1,6 @@
 # Images and fonts
 
-After this page you can put a PNG, a JPEG or an SVG logo on a form, choose one of the standard fonts, and print Polish, Greek or Cyrillic with an embedded TrueType font.
+After this page you can put a PNG, a JPEG or an SVG logo on a form, choose one of the standard fonts, print Polish, Czech or Romanian with the font built into the library, and Greek or Cyrillic with a TrueType font of your own.
 
 ## An image
 
@@ -93,44 +93,100 @@ The text is written in WinAnsiEncoding (Windows-1252): the Western European lang
 
 ## Characters the standard fonts do not have
 
-`fallback_font` of a form takes the bytes of a TrueType file (`.ttf`). Every character that WinAnsiEncoding does not have is then written in that font; everything else stays in the standard font.
+`fallback_font` of a form takes the bytes of a TrueType file (`.ttf`). Every character that WinAnsiEncoding does not have is then written in that font; everything else stays in the standard font. For the Latin languages of Europe the library brings a font of its own, `zabaputil_cl_util_pdf_font_emb=>regular( )`:
 
+<!-- picture: img/offer-pl.png from lv_pdf crop dpi 90 -->
 ```abap
-CLASS zcl_offer_pl DEFINITION PUBLIC FINAL CREATE PUBLIC.
-  PUBLIC SECTION.
-    "! @parameter font | the bytes of a TrueType file with Polish and Greek glyphs
-    CLASS-METHODS render
-      IMPORTING
-        font          TYPE xstring
-      RETURNING
-        VALUE(result) TYPE xstring.
-ENDCLASS.
-
-CLASS zcl_offer_pl IMPLEMENTATION.
-  METHOD render.
-    DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-    ls_form-fallback_font = font.
-    ls_form-t_element = VALUE #(
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text font = `Helvetica-Bold` size = 14
-        text = `Oferta dla Example Sp. z o.o.` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text
-        text = `Dostawa: Łódź, ulica Przykładowa 1 - cena w złotych` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text
-        text = `Προσφορά - Ελληνικά` ) ).
-    result = zabaputil_cl_util_pdf_form=>render( ls_form ).
-  ENDMETHOD.
-ENDCLASS.
+DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+ls_form-t_element = VALUE #(
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-text font = `Helvetica-Bold` size = 14
+    text = `Oferta dla Example Sp. z o.o.` )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+    text = `Dostawa: Łódź, ulica Przykładowa 1 - cena w złotych` )
+  ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+    text = `Nabídka pro Příklad s.r.o., Brno - Oferta pentru Exemplu SRL, Timișoara` ) ).
+DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
 ```
 
-Where the font file comes from is up to you: a MIME object, a table, a file the user uploads. Mind the license of the font - embedding is distribution. A font with a license that allows embedding, such as DejaVu Sans or Noto Sans, covers Latin, Greek and Cyrillic.
+![Three lines: "Oferta dla Example Sp. z o.o." in bold, a Polish line with Ł, ó, ź and ł, and a line of Czech and Romanian with ř, í and ș - every letter drawn, none a question mark](./img/offer-pl.png)
 
 - The fallback font serves every standard font of the form. It has one cut: a bold Helvetica word with a Polish letter in it switches to the upright fallback font for that letter.
 - A character the fallback font has no glyph for is its missing glyph (often a box).
+- Greek, Cyrillic and every other script need a font file of your own - see [The built-in font](#the-built-in-font) for what it has. Where the file comes from is up to you: a MIME object, a table, a file the user uploads. Mind the license of the font - embedding is distribution. A font with a license that allows embedding, such as the full DejaVu Sans or Noto Sans, covers Latin, Greek and Cyrillic.
 - Hebrew and Arabic need more than a font - see [Right-to-left languages](./right-to-left).
+
+## The built-in font
+
+[`zabaputil_cl_util_pdf_font_emb`](/reference/abap-pdf/zabaputil_cl_util_pdf_font_emb) holds DejaVu Sans 2.37 and DejaVu Sans Bold, cut down to the characters of the Latin languages of Europe and of an invoice. It returns the bytes of a `.ttf` file - the same bytes a font file of your own would give, so it goes wherever a font file goes. A program that reads no file can still embed its font: for [PDF/A](./pdfa-attachments), a [tagged PDF](./tagged-pdf), a job in the background.
+
+| Method | Returns |
+| --- | --- |
+| `regular( )` | DejaVu Sans, 31,436 bytes |
+| `bold( )` | DejaVu Sans Bold, 31,956 bytes |
+
+The constants `c_regular` and `c_bold` are the PostScript names of the two fonts, `DejaVuSans` and `DejaVuSans-Bold`. The bytes are decoded from base64 once per session.
+
+In a form it is the `fallback_font` - as above, or as the one font of a [PDF/A form](./pdfa-attachments#a-form-as-pdf-a-3b). A form has one fallback font, so a form uses `regular( )`; `bold( )` is for a document of your own, through `font_ttf( )`:
+
+<!-- picture: img/built-in-font.png from lv_pdf crop dpi 90 -->
+```abap
+DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_regular) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>regular( ) ).
+DATA(lo_bold) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>bold( ) ).
+DATA(lo_page) = lo_pdf->add_page( ).
+lo_page->set_font( font = lo_bold
+                   size = 16 ).
+lo_page->text( x   = 20
+               y   = 25
+               val = `Rechnung 90004711 - ACME GmbH` ).
+lo_page->set_font( font = lo_regular
+                   size = 11 ).
+lo_page->text( x   = 20
+               y   = 35
+               val = `Grüße aus München: 1.234,56 € – „fällig“ in 14 Tagen` ).
+lo_page->text( x   = 20
+               y   = 42
+               val = `Zażółć gęślą jaźń • Příliš žluťoučký kůň • Árvíztűrő • Ţară şi țară` ).
+DATA(lv_pdf) = lo_pdf->render( ).
+```
+
+![A heading "Rechnung 90004711 - ACME GmbH" in bold, a German line with umlauts, ß, the euro sign and German quotes, and a line of Polish, Czech, Hungarian and Romanian letters with bullets between them](./img/built-in-font.png)
+
+### The characters it has
+
+Both fonts have the same 353 characters - the unit tests check a glyph for every one of them in both fonts:
+
+| Characters | Code points |
+| --- | --- |
+| Basic Latin | U+0020 to U+007E |
+| Latin-1: the letters of Western Europe, the no-break space, `§`, `°`, `×` and the other signs | U+00A0 to U+00FF |
+| Latin Extended-A: Polish, Czech, Slovak, Hungarian, Slovenian, Croatian, Latvian, Lithuanian, Maltese, Turkish and others | U+0100 to U+017F |
+| `ƒ` | U+0192 |
+| The Romanian letters with a comma below: `Ș`, `ș`, `Ț`, `ț` | U+0218 to U+021B |
+| The accents `ˆ ˇ ˘ ˙ ˚ ˛ ˜ ˝` | U+02C6, U+02C7, U+02D8 to U+02DD |
+| The thin space, the non-breaking hyphen, the en and the em dash | U+2009, U+2011, U+2013, U+2014 |
+| The quotation marks `‘ ’ ‚ “ ” „ ‹ ›` | U+2018 to U+201A, U+201C to U+201E, U+2039, U+203A |
+| `† ‡ •`, the ellipsis `…`, the narrow no-break space, the per mille sign `‰` | U+2020 to U+2022, U+2026, U+202F, U+2030 |
+| The euro sign `€`, `™`, the minus sign `−` | U+20AC, U+2122, U+2212 |
+
+That is every character of WinAnsiEncoding, so a text the standard fonts print, the built-in font prints too. A character outside the list is the missing glyph; under PDF/A `render( )` raises for it. DejaVu Sans is wider than Helvetica: a form that switches to it needs more room per line.
+
+The font is checked by the library's unit tests and its workflow: a PDF/A-3b file with both fonts, its text read back through the maps of the fonts - umlauts, ß, é, €, Polish, Czech, Hungarian, Romanian, Latvian, Maltese, quotes, dash, bullet, ellipsis; veraPDF finds that file compliant, and poppler's `pdftotext` reads the same lines. See [What is checked](./pdfa-attachments#what-is-checked-and-by-what).
+
+### Its license
+
+DejaVu Sans is under the Bitstream Vera license and, for the glyphs taken from the Arev fonts, the Arev license; the changes of DejaVu are in the public domain. The library's [`LICENSES-THIRD-PARTY.txt`](https://github.com/abap-documents/abap-pdf/blob/55006954731cd3a65f051d97400086414ffd9eef/LICENSES-THIRD-PARTY.txt) has both texts and says what was changed:
+
+- the fonts are cut down to these characters, without hinting and without the OpenType layout tables;
+- they keep their name: the license asks a changed font to be renamed only when its name contains "Bitstream" or "Vera" (or, for Arev, "Tavmjong Bah" or "Arev"), and "DejaVu Sans" contains none of these;
+- every name record of the original is kept in the font - the copyright, trademark and license records among them. A PDF that embeds the font carries a subset of it with those records as well.
+
+The license lets the fonts be used, copied, changed and distributed, and sold as part of a larger software package - not a copy of the font by itself. The notices travel with the font in every PDF that embeds it.
 
 ## Embedded fonts
 
-Without a form, [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) embeds a font with `font_ttf( )` and uses it like a standard font:
+Without a form, [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) embeds a font with `font_ttf( )` and uses it like a standard font - the built-in one, as above, or a file of your own for a script the built-in font does not have:
 
 ```abap
 CLASS zcl_font_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
