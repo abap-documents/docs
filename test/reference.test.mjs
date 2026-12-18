@@ -15,17 +15,17 @@ test('accepts the reference as it was generated', () => {
 test('refuses a reference that was not regenerated after the pin moved', () => {
   const moved = pdf.map((pin) => ({ ...pin, commit: '0123456789abcdef0123456789abcdef01234567' }));
   const errors = compareReference(expectedReference(reg, moved, (rel) => generated[rel]), generated);
-  assert.match(errors.join('\n'), /abap-pdf\/zabaputil_cl_util_pdf_form\.md: stale/);
+  assert.match(errors.join('\n'), /abap-pdf\/zabapdoc_cl_adoc_pdf_form\.md: stale/);
 });
 
 test('refuses a page edited between its markers, a missing page and a page of no class', () => {
-  const current = { ...generated, 'abap-pdf/zabaputil_cl_util_pdf_gone.md': '# gone\n' };
-  current['abap-pdf/zabaputil_cl_util_pdf.md'] = current['abap-pdf/zabaputil_cl_util_pdf.md'].replace('## Methods', '## Methods, edited');
-  delete current['abap-pdf/zabaputil_cl_util_pdf_form.md'];
+  const current = { ...generated, 'abap-pdf/zabapdoc_cl_adoc_pdf_gone.md': '# gone\n' };
+  current['abap-pdf/zabapdoc_cl_adoc_pdf.md'] = current['abap-pdf/zabapdoc_cl_adoc_pdf.md'].replace('## Methods', '## Methods, edited');
+  delete current['abap-pdf/zabapdoc_cl_adoc_pdf_form.md'];
   const errors = compareReference(generated, current).join('\n');
-  assert.match(errors, /zabaputil_cl_util_pdf\.md: stale/);
-  assert.match(errors, /zabaputil_cl_util_pdf_form\.md: missing/);
-  assert.match(errors, /zabaputil_cl_util_pdf_gone\.md: no class/);
+  assert.match(errors, /zabapdoc_cl_adoc_pdf\.md: stale/);
+  assert.match(errors, /zabapdoc_cl_adoc_pdf_form\.md: missing/);
+  assert.match(errors, /zabapdoc_cl_adoc_pdf_gone\.md: no class/);
 });
 
 test('keeps what stands outside the markers', () => {

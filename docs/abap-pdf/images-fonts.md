@@ -21,11 +21,11 @@ DATA(lv_svg) = cl_abap_codepage=>convert_to(
  && `<text x="44" y="27" font-size="18" font-weight="bold" fill="#1f5fa8">ACME</text>`
  && `</svg>` ).
 
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-image fixed = abap_true x = 20  y = 20 w = 60 image = lv_svg )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-image fixed = abap_true x = 100 y = 20 w = 20 image = lv_png ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-image fixed = abap_true x = 20  y = 20 w = 60 image = lv_svg )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-image fixed = abap_true x = 100 y = 20 w = 20 image = lv_png ) ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 ![The SVG logo - a blue circle with a white triangle and the word ACME in bold blue - and beside it the PNG of 8 by 8 pixels, 20 mm wide, in blue and yellow stripes](./img/images.png)
@@ -49,15 +49,15 @@ A form element tells the formats apart by their bytes: a text with an `svg` elem
 | PNG with alpha | Unpacked, split into color and transparency and packed again - plain ABAP over every pixel |
 | Interlaced PNG | Its seven passes are put together into rows and packed again - plain ABAP too |
 
-Without a form, `image( )` of [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) reads a file once, and `image( )` of a page places it as often as needed - the file holds it once.
+Without a form, `image( )` of [`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf) reads a file once, and `image( )` of a page places it as often as needed - the file holds it once.
 
 Keep a PNG with an alpha channel at the size it is printed in: every pixel of it is handled in ABAP. The library states these figures, measured in the transpiled runtime on Node.js, not on an ABAP system: a JPEG of 1.8 MB in 0.15 s, a PNG of 400 x 300 pixels with alpha in 0.5 s.
 
-A file that is neither PNG nor JPEG raises `zabaputil_cx_util_pdf_error`, and so does a PNG of a color type the library does not read or a damaged file.
+A file that is neither PNG nor JPEG raises `zabapdoc_cx_adoc_pdf_error`, and so does a PNG of a color type the library does not read or a damaged file.
 
 ## SVG
 
-An SVG picture is drawn as the lines, curves and fillings it consists of - not as pixels - by [`zabaputil_cl_util_pdf_svg`](/reference/abap-pdf/zabaputil_cl_util_pdf_svg). The text is read with string handling of the class itself; no XML library is needed.
+An SVG picture is drawn as the lines, curves and fillings it consists of - not as pixels - by [`zabapdoc_cl_adoc_pdf_svg`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_svg). The text is read with string handling of the class itself; no XML library is needed.
 
 | Drawn | Not drawn |
 | --- | --- |
@@ -71,7 +71,7 @@ An SVG picture is drawn as the lines, curves and fillings it consists of - not a
 `defs`, `symbol`, `metadata` and an element with `display="none"` are passed over. `skipped( )` of a picture lists what it has of the elements that are not drawn:
 
 ```abap
-DATA(lo_svg) = zabaputil_cl_util_pdf_svg=>create(
+DATA(lo_svg) = zabapdoc_cl_adoc_pdf_svg=>create(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">`
  && `<defs><linearGradient id="g"/></defs><rect width="10" height="10" fill="url(#g)"/></svg>` ).
 DATA(lt_skipped) = lo_svg->skipped( ).
@@ -93,20 +93,20 @@ The text is written in WinAnsiEncoding (Windows-1252): the Western European lang
 
 ## Characters the standard fonts do not have
 
-`fallback_font` of a form takes the bytes of a TrueType file (`.ttf`). Every character that WinAnsiEncoding does not have is then written in that font; everything else stays in the standard font. For the Latin languages of Europe the library brings a font of its own, `zabaputil_cl_util_pdf_font_emb=>regular( )`:
+`fallback_font` of a form takes the bytes of a TrueType file (`.ttf`). Every character that WinAnsiEncoding does not have is then written in that font; everything else stays in the standard font. For the Latin languages of Europe the library brings a font of its own, `zabapdoc_cl_adoc_pdf_font_emb=>regular( )`:
 
 <!-- picture: img/offer-pl.png from lv_pdf crop dpi 90 -->
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
+ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text font = `Helvetica-Bold` size = 14
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text font = `Helvetica-Bold` size = 14
     text = `Oferta dla Example Sp. z o.o.` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
     text = `Dostawa: Łódź, ulica Przykładowa 1 - cena w złotych` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
     text = `Nabídka pro Příklad s.r.o., Brno - Oferta pentru Exemplu SRL, Timișoara` ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 ![Three lines: "Oferta dla Example Sp. z o.o." in bold, a Polish line with Ł, ó, ź and ł, and a line of Czech and Romanian with ř, í and ș - every letter drawn, none a question mark](./img/offer-pl.png)
@@ -118,7 +118,7 @@ DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
 
 ## The built-in font
 
-[`zabaputil_cl_util_pdf_font_emb`](/reference/abap-pdf/zabaputil_cl_util_pdf_font_emb) holds DejaVu Sans 2.37 and DejaVu Sans Bold, cut down to the characters of the Latin languages of Europe and of an invoice. It returns the bytes of a `.ttf` file - the same bytes a font file of your own would give, so it goes wherever a font file goes. A program that reads no file can still embed its font: for [PDF/A](./pdfa-attachments), a [tagged PDF](./tagged-pdf), a job in the background.
+[`zabapdoc_cl_adoc_pdf_font_emb`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_font_emb) holds DejaVu Sans 2.37 and DejaVu Sans Bold, cut down to the characters of the Latin languages of Europe and of an invoice. It returns the bytes of a `.ttf` file - the same bytes a font file of your own would give, so it goes wherever a font file goes. A program that reads no file can still embed its font: for [PDF/A](./pdfa-attachments), a [tagged PDF](./tagged-pdf), a job in the background.
 
 | Method | Returns |
 | --- | --- |
@@ -131,9 +131,9 @@ In a form it is the `fallback_font` - as above, or as the one font of a [PDF/A f
 
 <!-- picture: img/built-in-font.png from lv_pdf crop dpi 90 -->
 ```abap
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
-DATA(lo_regular) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>regular( ) ).
-DATA(lo_bold) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>bold( ) ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
+DATA(lo_regular) = lo_pdf->font_ttf( zabapdoc_cl_adoc_pdf_font_emb=>regular( ) ).
+DATA(lo_bold) = lo_pdf->font_ttf( zabapdoc_cl_adoc_pdf_font_emb=>bold( ) ).
 DATA(lo_page) = lo_pdf->add_page( ).
 lo_page->set_font( font = lo_bold
                    size = 16 ).
@@ -186,7 +186,7 @@ The license lets the fonts be used, copied, changed and distributed, and sold as
 
 ## Embedded fonts
 
-Without a form, [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) embeds a font with `font_ttf( )` and uses it like a standard font - the built-in one, as above, or a file of your own for a script the built-in font does not have:
+Without a form, [`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf) embeds a font with `font_ttf( )` and uses it like a standard font - the built-in one, as above, or a file of your own for a script the built-in font does not have:
 
 ```abap
 CLASS zcl_font_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -200,7 +200,7 @@ ENDCLASS.
 
 CLASS zcl_font_sample IMPLEMENTATION.
   METHOD render.
-    DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+    DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
     DATA(lo_page) = lo_pdf->add_page( ).
     lo_page->set_font( font = lo_pdf->font_ttf( font )
                        size = 12 ).
@@ -214,7 +214,7 @@ CLASS zcl_font_sample IMPLEMENTATION.
 ENDCLASS.
 ```
 
-| Method of `zabaputil_cl_util_pdf` | Does |
+| Method of `zabapdoc_cl_adoc_pdf` | Does |
 | --- | --- |
 | `font( name )` | A standard font, by the names of the table above |
 | `font_ttf( content subset index )` | A TrueType or OpenType font, embedded |

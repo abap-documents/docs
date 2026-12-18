@@ -4,44 +4,44 @@ After this page you can put Code 128, GS1-128, EAN-13, QR and Data Matrix symbol
 
 <!-- picture: img/barcodes.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 100
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 100
                                                   height     = 70
                                                   resolution = 8 ).
 
 " an SSCC as GS1-128, its text printed below the bars
-lo_label->barcode( type     = zabaputil_cl_util_label=>cs_barcode-gs1_128
+lo_label->barcode( type     = zabapdoc_cl_adoc_label=>cs_barcode-gs1_128
                    x        = 4
                    y        = 4
                    height   = 15
                    data     = `(00)34012345000000001`
-                   readable = zabaputil_cl_util_label=>cs_readable-below ).
+                   readable = zabapdoc_cl_adoc_label=>cs_readable-below ).
 
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-code128
+lo_label->barcode( type   = zabapdoc_cl_adoc_label=>cs_barcode-code128
                    x      = 4
                    y      = 28
                    data   = `ACME-4711` ).
-lo_label->barcode( type     = zabaputil_cl_util_label=>cs_barcode-ean13
+lo_label->barcode( type     = zabapdoc_cl_adoc_label=>cs_barcode-ean13
                    x        = 50
                    y        = 28
                    data     = `200123456789`
-                   readable = zabaputil_cl_util_label=>cs_readable-below ).
+                   readable = zabapdoc_cl_adoc_label=>cs_readable-below ).
 
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-qr
+lo_label->barcode( type   = zabapdoc_cl_adoc_label=>cs_barcode-qr
                    x      = 4
                    y      = 44
                    data   = `https://example.com/p/4711` ).
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-datamatrix
+lo_label->barcode( type   = zabapdoc_cl_adoc_label=>cs_barcode-datamatrix
                    x      = 26
                    y      = 44
                    data   = `ACME-4711` ).
 
 " a Code 128 turned by 90 degrees along the right edge
-lo_label->barcode( type        = zabaputil_cl_util_label=>cs_barcode-code128
+lo_label->barcode( type        = zabapdoc_cl_adoc_label=>cs_barcode-code128
                    x           = 82
                    y           = 4
                    height      = 8
                    data        = `BIN-0412`
-                   orientation = zabaputil_cl_util_label=>cs_orientation-rotated ).
+                   orientation = zabapdoc_cl_adoc_label=>cs_orientation-rotated ).
 
 DATA(lv_zpl) = lo_label->render( ).
 DATA(lv_svg) = lo_label->preview( ).
@@ -53,7 +53,7 @@ The printer encodes every barcode itself, with its own barcode commands. The pre
 
 ## The types
 
-`type` is one of the constants `cs_barcode` of `zabaputil_cl_util_label`:
+`type` is one of the constants `cs_barcode` of `zabapdoc_cl_adoc_label`:
 
 | `type` | Data | Notes |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ The printer encodes every barcode itself, with its own barcode commands. The pre
 | `cs_barcode-qr` | Any text, encoded as UTF-8 bytes | Error correction `ecc` L, M (the default), Q or H; upright only |
 | `cs_barcode-datamatrix` | Characters up to U+00FF | ECC 200, the smallest square size the data fits into |
 
-The data is checked when the barcode is added: data the symbol cannot hold raises `zabaputil_cx_util_label_error`, so `render( )` does not raise later.
+The data is checked when the barcode is added: data the symbol cannot hold raises `zabapdoc_cx_adoc_label_error`, so `render( )` does not raise later.
 
 For Code 128 the library chooses the code sets itself - code set C for runs of digits, B for the rest - and writes them into the program, so that the printer does not choose others and print a symbol of another width than the preview. For a QR code it gives the printer the data in byte mode with its length, for a Data Matrix the number of rows and columns, for the same reason.
 
@@ -100,13 +100,13 @@ For the SSCC of the example, the program has the font of its interpretation line
 ^FO32,32^A0N,20,20^BY2^BCN,120,Y,N,N,N^FD>;>800340123450000000017^FS
 ```
 
-`zabaputil_cl_util_label=>gs1_text( )` returns the data as it is printed below the bars, with the check digits the barcode adds: `(00)34012345000000001` becomes `(00)340123450000000017`. Pass it to `text( )` to place the text yourself, in a font and at a place of your choice:
+`zabapdoc_cl_adoc_label=>gs1_text( )` returns the data as it is printed below the bars, with the check digits the barcode adds: `(00)34012345000000001` becomes `(00)340123450000000017`. Pass it to `text( )` to place the text yourself, in a font and at a place of your choice:
 
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 100
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 100
                                                   height     = 30
                                                   resolution = 8 ).
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-gs1_128
+lo_label->barcode( type   = zabapdoc_cl_adoc_label=>cs_barcode-gs1_128
                    x      = 4
                    y      = 4
                    height = 15
@@ -114,7 +114,7 @@ lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-gs1_128
 lo_label->text( x      = 4
                 y      = 21
                 height = 3
-                text   = zabaputil_cl_util_label=>gs1_text( `(00)34012345000000001` ) ).
+                text   = zabapdoc_cl_adoc_label=>gs1_text( `(00)34012345000000001` ) ).
 ```
 
 ## The interpretation line
@@ -127,7 +127,7 @@ lo_label->text( x      = 4
 | `cs_readable-below` | Below the bars |
 | `cs_readable-above` | Above the bars |
 
-- The printer prints the text in the scalable font, at the height of the constant `zabaputil_cl_util_label=>readable_height` - 2.5 mm, and 10 dots at least. The library writes that font (`^A0N,20,20` at 8 dots per millimeter) before the barcode, so that printer and preview agree on its size - see the program of the SSCC under [GS1 data](#gs1-data).
+- The printer prints the text in the scalable font, at the height of the constant `zabapdoc_cl_adoc_label=>readable_height` - 2.5 mm, and 10 dots at least. The library writes that font (`^A0N,20,20` at 8 dots per millimeter) before the barcode, so that printer and preview agree on its size - see the program of the SSCC under [GS1 data](#gs1-data).
 - The text takes room of its own: below the bars it adds about the height of the text to the symbol, above them the bars move down by it. Leave that room on the label.
 - The preview draws the data, GS1 data in parentheses with its check digits, and the 13 digits of an EAN-13. Where exactly the printer puts the text is approximated - see [The preview](./preview).
 - A QR code or a Data Matrix with `readable` other than `none` raises: the printer prints a text with a linear code only.

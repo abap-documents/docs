@@ -32,13 +32,13 @@ DATA(lv_template) = zcl_sample_template=>build(
   && `<w:tc><w:p><w:r><w:t>{MENGE}{/T_ITEMS}</w:t></w:r></w:p></w:tc></w:tr>`
   && `</w:tbl>` ).
 
-DATA(lv_docx) = zabaputil_cl_util_docx=>fill(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>fill(
   template = lv_template
   data     = VALUE ty_s_delivery( number  = `DN-4711`
                                   t_items = VALUE #( ( posnr = `000010` matnr = `A-100` menge = 3 )
                                                      ( posnr = `000020` matnr = `B-200` menge = 7 ) ) ) ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
 ```
 
 `zcl_sample_template` builds a DOCX in code instead of reading a file written in Word - see [Trying it without a Word file](./#trying-it-without-a-word-file):
@@ -75,13 +75,13 @@ CLASS zcl_sample_template IMPLEMENTATION.
       && `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
       && body
       && `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>`.
-    result = zabaputil_cl_util_docx_context=>zip_pack( VALUE #(
+    result = zabapdoc_cl_adoc_docx_context=>zip_pack( VALUE #(
       ( name    = `[Content_Types].xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_types ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_types ) )
       ( name    = `_rels/.rels`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_rels ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_rels ) )
       ( name    = `word/document.xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -144,8 +144,8 @@ DATA(ls_delivery) = VALUE ty_s_delivery(
   t_items = VALUE #( ( matnr = `A-100` t_serials = VALUE #( ( sernr = `S1` ) ( sernr = `S2` ) ) )
                      ( matnr = `B-200` ) ) ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>fill( template = lv_template
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>fill( template = lv_template
                                 data     = ls_delivery ) )->get_text( `word/document.xml` ).
 ```
 
@@ -177,8 +177,8 @@ DATA(lv_template) = zcl_sample_template=>build(
   && `<w:p><w:r><w:t>Note: {NOTE}</w:t></w:r></w:p>`
   && `<w:p><w:r><w:t>{/NOTE}</w:t></w:r></w:p>` ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>fill( template = lv_template
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>fill( template = lv_template
                                 data     = VALUE ty_s_letter( name = `ACME GmbH` ) ) )->get_text( `word/document.xml` ).
 ```
 

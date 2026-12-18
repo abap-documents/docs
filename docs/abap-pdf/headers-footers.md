@@ -32,7 +32,7 @@ With `FIRST_PAGE` = `X`, the first page has `HEADER_FIRST` and `FOOTER_FIRST` in
 CLASS zcl_offer DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_data.
+    INTERFACES zabapdoc_if_adoc_pdf_data.
 
     DATA vbeln TYPE string.
 
@@ -40,7 +40,7 @@ ENDCLASS.
 
 CLASS zcl_offer IMPLEMENTATION.
 
-  METHOD zabaputil_if_util_pdf_data~get.
+  METHOD zabapdoc_if_adoc_pdf_data~get.
 
     result = `<form version="1"><FORMAT>A4</FORMAT>` &&
              `<MARGIN_LEFT>20</MARGIN_LEFT><MARGIN_TOP>30</MARGIN_TOP>` &&
@@ -74,7 +74,7 @@ ENDCLASS.
 DATA(lo_form) = NEW zcl_offer( ).
 lo_form->vbeln = `20004711`.
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( lo_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```
 
 ![Two pages. Page 1: "EXAMPLE AG" large in the middle of the top margin, the headline and a line of text, the footer with the address at the left and the VAT id at the right. Page 2: a header of two lines at the left - Example AG and the offer number - and "Page 2 of 2" at the right, a line of text, the sentence "This offer ends on page 2." above the footer, and the same footer](./img/offer.png)

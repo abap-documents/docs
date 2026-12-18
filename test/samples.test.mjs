@@ -4,11 +4,11 @@ import { libraryRegistry } from '../scripts/lib/abap.mjs';
 import { samplesOf, samplesBody } from '../scripts/lib/samples.mjs';
 
 const { reg } = libraryRegistry({});
-const readme = '# samples\n\n## The samples\n\n### A letter - abap-pdf\n\n`zabaputil_cl_util_smp_letter` - two pages\nof a letter.\n\n<img width="300" alt="The letter" src="docs/letter.png" />\n\n## Installation\n';
+const readme = '# samples\n\n## The samples\n\n### A letter - abap-pdf\n\n`zabapdoc_cl_adoc_smp_letter` - two pages\nof a letter.\n\n<img width="300" alt="The letter" src="docs/letter.png" />\n\n## Installation\n';
 const pin = { repository: 'https://github.com/abap-documents/samples', commit: '0123456789abcdef0123456789abcdef01234567' };
 
 test('reads a sample of the README: title, libraries, class, text, picture', () => {
-  assert.deepEqual(samplesOf(readme), [{ title: 'A letter', libraries: ['abap-pdf'], cls: 'zabaputil_cl_util_smp_letter', text: 'Two pages of a letter.', picture: { alt: 'The letter', src: 'docs/letter.png' } }]);
+  assert.deepEqual(samplesOf(readme), [{ title: 'A letter', libraries: ['abap-pdf'], cls: 'zabapdoc_cl_adoc_smp_letter', text: 'Two pages of a letter.', picture: { alt: 'The letter', src: 'docs/letter.png' } }]);
 });
 
 test('a moved pin changes the page, so check:samples refuses the old one', () => {

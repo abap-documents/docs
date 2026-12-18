@@ -19,9 +19,9 @@ lt_sales = VALUE #( ( month = `Jan` acme = `310.40` example = 250 )
                     ( month = `Feb` acme = `285.00` example = 270 )
                     ( month = `Mar` acme = `342.90` example = 310 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_sales
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `MONTH`
                     t_series = VALUE #( ( field = `ACME`    label = `ACME GmbH` )
                                         ( field = `EXAMPLE` label = `Example AG` ) )
@@ -62,9 +62,9 @@ TYPES: BEGIN OF ty_s_sales,
        END OF ty_s_sales.
 DATA lt_sales TYPE STANDARD TABLE OF ty_s_sales WITH EMPTY KEY.
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_sales
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `MONTH`
                     t_series = VALUE #( ( field = `ACME` ) )
                     title    = `Orders per month`
@@ -76,7 +76,7 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 
 ## Errors
 
-`svg( )` raises `zabaputil_cx_util_chart_error` and returns no SVG when the data cannot be read or cannot be drawn as the type asks. The exception inherits from `cx_no_check`, so it needs no `RAISING` clause; catch it where a chart that cannot be drawn should not end the program.
+`svg( )` raises `zabapdoc_cx_adoc_chart_error` and returns no SVG when the data cannot be read or cannot be drawn as the type asks. The exception inherits from `cx_no_check`, so it needs no `RAISING` clause; catch it where a chart that cannot be drawn should not end the program.
 
 | Raised when | Text of the exception |
 | --- | --- |
@@ -84,10 +84,10 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 | The rows have no component of the name in `category` | `Chart: the rows have no component ... for the category` |
 | The rows have no component of the name in `field` | `Chart: the rows have no component ... for a series` |
 | A value does not convert to a number | `Chart: the value of ... in row ... is no number: ...` |
-| `type` is not one of the six types of `zabaputil_cl_util_chart=>type` | `Chart: the type ... is not built` |
+| `type` is not one of the six types of `zabapdoc_cl_adoc_chart=>type` | `Chart: the type ... is not built` |
 | A pie or a donut has a negative value | `Chart: a pie cannot show the negative value ...` |
 | A category of a scatter chart is no number | `Chart: a scatter chart needs a number as category, not ...` |
 
 ## What the chart sees of the table
 
-`zabaputil_cl_util_chart=>read( )` returns what the chart classes work with: `t_category`, the categories as text, and `t_series`, each series with its label, its color and its values as floating-point numbers. Call it to check a table before you draw it; its signature is in the [reference](/reference/abap-chart/zabaputil_cl_util_chart).
+`zabapdoc_cl_adoc_chart=>read( )` returns what the chart classes work with: `t_category`, the categories as text, and `t_series`, each series with its label, its color and its values as floating-point numbers. Call it to check a table before you draw it; its signature is in the [reference](/reference/abap-chart/zabapdoc_cl_adoc_chart).

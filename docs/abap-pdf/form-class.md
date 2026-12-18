@@ -10,7 +10,7 @@ The definition declares the data, the implementation returns the layout:
 CLASS zcl_order_confirmation DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_data.
+    INTERFACES zabapdoc_if_adoc_pdf_data.
 
     TYPES:
       BEGIN OF ty_s_address,
@@ -26,7 +26,7 @@ ENDCLASS.
 
 CLASS zcl_order_confirmation IMPLEMENTATION.
 
-  METHOD zabaputil_if_util_pdf_data~get.
+  METHOD zabapdoc_if_adoc_pdf_data~get.
 
     result = `<form version="1"><TITLE>Order confirmation</TITLE><FORMAT>A4</FORMAT>` &&
              `<MARGIN_LEFT>20</MARGIN_LEFT><MARGIN_TOP>20</MARGIN_TOP>` &&
@@ -50,7 +50,7 @@ CLASS zcl_order_confirmation IMPLEMENTATION.
 ENDCLASS.
 ```
 
-- The class implements [`zabaputil_if_util_pdf_data`](/reference/abap-pdf/zabaputil_if_util_pdf_data).
+- The class implements [`zabapdoc_if_adoc_pdf_data`](/reference/abap-pdf/zabapdoc_if_adoc_pdf_data).
 - Its **public attributes** are what the form can print: a text names them in braces, `{VBELN}`, and a component of a structure with a hyphen, `{ADDRESS-CITY}`. What the class keeps private, its constants and its static attributes are not part of the form.
 - The interface has one method, **`get( )`**. It returns the form as text.
 
@@ -64,7 +64,7 @@ lo_form->address = VALUE #( name   = `ACME GmbH`
                             street = `Musterstraße 1`
                             city   = `12345 Musterstadt` ).
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( lo_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```
 
 ![The top of the page: the sender at the top right, the address in a gray frame, below it the headline and a line of text](./img/order-confirmation.png)
@@ -73,15 +73,15 @@ A form is a repository object like any other, with its transports and versions; 
 
 ## The text of a form
 
-The text is XML that [`zabaputil_cl_util_pdf_form=>stringify( )`](/reference/abap-pdf/zabaputil_cl_util_pdf_form) writes and `zabaputil_cl_util_pdf_form=>parse( )` reads. It is the structure `ty_s_form` of `zabaputil_cl_util_pdf_form`, one tag per component:
+The text is XML that [`zabapdoc_cl_adoc_pdf_form=>stringify( )`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_form) writes and `zabapdoc_cl_adoc_pdf_form=>parse( )` reads. It is the structure `ty_s_form` of `zabapdoc_cl_adoc_pdf_form`, one tag per component:
 
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-title = `Note`.
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
                                text = |Dear \{NAME\},\nthank you & goodbye| ) ).
 
-DATA(lv_text) = zabaputil_cl_util_pdf_form=>stringify( ls_form ).
+DATA(lv_text) = zabapdoc_cl_adoc_pdf_form=>stringify( ls_form ).
 ```
 
 `lv_text` is one line (broken here to be read):
@@ -98,7 +98,7 @@ DATA(lv_text) = zabaputil_cl_util_pdf_form=>stringify( ls_form ).
 - A flag is `X`, a length is written with two decimals, bytes (an image, a font) are base64.
 - `<`, `>` and `&` are `&lt;`, `&gt;` and `&amp;`; a line break is `&#10;`, so the whole text fits into ABAP literals.
 
-`parse( )` reads the text back. A component the text does not name is **initial** - also the margins, which `new_form( )` sets to 20 mm: a text without `<MARGIN_LEFT>` has no left margin. A tag that `ty_s_form` does not have is read past without a word, so a misspelt tag changes nothing - check a form by printing it. An empty text is the form of `new_form( )`: A4, portrait, 20 mm margins. A text that is no form raises `zabaputil_cx_util_pdf_error`.
+`parse( )` reads the text back. A component the text does not name is **initial** - also the margins, which `new_form( )` sets to 20 mm: a text without `<MARGIN_LEFT>` has no left margin. A tag that `ty_s_form` does not have is read past without a word, so a misspelt tag changes nothing - check a form by printing it. An empty text is the form of `new_form( )`: A4, portrait, 20 mm margins. A text that is no form raises `zabapdoc_cx_adoc_pdf_error`.
 
 The text is read and written with string handling of the library's own, not with the identity transformation, so a form designed on one system or runtime reads the same on another.
 
@@ -123,7 +123,7 @@ The components of `ty_s_form` that every form uses; all lengths are millimeters 
 
 ## The elements
 
-An element is a row of `T_ELEMENT`. Its `TYPE` is one of the constants `cs_type` of `zabaputil_cl_util_pdf_form`:
+An element is a row of `T_ELEMENT`. Its `TYPE` is one of the constants `cs_type` of `zabapdoc_cl_adoc_pdf_form`:
 
 | `TYPE` | What it is |
 | --- | --- |
@@ -156,7 +156,7 @@ The components of an element that most of them use:
 | `HIDDEN` | Never printed - an element an editor takes out for a while |
 | `MARKUP` | The text has markup: `<b>`, `<i>`, `<u>`, `<color=RRGGBB>` |
 
-What `ANGLE`, `OPACITY`, `RADIUS`, `DASH`, `LEADING`, `BOOKMARK`, `SYMBOLOGY` and `ALT` do is said in the comments of `ty_s_element` in the [reference](/reference/abap-pdf/zabaputil_cl_util_pdf_form).
+What `ANGLE`, `OPACITY`, `RADIUS`, `DASH`, `LEADING`, `BOOKMARK`, `SYMBOLOGY` and `ALT` do is said in the comments of `ty_s_element` in the [reference](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_form).
 
 Without data - printed with `render( )` without `data`, as an editor's preview does - a condition is not asked: every element is printed, and the placeholders show as they are written.
 
@@ -164,34 +164,34 @@ Without data - printed with `render( )` without `data`, as an editor's preview d
 
 In the default layout, the **flow**, the elements follow each other down the page - texts, tables, spaces, rules, images - and go on on the next page when one is full. An element with `FIXED` stands at its x, y on the first page, or with `EVERY_PAGE` on every page; it is drawn over the flow and does not move it. The address window above is a fixed rectangle and a fixed text; the `SPACE` of 75 mm moves the flow below it.
 
-An **absolute** form (`ABSOLUTE` = `X`) has no flow: every element stands at its x, y, w, h, as on a canvas. A table is as high as its rows make it and goes on on the next page, and what stands below it on the canvas follows where it ends. `zabaputil_cl_util_pdf_form=>to_absolute( )` turns a flow form into an absolute one with the places the flow gives its elements.
+An **absolute** form (`ABSOLUTE` = `X`) has no flow: every element stands at its x, y, w, h, as on a canvas. A table is as high as its rows make it and goes on on the next page, and what stands below it on the canvas follows where it ends. `zabapdoc_cl_adoc_pdf_form=>to_absolute( )` turns a flow form into an absolute one with the places the flow gives its elements.
 
 ## What the class offers a form
 
-`zabaputil_cl_util_pdf_form=>fields( )` lists what a form can name in an instance of the class - what an editor offers:
+`zabapdoc_cl_adoc_pdf_form=>fields( )` lists what a form can name in an instance of the class - what an editor offers:
 
 ```abap
 DATA(lo_form) = NEW zcl_order_confirmation( ).
-DATA(lt_field) = zabaputil_cl_util_pdf_form=>fields( lo_form ).
+DATA(lt_field) = zabapdoc_cl_adoc_pdf_form=>fields( lo_form ).
 ```
 
 Each row has a `path` and a `kind` (the constants `cs_field_kind` of the class): `VALUE` for a value a text can name (`VBELN`, `ADDRESS-CITY` - a structure is a level of the path, down to three levels), `TABLE` for an internal table, and `COLUMN` for a component of its rows, with the table in `parent`.
 
-`zabaputil_cl_util_pdf_form=>form_of( )` returns the form of an instance - what `get( )` returns, parsed, with the class in `data_class`:
+`zabapdoc_cl_adoc_pdf_form=>form_of( )` returns the form of an instance - what `get( )` returns, parsed, with the class in `data_class`:
 
 ```abap
 DATA(lo_form) = NEW zcl_order_confirmation( ).
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>form_of( lo_form ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>form_of( lo_form ).
 ```
 
 ## Checking a form against its data
 
-`zabaputil_cl_util_pdf_form=>check( )` lists what a form names that the data does not have: a placeholder, the source of a table or an image, a column of a table, a condition, a block no `REPEAT` element has the name of - and a placeholder with a format the library does not know. A name the data does not have is no error at print time: it is printed as it is written, `{VBELM}`. So check a form before it goes live:
+`zabapdoc_cl_adoc_pdf_form=>check( )` lists what a form names that the data does not have: a placeholder, the source of a table or an image, a column of a table, a condition, a block no `REPEAT` element has the name of - and a placeholder with a format the library does not know. A name the data does not have is no error at print time: it is printed as it is written, `{VBELM}`. So check a form before it goes live:
 
 ```abap
 DATA(lo_form) = NEW zcl_order_confirmation( ).
-DATA(lt_unknown) = zabaputil_cl_util_pdf_form=>check(
-                     val  = zabaputil_cl_util_pdf_form=>form_of( lo_form )
+DATA(lt_unknown) = zabapdoc_cl_adoc_pdf_form=>check(
+                     val  = zabapdoc_cl_adoc_pdf_form=>form_of( lo_form )
                      data = lo_form ).
 LOOP AT lt_unknown INTO DATA(ls_unknown).
   " ls_unknown-name: what the form names, ls_unknown-part: where -
@@ -204,9 +204,9 @@ ENDLOOP.
 
 ## A preview with sample values
 
-`zabaputil_cl_util_pdf_form=>data_sample( )` creates an instance of a class by its name and fills what it leaves initial: a text gets its name, a number a number, a table three rows. It refuses a class that does not implement `zabaputil_if_util_pdf_data` - checked before anything is created - and one that cannot be created without parameters:
+`zabapdoc_cl_adoc_pdf_form=>data_sample( )` creates an instance of a class by its name and fills what it leaves initial: a text gets its name, a number a number, a table three rows. It refuses a class that does not implement `zabapdoc_if_adoc_pdf_data` - checked before anything is created - and one that cannot be created without parameters:
 
 ```abap
-DATA(li_sample) = zabaputil_cl_util_pdf_form=>data_sample( `ZCL_ORDER_CONFIRMATION` ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( li_sample ).
+DATA(li_sample) = zabapdoc_cl_adoc_pdf_form=>data_sample( `ZCL_ORDER_CONFIRMATION` ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( li_sample ).
 ```

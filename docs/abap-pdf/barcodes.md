@@ -5,11 +5,11 @@ After this page you can print Code 128, GS1-128, EAN-13, QR and Data Matrix symb
 A barcode is an element of the type `BARCODE`: its `text` is what the symbol encodes, its `symbology` which symbol it is. The bars are worked out in plain ABAP and drawn as filled rectangles - no font, no image, nothing a printer has to know.
 
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode
                                text = `4711-0815`
                                size = 8 ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 Without a `symbology` the barcode is a Code 128, at the left margin where the flow is, 0.33 mm a module and 15 mm high. `size` is the font size of the text below the bars; without it there is none.
@@ -18,20 +18,20 @@ Without a `symbology` the barcode is a Code 128, at the left margin where the fl
 
 <!-- picture: img/barcodes.png from lv_pdf crop dpi 90 -->
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-absolute = abap_true.
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode
     x = 20 y = 20 h = 15 size = 8 text = `4711-0815` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode
     x = 80 y = 20 h = 15 size = 8 text = `(00)34012345000000001` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode symbology = `EAN13`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode symbology = `EAN13`
     x = 20 y = 45 w = 31 h = 22 size = 8 text = `200123456789` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode symbology = `QR`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode symbology = `QR`
     x = 80 y = 45 w = 22 text = `https://example.com/track/4711` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode symbology = `DATAMATRIX`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode symbology = `DATAMATRIX`
     x = 120 y = 45 w = 14 text = `LOT-4711` ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 ![A Code 128 and a GS1-128 symbol with their text below, an EAN-13 with its thirteen digits, a QR code and a Data Matrix](./img/barcodes.png)
@@ -45,7 +45,7 @@ DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
 
 The text below the bars is printed for a linear code only. An EAN-13 given as 12 digits reads with the check digit the bars carry (`2001234567893` above). A QR code and a Data Matrix have no text below them.
 
-`symbology` is the same in upper or lower case. The constant structure `cs_type` of [`zabaputil_cl_util_pdf_barcode`](/reference/abap-pdf/zabaputil_cl_util_pdf_barcode) has the four names: its component `qr` is `QR`.
+`symbology` is the same in upper or lower case. The constant structure `cs_type` of [`zabapdoc_cl_adoc_pdf_barcode`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_barcode) has the four names: its component `qr` is `QR`.
 
 ## GS1-128
 
@@ -55,7 +55,7 @@ A GS1 key with a check digit - SSCC, GTIN, GLN, GSRN - may be given one digit sh
 
 ## Quiet zones
 
-A scanner needs light space around a symbol, the quiet zone. [`zabaputil_cl_util_pdf_barcode`](/reference/abap-pdf/zabaputil_cl_util_pdf_barcode) names these:
+A scanner needs light space around a symbol, the quiet zone. [`zabapdoc_cl_adoc_pdf_barcode`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_barcode) names these:
 
 | Symbol | Quiet zone |
 | --- | --- |
@@ -86,13 +86,13 @@ DATA(ls_data) = VALUE ty_s_shipment(
   t_parcel = VALUE #( ( number = `1` sscc = `(00)34012345000000001` track = `https://example.com/track/1` )
                       ( number = `2` sscc = `(00)34012345000000002` track = `https://example.com/track/2` ) ) ).
 
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_PARCEL`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-table source = `T_PARCEL`
     t_column = VALUE #( ( name = `NUMBER` title = `Parcel` width = 20 )
                         ( name = `SSCC` title = `SSCC` symbology = `CODE128` height = 12 )
                         ( name = `TRACK` title = `Tracking` width = 30 symbology = `QR` ) ) ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( val  = ls_form
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( val  = ls_form
                                                data = ls_data ).
 ```
 
@@ -105,7 +105,7 @@ DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( val  = ls_form
 
 ## Drawing a barcode yourself
 
-Without a form, [`zabaputil_cl_util_pdf_barcode`](/reference/abap-pdf/zabaputil_cl_util_pdf_barcode) has the symbols as methods:
+Without a form, [`zabapdoc_cl_adoc_pdf_barcode`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_barcode) has the symbols as methods:
 
 | Method | Returns |
 | --- | --- |
@@ -119,10 +119,10 @@ Without a form, [`zabaputil_cl_util_pdf_barcode`](/reference/abap-pdf/zabaputil_
 | `draw_symbol( page type val x y w h )` | Any symbol on a page, in black, inside the box; a matrix code with square modules at its top left corner |
 
 ```abap
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 DATA(lo_page) = lo_pdf->add_page( ).
-zabaputil_cl_util_pdf_barcode=>draw_symbol( page = lo_page
-                                         type = zabaputil_cl_util_pdf_barcode=>cs_type-qr
+zabapdoc_cl_adoc_pdf_barcode=>draw_symbol( page = lo_page
+                                         type = zabapdoc_cl_adoc_pdf_barcode=>cs_type-qr
                                          val  = `https://example.com/track/4711`
                                          x    = 20
                                          y    = 20

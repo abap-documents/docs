@@ -36,9 +36,9 @@ lt_share = VALUE #( ( region = `North` share = 8 )
                     ( region = `Lakes` share = 8 )
                     ( region = `Hills` share = 8 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_share
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-pie
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-pie
                     category = `REGION`
                     t_series = VALUE #( ( field = `SHARE` ) )
                     title    = `The default palette`
@@ -67,9 +67,9 @@ lt_budget = VALUE #( ( quarter = `Q1` plan = 300 actual = 285 outlook = 290 )
                      ( quarter = `Q2` plan = 320 actual = 340 outlook = 330 )
                      ( quarter = `Q3` plan = 310 actual = 295 outlook = 315 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_budget
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `QUARTER`
                     t_series = VALUE #( ( field = `PLAN`    label = `Plan` )
                                         ( field = `ACTUAL`  label = `Actual`  color = `#C0392B` )
@@ -97,10 +97,10 @@ Title, labels, axes and grid have fixed colors; the palette does not change them
 
 A percentage inside a slice of a pie or a donut is white (`#FFFFFF`) or dark (`#222222`), whichever has the higher contrast on the slice by WCAG 2.
 
-They are the constants `zabaputil_cl_util_chart_color=>ink`; `zabaputil_cl_util_chart_color=>palette( )` returns the default palette.
+They are the constants `zabapdoc_cl_adoc_chart_color=>ink`; `zabapdoc_cl_adoc_chart_color=>palette( )` returns the default palette.
 
 ## No transparency, no gradients
 
 A chart is drawn in solid colors: no transparency, no dashes, no gradients. abap-pdf and print would lose them.
 
-An area is therefore filled in a lighter tint of its series color instead of the color made transparent: `zabaputil_cl_util_chart_color=>tint( )` mixes a color with white, 60 % white by default, so `#004488` becomes `#99B4CF`. Where two areas of a chart that is not stacked overlap, the later one covers the earlier one - see [An area chart](./area-donut-scatter#an-area-chart).
+An area is therefore filled in a lighter tint of its series color instead of the color made transparent: `zabapdoc_cl_adoc_chart_color=>tint( )` mixes a color with white, 60 % white by default, so `#004488` becomes `#99B4CF`. Where two areas of a chart that is not stacked overlap, the later one covers the earlier one - see [An area chart](./area-donut-scatter#an-area-chart).

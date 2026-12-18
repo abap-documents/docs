@@ -39,8 +39,8 @@ DATA(lv_template) = zcl_sample_template=>build(
   && `<w:proofErr w:type="spellEnd"/>`
   && `<w:r><w:rPr><w:b/><w:noProof/></w:rPr><w:t>ME},</w:t></w:r></w:p>` ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>fill( template = lv_template
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>fill( template = lv_template
                                 data     = VALUE ty_s_letter( name = `ACME GmbH` ) ) )->get_text( `word/document.xml` ).
 ```
 
@@ -78,13 +78,13 @@ CLASS zcl_sample_template IMPLEMENTATION.
       && `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
       && body
       && `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>`.
-    result = zabaputil_cl_util_docx_context=>zip_pack( VALUE #(
+    result = zabapdoc_cl_adoc_docx_context=>zip_pack( VALUE #(
       ( name    = `[Content_Types].xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_types ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_types ) )
       ( name    = `_rels/.rels`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_rels ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_rels ) )
       ( name    = `word/document.xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -119,14 +119,14 @@ Elsewhere - in comments, in the document properties, in a chart - a placeholder 
 ## The form of the file
 
 abap-docx reads the form of DOCX that Word writes by default, the Transitional form of ECMA-376.
-A document saved as **Strict Open XML Document** refers to its main document by another relationship type, and `fill( )` raises `zabaputil_cx_util_docx_error` for it.
+A document saved as **Strict Open XML Document** refers to its main document by another relationship type, and `fill( )` raises `zabapdoc_cx_adoc_docx_error` for it.
 The old binary format `.doc` is no DOCX and is not read.
 
 What abap-docx does not know - styles, settings, themes, fonts, extensions of later Word versions - goes into the result unchanged.
 
 ## Listing the placeholders of a template
 
-`zabaputil_cl_util_docx=>read( )` opens a template, and the `placeholders( )` of the reader lists every placeholder it uses, with what it is - without any data:
+`zabapdoc_cl_adoc_docx=>read( )` opens a template, and the `placeholders( )` of the reader lists every placeholder it uses, with what it is - without any data:
 
 <!-- picture: img/placeholders.txt from lv_result -->
 ```abap
@@ -140,7 +140,7 @@ DATA(lv_template) = zcl_sample_template=>build(
   && `<w:p><w:r><w:t>Total: {</w:t></w:r><w:proofErr w:type="spellStart"/><w:r><w:t>NETWR:amount:WAERS}</w:t></w:r></w:p>` ).
 
 DATA(lv_result) = ``.
-LOOP AT zabaputil_cl_util_docx=>read( lv_template )->placeholders( ) INTO DATA(ls_placeholder).
+LOOP AT zabapdoc_cl_adoc_docx=>read( lv_template )->placeholders( ) INTO DATA(ls_placeholder).
   lv_result = |{ lv_result }\| { ls_placeholder-name } \| { ls_placeholder-format } \| |
            && |{ ls_placeholder-kind } \| { ls_placeholder-table } \|\n|.
 ENDLOOP.
@@ -161,13 +161,13 @@ ENDLOOP.
 | NETWR | amount:WAERS | value |  |
 ```
 
-`placeholders( )` returns a table of `zabaputil_cl_util_docx_reader=>ty_t_placeholder`:
+`placeholders( )` returns a table of `zabapdoc_cl_adoc_docx_reader=>ty_t_placeholder`:
 
 | Component | Holds |
 | --- | --- |
 | `name` | The name as it is written, without braces and marker: `CUSTOMER-NAME`, `T_ITEMS` |
 | `format` | What follows the name behind the first colon: `date`, `amount:WAERS`; empty for none |
-| `kind` | `value` (`{NAME}`), `repeat` (`{#NAME}`), `condition` (`{?NAME}` and `{!NAME}`) or `image` (a picture with the alternative text `{NAME}`) - the constants of `zabaputil_cl_util_docx_reader=>cs_placeholder` |
+| `kind` | `value` (`{NAME}`), `repeat` (`{#NAME}`), `condition` (`{?NAME}` and `{!NAME}`) or `image` (a picture with the alternative text `{NAME}`) - the constants of `zabapdoc_cl_adoc_docx_reader=>cs_placeholder` |
 | `table` | For a placeholder inside a repeat, the table of the innermost repeat around it; for a repeat inside a repeat, the outer table. A condition does not count: `NOTE` inside `{?NOTE}` has none |
 
 The placeholders are read where `fill( )` looks for them - the body, headers, footers, footnotes, endnotes and the text boxes in them - after the pieces are joined as `fill( )` joins them, so `{NETWR:amount:WAERS}` above is found although it stands in two runs.
@@ -202,7 +202,7 @@ ENDCLASS.
 
 CLASS zcl_template_check IMPLEMENTATION.
   METHOD unfilled.
-    result = zabaputil_cl_util_docx=>fill_with_log( template = template
+    result = zabapdoc_cl_adoc_docx=>fill_with_log( template = template
                                                     data     = data )->missing( ).
   ENDMETHOD.
 ENDCLASS.

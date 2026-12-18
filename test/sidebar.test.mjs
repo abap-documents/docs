@@ -30,7 +30,7 @@ test('refuses a label that is not the first heading', () => {
 });
 
 test('an underscore inside a name is no emphasis', () => {
-  const docs = folder({ 'chapter/index.md': '# Overview\n', 'chapter/printing.md': '# zabaputil_cl_util_pdf_form\n' });
-  const bar = [{ text: 'Chapter', items: [{ text: 'Overview', link: '/chapter/' }, { text: 'zabaputil_cl_util_pdf_form', link: '/chapter/printing' }] }];
+  const docs = folder({ 'chapter/index.md': '# Overview\n', 'chapter/printing.md': '# zabapdoc_cl_adoc_pdf_form\n' });
+  const bar = [{ text: 'Chapter', items: [{ text: 'Overview', link: '/chapter/' }, { text: 'zabapdoc_cl_adoc_pdf_form', link: '/chapter/printing' }] }];
   assert.deepEqual(checkSidebar(bar, docs), []);
 });

@@ -13,7 +13,7 @@ A change of the wording is a change of the template, not of the code.
 ## The shortest template that is filled
 
 The template is a DOCX file with the paragraph `Dear {NAME},`.
-The code hands its bytes and a structure to `zabaputil_cl_util_docx=>fill( )` and gets the filled DOCX back:
+The code hands its bytes and a structure to `zabapdoc_cl_adoc_docx=>fill( )` and gets the filled DOCX back:
 
 ```abap
 CLASS zcl_order_letter DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -34,7 +34,7 @@ ENDCLASS.
 
 CLASS zcl_order_letter IMPLEMENTATION.
   METHOD letter.
-    result = zabaputil_cl_util_docx=>fill( template = template
+    result = zabapdoc_cl_adoc_docx=>fill( template = template
                                            data     = VALUE ty_s_letter( name = `ACME GmbH` ) ).
   ENDMETHOD.
 ENDCLASS.
@@ -94,18 +94,18 @@ CLASS zcl_sample_template IMPLEMENTATION.
       && `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
       && body
       && `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>`.
-    result = zabaputil_cl_util_docx_context=>zip_pack( VALUE #(
+    result = zabapdoc_cl_adoc_docx_context=>zip_pack( VALUE #(
       ( name    = `[Content_Types].xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_types ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_types ) )
       ( name    = `_rels/.rels`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_rels ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_rels ) )
       ( name    = `word/document.xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
   ENDMETHOD.
 ENDCLASS.
 ```
 
-`zabaputil_cl_util_docx_context` is the class through which abap-docx reaches the system (here: the ZIP).
+`zabapdoc_cl_adoc_docx_context` is the class through which abap-docx reaches the system (here: the ZIP).
 With it, the letter is filled and its main document read back:
 
 <!-- picture: img/letter.xml from lv_xml -->
@@ -116,7 +116,7 @@ DATA(lv_template) = zcl_sample_template=>build(
 
 DATA(lv_docx) = zcl_order_letter=>letter( lv_template ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
 ```
 
 `lv_xml` is then:
@@ -128,7 +128,7 @@ DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/docu
 The placeholder is replaced and the second paragraph is unchanged.
 
 A template can also be built with the classes themselves - see [Creating a document without a template](./without-template).
-The class `zabaputil_cl_util_docx_demo` of the library does that for a delivery note: `template( )` builds it, `data( )` gives made-up data for it, and `document( )` returns the filled DOCX - save its bytes as a `.docx` file to see a result without a Word file.
+The class `zabapdoc_cl_adoc_docx_demo` of the library does that for a delivery note: `template( )` builds it, `data( )` gives made-up data for it, and `document( )` returns the filled DOCX - save its bytes as a `.docx` file to see a result without a Word file.
 
 ## In this chapter
 
@@ -142,7 +142,7 @@ The class `zabaputil_cl_util_docx_demo` of the library does that for a delivery 
 | Read the text, the tables and the properties of a document | [Reading a document](./reading) |
 | What abap-docx does not do | [What is not supported](./not-supported) |
 
-The public methods with their full signatures are in the [reference of `zabaputil_cl_util_docx`](/reference/abap-docx/zabaputil_cl_util_docx): `fill( )`, `fill_with_log( )`, `create( )`, `read( )` and `set_properties( )`.
+The public methods with their full signatures are in the [reference of `zabapdoc_cl_adoc_docx`](/reference/abap-docx/zabapdoc_cl_adoc_docx): `fill( )`, `fill_with_log( )`, `create( )`, `read( )` and `set_properties( )`.
 abap-docx is installed with abapGit like every library of the family - see [Installation](/get-started/).
 `main` runs on ABAP Cloud and on Standard ABAP from 7.50 on; see [Releases](/get-started/releases) for the branch `702`.
 

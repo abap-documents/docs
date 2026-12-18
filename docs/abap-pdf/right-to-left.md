@@ -29,16 +29,16 @@ CLASS zcl_invoice_ar IMPLEMENTATION.
     DATA(ls_invoice) = VALUE ty_s_invoice( t_item = VALUE #( ( name = `مضخة` quantity = 2 )
                                                              ( name = `صمام` quantity = 10 ) ) ).
 
-    DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+    DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
     ls_form-rtl = abap_true.
     ls_form-fallback_font = font.
     ls_form-t_element = VALUE #(
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 14 text = `فاتورة رقم 4711` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `المورد: ACME GmbH` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_ITEM`
+      ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `فاتورة رقم 4711` )
+      ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `المورد: ACME GmbH` )
+      ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-table source = `T_ITEM`
         t_column = VALUE #( ( name = `NAME` title = `الصنف` )
                             ( name = `QUANTITY` title = `الكمية` width = 30 ) ) ) ).
-    result = zabaputil_cl_util_pdf_form=>render( val  = ls_form
+    result = zabapdoc_cl_adoc_pdf_form=>render( val  = ls_form
                                                  data = ls_invoice ).
   ENDMETHOD.
 ENDCLASS.
@@ -52,7 +52,7 @@ Without `rtl` the lines are still drawn from right to left; only the alignment a
 
 ## What the library does with a line
 
-[`zabaputil_cl_util_pdf_bidi`](/reference/abap-pdf/zabaputil_cl_util_pdf_bidi) does it, whenever a text has Hebrew or Arabic in it:
+[`zabapdoc_cl_adoc_pdf_bidi`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_bidi) does it, whenever a text has Hebrew or Arabic in it:
 
 - **The order**: the Unicode Bidirectional Algorithm (UAX #9) for one line - a Latin word, a number or a pair of brackets in a Hebrew line stands where a reader expects it, brackets are mirrored. The direction of a paragraph is that of its first letter; a wrapped line of a paragraph from right to left keeps that direction even when it starts with a Latin word.
 - **The forms**: an Arabic letter takes the form it has beside its neighbours, and lam and alef are joined into their ligature.

@@ -74,7 +74,7 @@ XML), a PDF as a PNG of its pages (`pdftoppm` and ImageMagick; options `pages 1-
 | --- | --- |
 | `test` | The sidebar against the pages (`scripts/check-sidebar.mjs`): every entry has its page, every page is in the sidebar, the text of an entry is the first heading of its page. Then the tests of all checks (`node --test`) |
 | `check:examples` | Every fenced ABAP block (`scripts/check-examples.mjs`) that is a whole class, a whole interface or a method body is linted by abaplint against the libraries at their pins (Standard ABAP 7.50 syntax): it parses, and every class, method, parameter and type it names exists. A method body is wrapped into the method `run` of a class first. A block with `<!-- fragment: why -->` right above its fence is skipped |
-| `check:api-names` | Every `zabaputil_*` name in the prose and the inline code of a page (`scripts/check-api-names.mjs`) - a class, an interface, `class=>member`, `class->member`, `interface~member`, `class=>interface~member` - exists in a library at its pin; a method has to be public |
+| `check:api-names` | Every `zabapdoc_*` name in the prose and the inline code of a page (`scripts/check-api-names.mjs`) - a class, an interface, `class=>member`, `class->member`, `interface~member`, `class=>interface~member` - exists in a library at its pin; a method has to be public |
 | `check:reference` | Generates the reference anew in memory (`scripts/check-reference.mjs`) and compares it byte for byte with `docs/reference/`: a moved pin, a changed class or an edit between the markers of a page fails until `npm run generate:reference` has run |
 | `check:samples` | The generated part of `docs/samples/index.md` as `npm run generate:samples` writes it from the repository samples at its pin (`scripts/check-samples.mjs`): a moved pin or a changed README of samples fails until it is generated anew |
 | `docs:build` | `generate:llms` (`scripts/generate-llms.mjs`) writes `docs/public/llms.txt` - every page of the sidebar with one sentence - and a Markdown copy of every page into `docs/public/`, ignored by git; it refuses a page without a sentence. Then the site builds |
@@ -119,7 +119,7 @@ Where a task left a choice open, this is what was taken.
   check one chapter while another is being written; without one they check every page.
 - **The transpiler of `npm run pictures` is the version four of the five libraries lock**
   (`@abaplint/transpiler-cli` and `@abaplint/runtime` 2.14.41). A newer abaplint refuses a
-  line of abap-pdf at its pin (`zabaputil_cl_util_pdf_xdp`, a comparison of `abs( )` with the
+  line of abap-pdf at its pin (`zabapdoc_cl_adoc_pdf_xdp`, a comparison of `abs( )` with the
   literal `'0.01'`), and the transpiler runs abaplint's syntax check on all it transpiles.
 - **The daily update of the pins changes the pins and the reference, never a page**
   (`scripts/update-pins.mjs`, `update-pins.yml`): what a library changed has to be read and the

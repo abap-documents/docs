@@ -4,17 +4,17 @@ After this page you can build a Word document in code - headings, paragraphs wit
 
 ## The shortest document
 
-`zabaputil_cl_util_docx=>create( )` returns an empty document of the class `zabaputil_cl_util_docx_doc`.
+`zabapdoc_cl_adoc_docx=>create( )` returns an empty document of the class `zabapdoc_cl_adoc_docx_doc`.
 Each method adds to the end of it and returns the document, so calls can be chained; `render( )` returns the DOCX as `xstring`:
 
 <!-- picture: img/created.xml from lv_body -->
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->heading( `Delivery note DN-4711`
   )->paragraph( `Delivered to <b>Example AG</b>, Musterstraße 1` )->render( ).
 
 " the body of the main document, without the page settings behind it
-DATA(lv_body) = substring_before( val = substring_after( val = zabaputil_cl_util_docx_pkg=>load( lv_docx
+DATA(lv_body) = substring_before( val = substring_after( val = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx
                                                                )->get_text( `word/document.xml` )
                                                          sub = `<w:body>` )
                                   sub = `<w:sectPr>` ).
@@ -41,7 +41,7 @@ Save the bytes as a `.docx` file, or send them as the attachment of a mail.
 | `header( text alignment )`, `footer( text alignment )` | The header and the footer of every page |
 | `render( )` | Returns the document as DOCX; it adds nothing |
 
-The full signatures are in the [reference of `zabaputil_cl_util_docx_doc`](/reference/abap-docx/zabaputil_cl_util_docx_doc).
+The full signatures are in the [reference of `zabapdoc_cl_adoc_docx_doc`](/reference/abap-docx/zabapdoc_cl_adoc_docx_doc).
 
 ## Text and its markup
 
@@ -59,8 +59,8 @@ Upper and lower case and blanks inside a tag do not matter.
 Any other `<` is text, and so are `&` and `>`: `Terms & conditions <apply>` arrives as that text.
 
 `heading( )` takes a level from 1 to 3; a level below 1 is 1, above 3 is 3.
-A title is a paragraph with the style `Title`: `paragraph( text = ... style = zabaputil_cl_util_docx_doc=>cs_style-title )`.
-An alignment other than `left`, `center`, `right` or `justify` (in any case) raises `zabaputil_cx_util_docx_error`.
+A title is a paragraph with the style `Title`: `paragraph( text = ... style = zabapdoc_cl_adoc_docx_doc=>cs_style-title )`.
+An alignment other than `left`, `center`, `right` or `justify` (in any case) raises `zabapdoc_cx_adoc_docx_error`.
 
 ## Tables
 
@@ -82,7 +82,7 @@ TYPES:
 DATA(lt_item) = VALUE ty_t_item( ( posnr = `000010` matnr = `A-100 Bracket` menge = `12` lfdat = `20261216` )
                                  ( posnr = `000020` matnr = |B-200 Cable\n5 m| menge = `2.5` lfdat = `20261218` ) ).
 
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->table( data       = lt_item
             titles     = VALUE #( ( `Item` ) ( `Material` ) ( `Quantity` ) ( `Delivery date` ) )
             widths     = VALUE #( ( `20` ) ( `70` ) ( `35` ) ( `35` ) )
@@ -90,7 +90,7 @@ DATA(lv_docx) = zabaputil_cl_util_docx=>create(
 
 " the cells as abap-docx reads them back, a row per line
 DATA(lv_cells) = ``.
-LOOP AT zabaputil_cl_util_docx=>read( lv_docx )->tables( ) INTO DATA(lt_table).
+LOOP AT zabapdoc_cl_adoc_docx=>read( lv_docx )->tables( ) INTO DATA(lt_table).
   LOOP AT lt_table INTO DATA(lt_row).
     lv_cells = |{ lv_cells }\| { concat_lines_of( table = lt_row
                                                   sep   = ` | ` ) } \|\n|.
@@ -111,8 +111,8 @@ ENDLOOP.
 | --- | --- |
 | `data` | The rows. A table without rows and without titles adds nothing |
 | `titles` | The texts of a header row, bold and marked to be repeated on every page; a column without a title gets an empty cell |
-| `widths` | The width of each column in millimeters (type `zabaputil_cl_util_docx_doc=>ty_t_mm`, one decimal). A column without a width gets 160 mm - the width between the margins - divided by the number of columns |
-| `alignments` | `left`, `center` or `right` per column, in any case; an empty entry or a column without one is right for a number and left for any other value. Any other text raises `zabaputil_cx_util_docx_error` |
+| `widths` | The width of each column in millimeters (type `zabapdoc_cl_adoc_docx_doc=>ty_t_mm`, one decimal). A column without a width gets 160 mm - the width between the margins - divided by the number of columns |
+| `alignments` | `left`, `center` or `right` per column, in any case; an empty entry or a column without one is right for a number and left for any other value. Any other text raises `zabapdoc_cx_adoc_docx_error` |
 
 A value is written by its type.
 A date, a time and a number (`i`, `int8`, `p`, `f`, `decfloat16`, `decfloat34` and the short integers) are in the format of the user who runs the code - as `{NAME:date}`, `{NAME:time}` and `{NAME:number}` show them in a template: a number with as many decimals as it needs, here `12` and `2.5`; a date under the transpiler as `12/16/2026`.
@@ -125,7 +125,7 @@ When the document ends with a table, an empty paragraph follows it, as in a docu
 `list( )` writes a paragraph per text, with a bullet or - with `numbered = abap_true` - with `1.`, `2.`, `3.`:
 
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( `Please bring:`
   )->list( VALUE #( ( `the delivery note` ) ( `a <b>valid</b> ID` ) )
   )->paragraph( `Steps:`
@@ -145,7 +145,7 @@ An empty table of texts adds nothing.
 DATA(lv_logo) = CONV xstring( `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
                            && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D70000000049454E44AE426082` ).
 
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->image( content = lv_logo
             width   = 40
   )->paragraph( `ACME GmbH` )->render( ).
@@ -158,7 +158,7 @@ DATA(lv_docx) = zabaputil_cl_util_docx=>create(
 | Neither | Its pixels at 96 dpi: an image of 96 pixels is an inch (25.4 mm) wide |
 
 The format is told by the first bytes, and the size in pixels is read from the image itself.
-Bytes that are no PNG and no JPEG, or whose size cannot be read, raise `zabaputil_cx_util_docx_error`.
+Bytes that are no PNG and no JPEG, or whose size cannot be read, raise `zabapdoc_cx_adoc_docx_error`.
 
 ## Header and footer
 
@@ -167,14 +167,14 @@ In it, `{PAGE}` is the number of the page and `{PAGES}` the number of pages:
 
 <!-- picture: img/created-footer.xml from lv_footer -->
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->header( text      = `ACME GmbH - Musterstraße 1 - 12345 Example Town`
-             alignment = zabaputil_cl_util_docx_doc=>cs_alignment-right
+             alignment = zabapdoc_cl_adoc_docx_doc=>cs_alignment-right
   )->footer( text      = `Page {PAGE} of {PAGES}`
-             alignment = zabaputil_cl_util_docx_doc=>cs_alignment-center
+             alignment = zabapdoc_cl_adoc_docx_doc=>cs_alignment-center
   )->paragraph( `Delivery note DN-4711` )->render( ).
 
-DATA(lv_footer) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/footer1.xml` ).
+DATA(lv_footer) = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx )->get_text( `word/footer1.xml` ).
 ```
 
 `lv_footer` is then:
@@ -208,8 +208,8 @@ Page size, margins, font and styles are fixed; abap-docx has no method that chan
 A text added here may hold placeholders, so a document made with `create( )` can be filled with [`fill( )`](./filling) - a template that is written in code instead of in Word.
 `{PAGE}` and `{PAGES}` in a header or footer are fields once the document is made, so the other placeholders of a header or footer stay for `fill( )`.
 
-The class `zabaputil_cl_util_docx_demo` of the library does this: `template( )` builds a delivery note with `create( )` - a table of one row of placeholders between `{#T_ITEMS}` and `{/T_ITEMS}`, a condition, a footer with the page fields - `data( )` gives made-up data for it, and `document( )` fills the one with the other.
-Save the bytes of `zabaputil_cl_util_docx_demo=>document( )` as a `.docx` file to see a filled document without a template file.
+The class `zabapdoc_cl_adoc_docx_demo` of the library does this: `template( )` builds a delivery note with `create( )` - a table of one row of placeholders between `{#T_ITEMS}` and `{/T_ITEMS}`, a condition, a footer with the page fields - `data( )` gives made-up data for it, and `document( )` fills the one with the other.
+Save the bytes of `zabapdoc_cl_adoc_docx_demo=>document( )` as a `.docx` file to see a filled document without a template file.
 
 ## What the unit tests cover
 

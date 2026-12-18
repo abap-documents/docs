@@ -15,23 +15,23 @@ A form is drawn, the class is exported and pasted into the system. Since the tex
 
 ## Export: from the editor into a class
 
-What a class holds is the text `zabaputil_cl_util_pdf_form=>stringify( )` writes, returned by the method `get( )`. Two methods of [`zabaputil_cl_util_pdf_source`](/reference/abap-pdf/zabaputil_cl_util_pdf_source) do that with the source of a class:
+What a class holds is the text `zabapdoc_cl_adoc_pdf_form=>stringify( )` writes, returned by the method `get( )`. Two methods of [`zabapdoc_cl_adoc_pdf_source`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_source) do that with the source of a class:
 
-- `zabaputil_cl_util_pdf_source=>with_form( )` puts a form into the source of an existing class: the body of its `get( )` is replaced, everything else stays as it was written. A class without the method gets it.
-- `zabaputil_cl_util_pdf_source=>class_of_form( )` writes a whole class for a form that has none: an attribute for every field the form names - a text for a placeholder, a date for `{BSTDK:date}`, a time for `:time`, a packed number for `:number`, `:amount` and `:quantity`, a table with a text component per column for a `TABLE` element, `xstring` for an image from the data - and a `get( )` that returns the text.
+- `zabapdoc_cl_adoc_pdf_source=>with_form( )` puts a form into the source of an existing class: the body of its `get( )` is replaced, everything else stays as it was written. A class without the method gets it.
+- `zabapdoc_cl_adoc_pdf_source=>class_of_form( )` writes a whole class for a form that has none: an attribute for every field the form names - a text for a placeholder, a date for `{BSTDK:date}`, a time for `:time`, a packed number for `:number`, `:amount` and `:quantity`, a table with a text component per column for a `TABLE` element, `xstring` for an image from the data - and a `get( )` that returns the text.
 
-In both, the text is cut into literals of 100 characters joined by `&&`, as in the [demo class](https://github.com/abap-documents/abap-pdf/blob/55006954731cd3a65f051d97400086414ffd9eef/src/zabaputil_cl_util_pdf_demo.clas.abap) of the library.
+In both, the text is cut into literals of 100 characters joined by `&&`, as in the [demo class](https://github.com/abap-documents/abap-pdf/blob/55006954731cd3a65f051d97400086414ffd9eef/src/zabapdoc_cl_adoc_pdf_demo.clas.abap) of the library.
 
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
                                text = `Dear {NAME}, your order of {BSTDK:date}` ) ).
 
-DATA(lv_source) = zabaputil_cl_util_pdf_source=>class_of_form(
+DATA(lv_source) = zabapdoc_cl_adoc_pdf_source=>class_of_form(
                     name      = `zcl_letter`
-                    interface = `zabaputil_if_util_pdf_data`
+                    interface = `zabapdoc_if_adoc_pdf_data`
                     form      = ls_form
-                    text      = zabaputil_cl_util_pdf_form=>stringify( ls_form ) ).
+                    text      = zabapdoc_cl_adoc_pdf_form=>stringify( ls_form ) ).
 ```
 
 `lv_source` declares `name TYPE string` and `bstdk TYPE d`, and returns the text in `get( )`.
@@ -40,13 +40,13 @@ DATA(lv_source) = zabaputil_cl_util_pdf_source=>class_of_form(
 
 Where the class exists, an editor asks the class: [`form_of( )`](./form-class#what-the-class-offers-a-form) reads its form, `fields( )` lists its attributes, `data_sample( )` creates an instance with sample values for the preview.
 
-Where it does not - the browser, another system - the source is all there is, and somebody pastes it. `zabaputil_cl_util_pdf_source` reads it. It reads declarations, not ABAP: `DATA` and `TYPES` with `TYPE`, `BEGIN OF` / `END OF` and `TABLE OF`, in chains or one by one.
+Where it does not - the browser, another system - the source is all there is, and somebody pastes it. `zabapdoc_cl_adoc_pdf_source` reads it. It reads declarations, not ABAP: `DATA` and `TYPES` with `TYPE`, `BEGIN OF` / `END OF` and `TABLE OF`, in chains or one by one.
 
 | Method | Returns |
 | --- | --- |
 | `class_name( )` | The name of the class, in upper case |
 | `form_text( )` | The text of the form: the literals of `get( )`, joined - from a whole class, from the method alone, or from the literals alone |
-| `fields( )` | What a form can name, as `zabaputil_cl_util_pdf_form=>fields( )` lists it for an instance |
+| `fields( )` | What a form can name, as `zabapdoc_cl_adoc_pdf_form=>fields( )` lists it for an instance |
 | `check( )` | What keeps the source from being a form class: no class, no public section, no interface of a form, a `BEGIN OF` without `END OF`, an attribute declared twice - and, as information, a type it does not know |
 | `sample_data( )` | A structure with the attributes the source declares, filled with sample values - the data of a preview where nobody can create the class |
 | `call_example( )` | The lines that print the form: an instance, a value per attribute, `print( )` - with `classic = abap_true` for releases before 7.40 |
@@ -54,13 +54,13 @@ Where it does not - the browser, another system - the source is all there is, an
 ```abap
 DATA(lv_source) = |CLASS zcl_note DEFINITION PUBLIC FINAL CREATE PUBLIC.\n| &&
                   |  PUBLIC SECTION.\n| &&
-                  |    INTERFACES zabaputil_if_util_pdf_data.\n| &&
+                  |    INTERFACES zabapdoc_if_adoc_pdf_data.\n| &&
                   |    DATA name TYPE string.\n| &&
                   |ENDCLASS.\n|.
 
-DATA(lv_name)  = zabaputil_cl_util_pdf_source=>class_name( lv_source ).
-DATA(lt_field) = zabaputil_cl_util_pdf_source=>fields( lv_source ).
-DATA(ls_form)  = zabaputil_cl_util_pdf_form=>parse( zabaputil_cl_util_pdf_source=>form_text( lv_source ) ).
+DATA(lv_name)  = zabapdoc_cl_adoc_pdf_source=>class_name( lv_source ).
+DATA(lt_field) = zabapdoc_cl_adoc_pdf_source=>fields( lv_source ).
+DATA(ls_form)  = zabapdoc_cl_adoc_pdf_form=>parse( zabapdoc_cl_adoc_pdf_source=>form_text( lv_source ) ).
 ```
 
 `lv_name` is `ZCL_NOTE`, `lt_field` has the value `NAME`. The class has no `get( )` yet, so `form_text( )` is empty and `ls_form` is the empty form of `new_form( )` - a page to start on.
@@ -69,7 +69,7 @@ A type the source does not declare itself is looked up in the dictionary of the 
 
 ## What the library offers an editor besides
 
-- `zabaputil_cl_util_pdf_form=>to_absolute( )` - a flow form as a canvas, every element at the place the flow gives it - see [Flow, fixed and absolute](./form-class#flow-fixed-and-absolute).
-- `zabaputil_cl_util_pdf_form=>check( )` - what the form names that the class does not have.
-- `zabaputil_cl_util_pdf_form=>texts( )` - the texts to translate - see [Printing](./printing#the-texts-a-translator-needs).
+- `zabapdoc_cl_adoc_pdf_form=>to_absolute( )` - a flow form as a canvas, every element at the place the flow gives it - see [Flow, fixed and absolute](./form-class#flow-fixed-and-absolute).
+- `zabapdoc_cl_adoc_pdf_form=>check( )` - what the form names that the class does not have.
+- `zabapdoc_cl_adoc_pdf_form=>texts( )` - the texts to translate - see [Printing](./printing#the-texts-a-translator-needs).
 - `HIDDEN` and `NAME` of an element - an element taken out for a while, and what the editor calls it. Neither is printed.

@@ -9,7 +9,7 @@ A bar chart is drawn upright or lying, with the series of a category side by sid
 | `abap_true` | - | Horizontal bars, grouped: the categories one below the other on the left |
 | `abap_true` | `abap_true` | Horizontal bars, stacked |
 
-The type is `zabaputil_cl_util_chart=>type-bar` for all four.
+The type is `zabapdoc_cl_adoc_chart=>type-bar` for all four.
 
 ## Grouped bars
 
@@ -30,9 +30,9 @@ lt_result = VALUE #( ( quarter = `Q1` north = `42.0` south = `-12.5` west = `18.
                      ( quarter = `Q3` north = `38.0` south = `15.5`  west = `-6.0` )
                      ( quarter = `Q4` north = `61.0` south = `24.0`  west = `30.5` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_result
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `QUARTER`
                     t_series = VALUE #( ( field = `NORTH` label = `North` )
                                         ( field = `SOUTH` label = `South` )
@@ -64,9 +64,9 @@ lt_cost = VALUE #( ( month = `Jan` material = `120.0` personnel = `80.0` freight
                    ( month = `Mar` material = `110.0` personnel = `85.0` freight = `12.5` )
                    ( month = `Apr` material = `150.0` personnel = `86.0` freight = `21.0` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_cost
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `MONTH`
                     t_series = VALUE #( ( field = `MATERIAL`  label = `Material` )
                                         ( field = `PERSONNEL` label = `Personnel` )
@@ -96,9 +96,9 @@ lt_product = VALUE #( ( product = `Pallet truck, manual, 2500 kg` units = 412 )
                       ( product = `Stretch film for pallets, 500 mm wide, 23 micrometers` units = 940 )
                       ( product = `Cable ties` units = 305 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_product
-  config = VALUE #( type       = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type       = zabapdoc_cl_adoc_chart=>type-bar
                     category   = `PRODUCT`
                     t_series   = VALUE #( ( field = `UNITS` label = `Units sold` ) )
                     horizontal = abap_true
@@ -125,9 +125,9 @@ lt_hours = VALUE #( ( team = `Warehouse` planned = 640 overtime = 85 )
                     ( team = `Shipping`  planned = 480 overtime = 120 )
                     ( team = `Service`   planned = 320 overtime = 30 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_hours
-  config = VALUE #( type       = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type       = zabapdoc_cl_adoc_chart=>type-bar
                     category   = `TEAM`
                     t_series   = VALUE #( ( field = `PLANNED`  label = `Planned` )
                                           ( field = `OVERTIME` label = `Overtime` ) )

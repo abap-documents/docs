@@ -8,7 +8,7 @@ After reading this page you can place texts in a form - wrapped, aligned, justif
 CLASS zcl_payment_reminder DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_data.
+    INTERFACES zabapdoc_if_adoc_pdf_data.
 
     DATA name  TYPE string.
     DATA fkdat TYPE d.
@@ -19,7 +19,7 @@ ENDCLASS.
 
 CLASS zcl_payment_reminder IMPLEMENTATION.
 
-  METHOD zabaputil_if_util_pdf_data~get.
+  METHOD zabapdoc_if_adoc_pdf_data~get.
 
     result = `<form version="1"><FORMAT>A4</FORMAT>` &&
              `<MARGIN_LEFT>20</MARGIN_LEFT><MARGIN_TOP>20</MARGIN_TOP>` &&
@@ -58,7 +58,7 @@ lo_form->fkdat = '20261015'.
 lo_form->netwr = '1234.50'.
 lo_form->due   = '20261231'.
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( lo_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```
 
 ![A headline, a justified paragraph whose last line stays at the left, a line with bold, italic, red and underlined words, a centered line, a blue italic line at the right margin, and a framed box with a centered text of two lines](./img/texts.png)
@@ -154,7 +154,7 @@ The values of a table are not formatted: a cell is written as a string template 
 
 ### Which placeholders a text has
 
-`zabaputil_cl_util_pdf_form=>placeholders( )` returns the names a text puts in braces, in upper case and without their format; `resolve( )` replaces them as a print does:
+`zabapdoc_cl_adoc_pdf_form=>placeholders( )` returns the names a text puts in braces, in upper case and without their format; `resolve( )` replaces them as a print does:
 
 ```abap
 TYPES:
@@ -162,9 +162,9 @@ TYPES:
     name TYPE string,
   END OF ty_s_data.
 
-DATA(lt_name) = zabaputil_cl_util_pdf_form=>placeholders( `Dear {name}, your order of {BSTDK:date}` ).
+DATA(lt_name) = zabapdoc_cl_adoc_pdf_form=>placeholders( `Dear {name}, your order of {BSTDK:date}` ).
 " NAME, BSTDK
-DATA(lv_text) = zabaputil_cl_util_pdf_form=>resolve( val  = `Dear {NAME}`
+DATA(lv_text) = zabapdoc_cl_adoc_pdf_form=>resolve( val  = `Dear {NAME}`
                                                      data = VALUE ty_s_data( name = `ACME GmbH` ) ).
 " Dear ACME GmbH
 ```

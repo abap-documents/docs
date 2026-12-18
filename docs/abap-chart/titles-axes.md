@@ -17,9 +17,9 @@ lt_revenue = VALUE #( ( year = `2024` acme = `18250.00` example = `12400.00` )
                       ( year = `2025` acme = `21730.50` example = `15980.00` )
                       ( year = `2026` acme = `24410.75` example = `19020.25` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_revenue
-  config = VALUE #( type        = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type        = zabapdoc_cl_adoc_chart=>type-bar
                     category    = `YEAR`
                     t_series    = VALUE #( ( field = `ACME`    label = `ACME GmbH` )
                                            ( field = `EXAMPLE` label = `Example AG` ) )
@@ -73,7 +73,7 @@ A line or an area chart shows a short line with the marker of the series instead
 
 ## Number formats
 
-`format` (type `zabaputil_cl_util_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axes, the total in a donut, the percentages of a pie or a donut (only its decimal separator) and the values in the description.
+`format` (type `zabapdoc_cl_adoc_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axes, the total in a donut, the percentages of a pie or a donut (only its decimal separator) and the values in the description.
 
 | Component | Meaning | Empty |
 | --- | --- | --- |
@@ -99,9 +99,9 @@ lt_rate = VALUE #( ( month = `Jan` rate = `2.40` )
                    ( month = `Mar` rate = `1.80` )
                    ( month = `Apr` rate = `1.95` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_rate
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-line
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-line
                     category = `MONTH`
                     t_series = VALUE #( ( field = `RATE` label = `Return rate` ) )
                     title    = `Return rate`
@@ -114,10 +114,10 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 
 ![A line of one series from January to April without a legend; the ticks of the value axis are written with one decimal and a comma, from "0,0 %" to "3,0 %"](./img/number-format.svg)
 
-A number of 10^21 or more cannot be written and raises `zabaputil_cx_util_chart_error`.
+A number of 10^21 or more cannot be written and raises `zabapdoc_cx_adoc_chart_error`.
 
 ## Text widths
 
 Labels are placed by the width of their text, and an SVG carries no font metrics. The chart measures its texts with the widths of Helvetica - the font abap-pdf draws an SVG text in, close to Arial. Every character outside printable ASCII counts as wide as a digit. A browser that shows the chart in another sans-serif font draws texts a little wider or narrower than measured.
 
-If your charts are shown in a font whose metrics you have, implement `zabaputil_if_util_chart_font` (`width( )` and `height( )` of a text) and pass the object as `font` to `svg( )`.
+If your charts are shown in a font whose metrics you have, implement `zabapdoc_if_adoc_chart_font` (`width( )` and `height( )` of a text) and pass the object as `font` to `svg( )`.

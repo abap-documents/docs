@@ -4,19 +4,19 @@ After this page you can print text in the bitmap fonts built into the printer an
 
 <!-- picture: img/fonts.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 100
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 100
                                                   height     = 55
                                                   resolution = 8 ).
 
 " the bitmap fonts, each asked for at 4 mm: each prints the whole
 " multiple of its own size nearest to that
-lo_label->text( x = 4 y = 4  height = 4 text = `A Bin 04-12`  font = zabaputil_cl_util_label=>cs_font-a ).
-lo_label->text( x = 4 y = 10 height = 4 text = `B Bin 04-12`  font = zabaputil_cl_util_label=>cs_font-b ).
-lo_label->text( x = 4 y = 16 height = 4 text = `D Bin 04-12`  font = zabaputil_cl_util_label=>cs_font-d ).
-lo_label->text( x = 4 y = 22 height = 4 text = `E 4711`       font = zabaputil_cl_util_label=>cs_font-e ).
-lo_label->text( x = 4 y = 28 height = 4 text = `F Bin 04-12`  font = zabaputil_cl_util_label=>cs_font-f ).
-lo_label->text( x = 4 y = 34 height = 4 text = `H 4711`       font = zabaputil_cl_util_label=>cs_font-h ).
-lo_label->text( x = 4 y = 42 height = '7.5' text = `G XL`     font = zabaputil_cl_util_label=>cs_font-g ).
+lo_label->text( x = 4 y = 4  height = 4 text = `A Bin 04-12`  font = zabapdoc_cl_adoc_label=>cs_font-a ).
+lo_label->text( x = 4 y = 10 height = 4 text = `B Bin 04-12`  font = zabapdoc_cl_adoc_label=>cs_font-b ).
+lo_label->text( x = 4 y = 16 height = 4 text = `D Bin 04-12`  font = zabapdoc_cl_adoc_label=>cs_font-d ).
+lo_label->text( x = 4 y = 22 height = 4 text = `E 4711`       font = zabapdoc_cl_adoc_label=>cs_font-e ).
+lo_label->text( x = 4 y = 28 height = 4 text = `F Bin 04-12`  font = zabapdoc_cl_adoc_label=>cs_font-f ).
+lo_label->text( x = 4 y = 34 height = 4 text = `H 4711`       font = zabapdoc_cl_adoc_label=>cs_font-h ).
+lo_label->text( x = 4 y = 42 height = '7.5' text = `G XL`     font = zabapdoc_cl_adoc_label=>cs_font-g ).
 
 " a block of 50 mm, four lines at most, justified
 lo_label->text_block( x           = 46
@@ -24,7 +24,7 @@ lo_label->text_block( x           = 46
                       block_width = 50
                       max_lines   = 4
                       height      = 3
-                      align       = zabaputil_cl_util_label=>cs_align-justified
+                      align       = zabapdoc_cl_adoc_label=>cs_align-justified
                       text        = `Store dry and upright. Do not stack more than two pallets. ` &&
                                     `Return the pallet to ACME GmbH.` ).
 " a centered block; a line feed starts a new line
@@ -33,7 +33,7 @@ lo_label->text_block( x           = 46
                       block_width = 50
                       max_lines   = 3
                       height      = 4
-                      align       = zabaputil_cl_util_label=>cs_align-center
+                      align       = zabapdoc_cl_adoc_label=>cs_align-center
                       text        = |Example AG\nMusterstraße 1\n12345 Example City| ).
 
 DATA(lv_zpl) = lo_label->render( ).
@@ -44,7 +44,7 @@ DATA(lv_svg) = lo_label->preview( ).
 
 ## The fonts
 
-`font` of `text( )` and `text_block( )` takes one of the constants `cs_font` of `zabaputil_cl_util_label`. Without it, the text is printed in the scalable font `0`.
+`font` of `text( )` and `text_block( )` takes one of the constants `cs_font` of `zabapdoc_cl_adoc_label`. Without it, the text is printed in the scalable font `0`.
 
 | `font` | Font | Character matrix in dots, height x width, at 8 dots per millimeter | At 12 and 24 |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ DATA(lv_svg) = lo_label->preview( ).
 | `cs_font-g` | Bitmap font G | 60 x 40 | The same |
 | `cs_font-h` | Bitmap font H, OCR-A | 21 x 13 | 34 x 22 |
 
-Any other font raises `zabaputil_cx_util_label_error`. The library takes the matrices from the programming guide of the printer language.
+Any other font raises `zabapdoc_cx_adoc_label_error`. The library takes the matrices from the programming guide of the printer language.
 
 ## The size of a bitmap font
 
@@ -80,7 +80,7 @@ The fonts of the example come out so in the program:
 ^FO32,336^AGN,60,40^FDG XL^FS
 ```
 
-`zabaputil_cl_util_label=>font_dots( )` returns the height and width in dots that the printer gets for a text element at a resolution - the size render and preview both use.
+`zabapdoc_cl_adoc_label=>font_dots( )` returns the height and width in dots that the printer gets for a text element at a resolution - the size render and preview both use.
 
 ## Text blocks
 

@@ -63,7 +63,7 @@ function librariesOf(code) {
   const lower = code.toLowerCase();
   return abapLibraries().filter((pin) => sourceFiles(pin.name).some((file) => {
     const name = path.basename(file).split('.')[0];
-    return name.startsWith('zabaputil_') && lower.includes(name);
+    return name.startsWith('zabapdoc_') && lower.includes(name);
   }));
 }
 

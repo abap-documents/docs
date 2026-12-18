@@ -4,22 +4,22 @@ After this page you can read the text, the paragraph styles, the tables and the 
 
 ## The text of a document
 
-`zabaputil_cl_util_docx=>read( )` takes a DOCX as `xstring` and returns a reader of the class `zabaputil_cl_util_docx_reader`.
+`zabapdoc_cl_adoc_docx=>read( )` takes a DOCX as `xstring` and returns a reader of the class `zabapdoc_cl_adoc_docx_reader`.
 Its `text( )` is the text of the body, a line feed between two paragraphs:
 
 <!-- picture: img/read-text.txt from lv_text -->
 ```abap
 " a document to read - made with create( ) here, so that the example runs without a file
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
-                style = zabaputil_cl_util_docx_doc=>cs_style-title
+                style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
   )->paragraph( `Musterstraße 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
             titles = VALUE #( ( `Material` ) )
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).
 
-DATA(lv_text) = zabaputil_cl_util_docx=>read( lv_docx )->text( ).
+DATA(lv_text) = zabapdoc_cl_adoc_docx=>read( lv_docx )->text( ).
 ```
 
 `lv_text` is then:
@@ -46,18 +46,18 @@ The table is not in it: `text( )` and `paragraphs( )` read the paragraphs of the
 | `placeholders( )` | The placeholders a template uses - see [Writing a template in Word](./writing-templates#listing-the-placeholders-of-a-template) |
 | `properties( )` | Title, author, created and changed |
 
-The full signatures are in the [reference of `zabaputil_cl_util_docx_reader`](/reference/abap-docx/zabaputil_cl_util_docx_reader).
+The full signatures are in the [reference of `zabapdoc_cl_adoc_docx_reader`](/reference/abap-docx/zabapdoc_cl_adoc_docx_reader).
 
 ## Paragraphs and their styles
 
-`paragraphs( )` returns a table of `zabaputil_cl_util_docx_reader=>ty_t_paragraph`: for every paragraph its `text` and its `style`.
+`paragraphs( )` returns a table of `zabapdoc_cl_adoc_docx_reader=>ty_t_paragraph`: for every paragraph its `text` and its `style`.
 With the document of the first example:
 
 <!-- picture: img/read-paragraphs.txt from lv_result -->
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
-                style = zabaputil_cl_util_docx_doc=>cs_style-title
+                style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
   )->paragraph( `Musterstraße 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
@@ -65,7 +65,7 @@ DATA(lv_docx) = zabaputil_cl_util_docx=>create(
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).
 
 DATA(lv_result) = ``.
-LOOP AT zabaputil_cl_util_docx=>read( lv_docx )->paragraphs( ) INTO DATA(ls_paragraph).
+LOOP AT zabapdoc_cl_adoc_docx=>read( lv_docx )->paragraphs( ) INTO DATA(ls_paragraph).
   lv_result = |{ lv_result }{ ls_paragraph-style }: { replace( val  = ls_paragraph-text
                                                                 sub  = |\n|
                                                                 with = ` / `
@@ -103,13 +103,13 @@ Paragraphs of tables, text boxes, headers, footers, footnotes and endnotes are n
 
 ## Tables
 
-`tables( )` returns every table of the body in its order, as a table of `zabaputil_cl_util_docx_reader=>ty_t_tables`: a table is rows, a row is a `string_table` of cells.
+`tables( )` returns every table of the body in its order, as a table of `zabapdoc_cl_adoc_docx_reader=>ty_t_tables`: a table is rows, a row is a `string_table` of cells.
 
 <!-- picture: img/read-tables.txt from lv_result -->
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>create(
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
-                style = zabaputil_cl_util_docx_doc=>cs_style-title
+                style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
   )->paragraph( `Musterstraße 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
@@ -117,7 +117,7 @@ DATA(lv_docx) = zabaputil_cl_util_docx=>create(
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).
 
 DATA(lv_result) = ``.
-LOOP AT zabaputil_cl_util_docx=>read( lv_docx )->tables( ) INTO DATA(lt_table).
+LOOP AT zabapdoc_cl_adoc_docx=>read( lv_docx )->tables( ) INTO DATA(lt_table).
   lv_result = |{ lv_result }Table { sy-tabix }\n|.
   LOOP AT lt_table INTO DATA(lt_row).
     lv_result = |{ lv_result }\| { concat_lines_of( table = lt_row
@@ -151,12 +151,12 @@ CLASS zcl_delivery_check DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         docx          TYPE xstring
       RETURNING
-        VALUE(result) TYPE zabaputil_cl_util_docx_reader=>ty_t_table.
+        VALUE(result) TYPE zabapdoc_cl_adoc_docx_reader=>ty_t_table.
 ENDCLASS.
 
 CLASS zcl_delivery_check IMPLEMENTATION.
   METHOD rows.
-    DATA(lt_tables) = zabaputil_cl_util_docx=>read( docx )->tables( ).
+    DATA(lt_tables) = zabapdoc_cl_adoc_docx=>read( docx )->tables( ).
     IF lt_tables IS NOT INITIAL.
       result = lt_tables[ 1 ].
     ENDIF.
@@ -166,18 +166,18 @@ ENDCLASS.
 
 ## Title and author
 
-`properties( )` reads the core properties of the document - what Word shows as title, author, created and last modified - into a structure of `zabaputil_cl_util_docx_reader=>ty_s_properties`.
-`zabaputil_cl_util_docx=>set_properties( )` sets them and returns the changed DOCX:
+`properties( )` reads the core properties of the document - what Word shows as title, author, created and last modified - into a structure of `zabapdoc_cl_adoc_docx_reader=>ty_s_properties`.
+`zabapdoc_cl_adoc_docx=>set_properties( )` sets them and returns the changed DOCX:
 
 <!-- picture: img/read-properties.txt from lv_result -->
 ```abap
-DATA(lv_docx) = zabaputil_cl_util_docx=>set_properties(
-  docx       = zabaputil_cl_util_docx=>create( )->paragraph( `Thank you for your order.` )->render( )
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>set_properties(
+  docx       = zabapdoc_cl_adoc_docx=>create( )->paragraph( `Thank you for your order.` )->render( )
   properties = VALUE #( title   = `Order confirmation 4711`
                         author  = `ACME GmbH`
                         created = `20261216090000` ) ).
 
-DATA(ls_properties) = zabaputil_cl_util_docx=>read( lv_docx )->properties( ).
+DATA(ls_properties) = zabapdoc_cl_adoc_docx=>read( lv_docx )->properties( ).
 DATA(lv_result) = |Title: { ls_properties-title }\n|
                && |Author: { ls_properties-author }\n|
                && |Created: { ls_properties-created }\n|
@@ -207,7 +207,7 @@ Other properties, such as the subject, the keywords or custom properties, are ne
 
 ## Errors
 
-`read( )` raises `zabaputil_cx_util_docx_error` when the bytes are no ZIP, when the package has no main document - also for a DOCX in the Strict form, see [The form of the file](./writing-templates#the-form-of-the-file) - or when a tag of the main document is not closed.
+`read( )` raises `zabapdoc_cx_adoc_docx_error` when the bytes are no ZIP, when the package has no main document - also for a DOCX in the Strict form, see [The form of the file](./writing-templates#the-form-of-the-file) - or when a tag of the main document is not closed.
 The methods of the reader raise it when a tag of another part they read - the styles, a header, the core properties - is not closed.
 `set_properties( )` raises it when the bytes are no ZIP.
 

@@ -15,8 +15,8 @@ TYPES:
   END OF ty_s_letter.
 
 " the template: a picture whose alternative text is {LOGO} - in Word, typed into Alt Text
-DATA(lo_template) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>create( )->paragraph( `Order confirmation`
+DATA(lo_template) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>create( )->paragraph( `Order confirmation`
     )->image( content = CONV xstring( `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
                                    && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D70000000049454E44AE426082` )
               width   = 40 )->render( ) ).
@@ -30,11 +30,11 @@ DATA(ls_letter) = VALUE ty_s_letter(
   logo = CONV xstring( `89504E470D0A1A0A0000000D4948445200000002000000020802000000FDD49A73`
                     && `000000104944415478DA6310B13901440C100A001BDE04615A02CC2D0000000049454E44AE426082` ) ).
 
-DATA(lv_docx) = zabaputil_cl_util_docx=>fill( template = lo_template->render( )
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>fill( template = lo_template->render( )
                                               data     = ls_letter ).
 
 " what the result holds: the picture, and the relationships of the main document
-DATA(lo_result) = zabaputil_cl_util_docx_pkg=>load( lv_docx ).
+DATA(lo_result) = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx ).
 DATA(lv_xml) = lo_result->get_text( `word/document.xml` ).
 DATA(lv_result) = substring_before( val = substring_after( val = lv_xml
                                                            sub = `<w:r><w:drawing>` )
@@ -91,8 +91,8 @@ TYPES:
   END OF ty_s_catalog.
 
 " a paragraph with {MATNR}, then a picture with the alternative text {IMAGE}, repeated per item
-DATA(lo_template) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>create( )->paragraph( `{#T_ITEMS}`
+DATA(lo_template) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>create( )->paragraph( `{#T_ITEMS}`
     )->paragraph( `{MATNR}`
     )->image( content = CONV xstring( `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
                                    && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D70000000049454E44AE426082` )
@@ -109,8 +109,8 @@ DATA(ls_catalog) = VALUE ty_s_catalog( t_items = VALUE #( ( matnr = `A-100` imag
                                                           ( matnr = `B-200` )
                                                           ( matnr = `C-300` image = lv_green ) ) ).
 
-DATA(lo_result) = zabaputil_cl_util_docx_pkg=>load(
-  zabaputil_cl_util_docx=>fill( template = lo_template->render( )
+DATA(lo_result) = zabapdoc_cl_adoc_docx_pkg=>load(
+  zabapdoc_cl_adoc_docx=>fill( template = lo_template->render( )
                                 data     = ls_catalog ) ).
 
 " the body, every picture shortened to [picture]; then the image relationships

@@ -2,11 +2,11 @@
 
 A chart of abap-chart can be drawn on a page of [abap-pdf](/abap-pdf/) as lines and fillings - sharp at every zoom, with its texts as real text - either straight onto a page or as the image of a form element.
 
-Both libraries are installed on their own; neither depends on the other. The SVG of a chart uses only the elements and attributes that `zabaputil_cl_util_pdf_svg` of abap-pdf reads, so it goes into the PDF as it is.
+Both libraries are installed on their own; neither depends on the other. The SVG of a chart uses only the elements and attributes that `zabapdoc_cl_adoc_pdf_svg` of abap-pdf reads, so it goes into the PDF as it is.
 
 ## On a page
 
-`zabaputil_cl_util_pdf_svg=>create( )` reads the SVG, and `draw( )` draws it into a box of a page: `x` and `y` are its top left corner, `w` its width in the unit of the document; the height follows from the picture.
+`zabapdoc_cl_adoc_pdf_svg=>create( )` reads the SVG, and `draw( )` draws it into a box of a page: `x` and `y` are its top left corner, `w` its width in the unit of the document; the height follows from the picture.
 
 <!-- picture: img/chart-in-pdf.png from lv_pdf crop dpi 90 -->
 ```abap
@@ -22,9 +22,9 @@ lt_revenue = VALUE #( ( quarter = `Q1` acme = `1200.50` example = `980.00` )
                       ( quarter = `Q3` acme = `1310.75` example = `1240.00` )
                       ( quarter = `Q4` acme = `1625.00` example = `1390.50` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_revenue
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `QUARTER`
                     t_series = VALUE #( ( field = `ACME`    label = `ACME GmbH` )
                                         ( field = `EXAMPLE` label = `Example AG` ) )
@@ -32,9 +32,9 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
                     y_title  = `EUR`
                     format   = VALUE #( group = `.` decimal = `,` ) ) ).
 
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 DATA(lo_page) = lo_pdf->add_page( ).
-zabaputil_cl_util_pdf_svg=>create( lv_svg )->draw( pdf  = lo_pdf
+zabapdoc_cl_adoc_pdf_svg=>create( lv_svg )->draw( pdf  = lo_pdf
                                                    page = lo_page
                                                    x    = 20
                                                    y    = 40
@@ -48,7 +48,7 @@ The picture is the PDF page, rendered and cropped to what is printed. The chart 
 
 ## As the image of a form element
 
-A form of abap-pdf takes an SVG file wherever it takes a picture: the `image` of an element of type `zabaputil_cl_util_pdf_form=>cs_type-image`, as bytes. abap-pdf draws it as lines and fillings, not as an image. The SVG is a string, so it is converted to UTF-8 first:
+A form of abap-pdf takes an SVG file wherever it takes a picture: the `image` of an element of type `zabapdoc_cl_adoc_pdf_form=>cs_type-image`, as bytes. abap-pdf draws it as lines and fillings, not as an image. The SVG is a string, so it is converted to UTF-8 first:
 
 <!-- picture: img/chart-in-form.png from lv_pdf crop dpi 90 -->
 ```abap
@@ -62,26 +62,26 @@ lt_stock = VALUE #( ( warehouse = `Hamburg` pallets = 495 )
                     ( warehouse = `Leipzig` pallets = 365 )
                     ( warehouse = `Cologne` pallets = 295 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_stock
-  config = VALUE #( type       = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type       = zabapdoc_cl_adoc_chart=>type-bar
                     category   = `WAREHOUSE`
                     t_series   = VALUE #( ( field = `PALLETS` label = `Pallets` ) )
                     horizontal = abap_true
                     title      = `Pallets in stock`
                     height     = 240 ) ).
 
-DATA(ls_form) = VALUE zabaputil_cl_util_pdf_form=>ty_s_form(
+DATA(ls_form) = VALUE zabapdoc_cl_adoc_pdf_form=>ty_s_form(
   format   = `A4`
   t_element = VALUE #(
-    ( type = zabaputil_cl_util_pdf_form=>cs_type-text
+    ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
       text = `Stock report of ACME GmbH`
       size = 14 )
-    ( type  = zabaputil_cl_util_pdf_form=>cs_type-image
+    ( type  = zabapdoc_cl_adoc_pdf_form=>cs_type-image
       w     = 150
       image = cl_abap_codepage=>convert_to( lv_svg ) ) ) ).
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 ![A PDF page with the heading "Stock report of ACME GmbH" and below it the horizontal bar chart of pallets per warehouse](./img/chart-in-form.png)
@@ -93,6 +93,6 @@ In the flow of a form, an element of type image is as wide as `w` (in millimeter
 ## What to look out for
 
 - **Texts are drawn in Helvetica.** abap-pdf draws every text of an SVG in Helvetica - the font abap-chart measures its texts in, so the labels fit as they were placed.
-- **Nothing is lost.** `zabaputil_cl_util_pdf_svg->skipped( )` names what a picture has that abap-pdf does not draw (gradients, clip paths, masks, filters, patterns, images, `use`, style sheets); for a chart of abap-chart the list is empty, as the library writes none of them.
+- **Nothing is lost.** `zabapdoc_cl_adoc_pdf_svg->skipped( )` names what a picture has that abap-pdf does not draw (gradients, clip paths, masks, filters, patterns, images, `use`, style sheets); for a chart of abap-chart the list is empty, as the library writes none of them.
 - **A donut keeps its hole.** abap-pdf fills a path by the nonzero rule only; abap-chart draws a whole ring as the outer circle clockwise and the inner circle the other way round, so the hole stays empty under that rule.
-- **How the subset is kept.** abap-chart lists the elements and attributes abap-pdf reads in its `AGENTS.md`, and a workflow of the library rejects every sample chart that leaves that list. The same workflow places every sample chart - of all six types - on an A4 page with `zabaputil_cl_util_pdf_svg`, with abap-pdf at the commit this site pins, and fails when abap-pdf raises or `skipped( )` names anything. An element abap-pdf does not know at all it ignores without naming it, so the check of the subset comes first. The pictures on this page are made by running the examples above under the transpiler, with both libraries at the commits this site pins.
+- **How the subset is kept.** abap-chart lists the elements and attributes abap-pdf reads in its `AGENTS.md`, and a workflow of the library rejects every sample chart that leaves that list. The same workflow places every sample chart - of all six types - on an A4 page with `zabapdoc_cl_adoc_pdf_svg`, with abap-pdf at the commit this site pins, and fails when abap-pdf raises or `skipped( )` names anything. An element abap-pdf does not know at all it ignores without naming it, so the check of the subset comes first. The pictures on this page are made by running the examples above under the transpiler, with both libraries at the commits this site pins.
