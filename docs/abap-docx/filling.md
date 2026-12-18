@@ -4,7 +4,7 @@ After this page you can fill the placeholders of a Word template with values, da
 
 ## A template with values
 
-`zabaputil_cl_util_docx=>fill( )` takes the template as `xstring` and the data, and returns the filled DOCX as `xstring`:
+`zabapdoc_cl_adoc_docx=>fill( )` takes the template as `xstring` and the data, and returns the filled DOCX as `xstring`:
 
 <!-- picture: img/order-values.xml from lv_xml -->
 ```abap
@@ -34,10 +34,10 @@ DATA(ls_order) = VALUE ty_s_order( number   = `4711`
                                    netwr    = `1234.50`
                                    waers    = `EUR` ).
 
-DATA(lv_docx) = zabaputil_cl_util_docx=>fill( template = lv_template
+DATA(lv_docx) = zabapdoc_cl_adoc_docx=>fill( template = lv_template
                                               data     = ls_order ).
 
-DATA(lv_xml) = zabaputil_cl_util_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
+DATA(lv_xml) = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx )->get_text( `word/document.xml` ).
 ```
 
 `zcl_sample_template` builds a DOCX in code instead of reading a file written in Word - see [Trying it without a Word file](./#trying-it-without-a-word-file):
@@ -74,13 +74,13 @@ CLASS zcl_sample_template IMPLEMENTATION.
       && `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>`
       && body
       && `<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>`.
-    result = zabaputil_cl_util_docx_context=>zip_pack( VALUE #(
+    result = zabapdoc_cl_adoc_docx_context=>zip_pack( VALUE #(
       ( name    = `[Content_Types].xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_types ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_types ) )
       ( name    = `_rels/.rels`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_rels ) )
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_rels ) )
       ( name    = `word/document.xml`
-        content = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
+        content = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( lv_document ) ) ) ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -142,8 +142,8 @@ That is the case when the data has no component of that name, when the component
 A picture whose image cannot be put in stays as well - see [How a picture is replaced](./images#how-a-picture-is-replaced).
 `fill( )` raises nothing for it.
 
-`zabaputil_cl_util_docx=>fill_with_log( )` fills the same way and tells which placeholders stayed.
-It returns an object of `zabaputil_cl_util_docx_tpl`: `document( )` is the filled DOCX, `missing( )` the placeholders that stayed.
+`zabapdoc_cl_adoc_docx=>fill_with_log( )` fills the same way and tells which placeholders stayed.
+It returns an object of `zabapdoc_cl_adoc_docx_tpl`: `document( )` is the filled DOCX, `missing( )` the placeholders that stayed.
 
 <!-- picture: img/missing.txt from lv_missing -->
 ```abap
@@ -153,7 +153,7 @@ TYPES:
     text TYPE string,
   END OF ty_s_letter.
 
-DATA(lo_filled) = zabaputil_cl_util_docx=>fill_with_log(
+DATA(lo_filled) = zabapdoc_cl_adoc_docx=>fill_with_log(
   template = zcl_sample_template=>build(
     `<w:p><w:r><w:t>Dear {NAME}, {UNKNOWN} {TEXT:date} {NAME} {UNKNOWN}</w:t></w:r></w:p>` )
   data     = VALUE ty_s_letter( name = `Example AG`
@@ -175,7 +175,7 @@ Each placeholder is listed once, as it is written, in the order of the parts and
 
 ## Errors
 
-`fill( )` and `fill_with_log( )` raise `zabaputil_cx_util_docx_error` when the template is no DOCX: no ZIP, no `[Content_Types].xml`, or no main document.
+`fill( )` and `fill_with_log( )` raise `zabapdoc_cx_adoc_docx_error` when the template is no DOCX: no ZIP, no `[Content_Types].xml`, or no main document.
 The exception inherits from `cx_no_check`, so a method that calls `fill( )` need not declare it:
 
 <!-- picture: img/error.txt from lv_text -->
@@ -187,10 +187,10 @@ TYPES:
 
 DATA lv_text TYPE string.
 TRY.
-    DATA(lv_docx) = zabaputil_cl_util_docx=>fill(
-      template = zabaputil_cl_util_docx_context=>conv_get_xstring_by_string( `no document` )
+    DATA(lv_docx) = zabapdoc_cl_adoc_docx=>fill(
+      template = zabapdoc_cl_adoc_docx_context=>conv_get_xstring_by_string( `no document` )
       data     = VALUE ty_s_note( name = `ACME GmbH` ) ).
-  CATCH zabaputil_cx_util_docx_error INTO DATA(lx_error).
+  CATCH zabapdoc_cx_adoc_docx_error INTO DATA(lx_error).
     lv_text = lx_error->get_text( ).
 ENDTRY.
 ```

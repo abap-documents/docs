@@ -10,7 +10,7 @@ The chart is computed in plain ABAP: no chart control of the GUI, no front-end l
 
 ## The shortest chart
 
-One call of `zabaputil_cl_util_chart=>svg( )` takes the table and a configuration, and returns the SVG.
+One call of `zabapdoc_cl_adoc_chart=>svg( )` takes the table and a configuration, and returns the SVG.
 
 <!-- picture: img/first-chart.svg from lv_svg -->
 ```abap
@@ -25,9 +25,9 @@ lt_revenue = VALUE #( ( quarter = `Q1` revenue = `1200.50` )
                       ( quarter = `Q3` revenue = `1310.75` )
                       ( quarter = `Q4` revenue = `1625.00` ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_revenue
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-bar
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-bar
                     category = `QUARTER`
                     t_series = VALUE #( ( field = `REVENUE` label = `ACME GmbH` ) )
                     title    = `Revenue per quarter` ) ).
@@ -41,16 +41,16 @@ The configuration says three things: which chart (`type`), which component of a 
 
 | Type | Constant | Page |
 | --- | --- | --- |
-| Bars, vertical or horizontal, grouped or stacked | `zabaputil_cl_util_chart=>type-bar` | [Bar charts](./bar-charts) |
-| A line per series, with a marker on every point | `zabaputil_cl_util_chart=>type-line` | [Line and pie charts](./line-pie-charts) |
-| The first series as slices of a circle | `zabaputil_cl_util_chart=>type-pie` | [Line and pie charts](./line-pie-charts) |
-| Lines with the room below them filled, side by side or stacked | `zabaputil_cl_util_chart=>type-area` | [Area, donut and scatter charts](./area-donut-scatter) |
-| A pie with a hole and the total in it | `zabaputil_cl_util_chart=>type-donut` | [Area, donut and scatter charts](./area-donut-scatter) |
-| Points by two numbers: the category along the bottom, the value up the left | `zabaputil_cl_util_chart=>type-scatter` | [Area, donut and scatter charts](./area-donut-scatter) |
+| Bars, vertical or horizontal, grouped or stacked | `zabapdoc_cl_adoc_chart=>type-bar` | [Bar charts](./bar-charts) |
+| A line per series, with a marker on every point | `zabapdoc_cl_adoc_chart=>type-line` | [Line and pie charts](./line-pie-charts) |
+| The first series as slices of a circle | `zabapdoc_cl_adoc_chart=>type-pie` | [Line and pie charts](./line-pie-charts) |
+| Lines with the room below them filled, side by side or stacked | `zabapdoc_cl_adoc_chart=>type-area` | [Area, donut and scatter charts](./area-donut-scatter) |
+| A pie with a hole and the total in it | `zabapdoc_cl_adoc_chart=>type-donut` | [Area, donut and scatter charts](./area-donut-scatter) |
+| Points by two numbers: the category along the bottom, the value up the left | `zabapdoc_cl_adoc_chart=>type-scatter` | [Area, donut and scatter charts](./area-donut-scatter) |
 
-The class [`zabaputil_cl_util_chart`](/reference/abap-chart/zabaputil_cl_util_chart) is the only one a caller needs. Its type `ty_s_config` holds the whole configuration; [The data](./data) says how the table is read, [Titles, axes, legend and number formats](./titles-axes) and [Colors](./colors) say what else it holds.
+The class [`zabapdoc_cl_adoc_chart`](/reference/abap-chart/zabapdoc_cl_adoc_chart) is the only one a caller needs. Its type `ty_s_config` holds the whole configuration; [The data](./data) says how the table is read, [Titles, axes, legend and number formats](./titles-axes) and [Colors](./colors) say what else it holds.
 
-To try the library on a system without data of your own, `zabaputil_cl_util_chart_demo=>chart( )` draws one chart of the type you pass from made-up sample data, and `zabaputil_cl_util_chart_demo=>charts( )` one chart of every type. The configuration of each of them in the [source of the class](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabaputil_cl_util_chart_demo.clas.abap) is an example of how such a chart is asked for.
+To try the library on a system without data of your own, `zabapdoc_cl_adoc_chart_demo=>chart( )` draws one chart of the type you pass from made-up sample data, and `zabapdoc_cl_adoc_chart_demo=>charts( )` one chart of every type. The configuration of each of them in the [source of the class](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabapdoc_cl_adoc_chart_demo.clas.abap) is an example of how such a chart is asked for.
 
 ## What the SVG is
 

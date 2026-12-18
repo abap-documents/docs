@@ -2,15 +2,15 @@
 
 After this page you can protect a PDF with a password and with permissions, and prepare a PDF for a digital signature that your system's signing function makes.
 
-Both are methods of the document, [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf). A form gets them through its document: `build( )` returns it, `render( )` of the document writes the file.
+Both are methods of the document, [`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf). A form gets them through its document: `build( )` returns it, `render( )` of the document writes the file.
 
 ## A password
 
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `Salary statement 2027` ) ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Salary statement 2027` ) ).
 
-DATA(lo_pdf) = zabaputil_cl_util_pdf_form=>build( ls_form ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( ls_form ).
 lo_pdf->set_password( user  = `Open-4711`
                       owner = `Owner-0815` ).
 DATA(lv_pdf) = lo_pdf->render( ).
@@ -20,7 +20,7 @@ DATA(lv_pdf) = lo_pdf->render( ).
 | --- | --- |
 | `user` | The password that opens the file; empty for a file that opens without one, but keeps its permissions |
 | `owner` | The password that lifts the permissions - required, `set_password( )` raises without it |
-| `permissions` | What a reader who opened the file with the user password may do: the sum of the constants `cs_permission` of [`zabaputil_cl_util_pdf_crypt`](/reference/abap-pdf/zabaputil_cl_util_pdf_crypt). Printing by default (`2052`: `print` and `print_high`) |
+| `permissions` | What a reader who opened the file with the user password may do: the sum of the constants `cs_permission` of [`zabapdoc_cl_adoc_pdf_crypt`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_crypt). Printing by default (`2052`: `print` and `print_high`) |
 
 | `cs_permission-` | Value | Allows |
 | --- | --- | --- |
@@ -34,12 +34,12 @@ DATA(lv_pdf) = lo_pdf->render( ).
 | `print_high` | 2048 | Printing in full quality |
 
 ```abap
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 lo_pdf->add_page( )->set_font( lo_pdf->font( ) )->text( x = 20 y = 30 val = `Read, print and copy` ).
 lo_pdf->set_password( owner       = `Owner-0815`
-                      permissions = zabaputil_cl_util_pdf_crypt=>cs_permission-print
-                                  + zabaputil_cl_util_pdf_crypt=>cs_permission-print_high
-                                  + zabaputil_cl_util_pdf_crypt=>cs_permission-copy ).
+                      permissions = zabapdoc_cl_adoc_pdf_crypt=>cs_permission-print
+                                  + zabapdoc_cl_adoc_pdf_crypt=>cs_permission-print_high
+                                  + zabapdoc_cl_adoc_pdf_crypt=>cs_permission-copy ).
 DATA(lv_pdf) = lo_pdf->render( ).
 ```
 
@@ -51,7 +51,7 @@ The standard security handler of PDF, revision 4, with AES-128 (AESV2): every st
 
 AES in plain ABAP is slow for large streams; the library has not measured it on an ABAP system. Keep large images out of a file you encrypt, or try it with your data.
 
-Refused - `render( )` raises `zabaputil_cx_util_pdf_error`:
+Refused - `render( )` raises `zabapdoc_cx_adoc_pdf_error`:
 
 - a file that is [PDF/A](./pdfa-attachments) - PDF/A forbids encryption;
 - a file that is also signed;
@@ -59,7 +59,7 @@ Refused - `render( )` raises `zabaputil_cx_util_pdf_error`:
 
 ## A signature
 
-A signature says who signed a file and that nothing was changed since. abap-pdf does the part of it that is PDF; **the signature itself is not made by abap-pdf** - a private key belongs into a PSE or a signing service, not into an ABAP variable. You write a class that implements [`zabaputil_if_util_pdf_signer`](/reference/abap-pdf/zabaputil_if_util_pdf_signer) with what your system has for signing: on Standard ABAP the Secure Store and Forwarding functions (`SSF_KRN_SIGN`) with a PSE, elsewhere a signing service.
+A signature says who signed a file and that nothing was changed since. abap-pdf does the part of it that is PDF; **the signature itself is not made by abap-pdf** - a private key belongs into a PSE or a signing service, not into an ABAP variable. You write a class that implements [`zabapdoc_if_adoc_pdf_signer`](/reference/abap-pdf/zabapdoc_if_adoc_pdf_signer) with what your system has for signing: on Standard ABAP the Secure Store and Forwarding functions (`SSF_KRN_SIGN`) with a PSE, elsewhere a signing service.
 
 ```abap
 CLASS zcl_signing_service DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -85,11 +85,11 @@ ENDCLASS.
 ```abap
 CLASS zcl_pdf_signer DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_signer.
+    INTERFACES zabapdoc_if_adoc_pdf_signer.
 ENDCLASS.
 
 CLASS zcl_pdf_signer IMPLEMENTATION.
-  METHOD zabaputil_if_util_pdf_signer~sign.
+  METHOD zabapdoc_if_adoc_pdf_signer~sign.
     result = zcl_signing_service=>cms( data ).
   ENDMETHOD.
 ENDCLASS.
@@ -98,10 +98,10 @@ ENDCLASS.
 The document is signed when it is rendered:
 
 ```abap
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `Contract 2027-001` ) ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Contract 2027-001` ) ).
 
-DATA(lo_pdf) = zabaputil_cl_util_pdf_form=>build( ls_form ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( ls_form ).
 lo_pdf->set_signature( signer   = NEW zcl_pdf_signer( )
                        reason   = `Approved`
                        location = `Musterstadt` ).

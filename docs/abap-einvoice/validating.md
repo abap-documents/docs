@@ -2,7 +2,7 @@
 
 After this page you can check an e-invoice - as XML or as ABAP data - against the business rules of EN 16931 and of XRechnung, see what a profile of ZUGFeRD leaves out, and act on each finding: which rule, how severe, which field, what is wrong.
 
-The method is `zabaputil_cl_util_einv=>validate( )`: it reads the XML, runs the rules of the profile and returns a table of findings. An empty table means the invoice breaks none of the rules the library checks.
+The method is `zabapdoc_cl_adoc_einv=>validate( )`: it reads the XML, runs the rules of the profile and returns a table of findings. An empty table means the invoice breaks none of the rules the library checks.
 
 ## The shortest call
 
@@ -14,12 +14,12 @@ CLASS zcl_einvoice_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! An XRechnung of ACME GmbH to Example AG, with its amounts
     CLASS-METHODS invoice
       RETURNING
-        VALUE(result) TYPE zabaputil_cl_util_einv=>ty_s_invoice.
+        VALUE(result) TYPE zabapdoc_cl_adoc_einv=>ty_s_invoice.
 ENDCLASS.
 
 CLASS zcl_einvoice_sample IMPLEMENTATION.
   METHOD invoice.
-    result = zabaputil_cl_util_einv=>calculate( VALUE #(
+    result = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
       number          = `RE-2027-0001`
       issue_date      = `20270115`
       currency        = `EUR`
@@ -52,11 +52,11 @@ DATA(ls_invoice) = zcl_einvoice_sample=>invoice( ).
 CLEAR ls_invoice-buyer_reference.
 ls_invoice-t_line[ 1 ]-unit = `PIECE`.
 
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 
-DATA(lt_finding) = zabaputil_cl_util_einv=>validate( lv_xml ).
-LOOP AT lt_finding INTO DATA(ls_finding) WHERE severity = zabaputil_cl_util_einv=>severity-error.
+DATA(lt_finding) = zabapdoc_cl_adoc_einv=>validate( lv_xml ).
+LOOP AT lt_finding INTO DATA(ls_finding) WHERE severity = zabapdoc_cl_adoc_einv=>severity-error.
   " the invoice is not valid for this rule
 ENDLOOP.
 ```
@@ -68,7 +68,7 @@ ENDLOOP.
 | `BR-CL-23` | `WARNING` | `BT-130` | `T_LINE[1]-UNIT` | The code PIECE is not one of the list it is taken from. |
 | `BR-DE-15` | `ERROR` | `BT-10` | `BUYER_REFERENCE` | The invoice has no buyer reference. |
 
-The same file validated with `profile = zabaputil_cl_util_einv=>profiles-en16931` gives one finding: `BR-CL-23`, as an `ERROR` - EN 16931 has no rule that asks for the buyer reference, and it grades the unit code as an error (see [the profiles](#which-rules-run-for-which-profile)).
+The same file validated with `profile = zabapdoc_cl_adoc_einv=>profiles-en16931` gives one finding: `BR-CL-23`, as an `ERROR` - EN 16931 has no rule that asks for the buyer reference, and it grades the unit code as an error (see [the profiles](#which-rules-run-for-which-profile)).
 
 ## A finding
 
@@ -88,16 +88,16 @@ The same file validated with `profile = zabaputil_cl_util_einv=>profiles-en16931
 
 ```abap
 " the profile from the file, as its BT-24 names it - here EN 16931, no finding
-DATA(lt_from_file) = zabaputil_cl_util_einv=>validate( zabaputil_cl_util_einv=>write(
+DATA(lt_from_file) = zabapdoc_cl_adoc_einv=>validate( zabapdoc_cl_adoc_einv=>write(
                                                            invoice = zcl_einvoice_sample=>invoice( )
-                                                           profile = zabaputil_cl_util_einv=>profiles-en16931 ) ).
+                                                           profile = zabapdoc_cl_adoc_einv=>profiles-en16931 ) ).
 
 " the profile given wins over the file - here two findings: BR-DE-21 (a warning, the file's
 " BT-24 is not that of XRechnung) and PEPPOL-EN16931-R001 (an error, no business process)
-DATA(lt_as_xrechnung) = zabaputil_cl_util_einv=>validate(
-    xml     = zabaputil_cl_util_einv=>write( invoice = zcl_einvoice_sample=>invoice( )
-                                             profile = zabaputil_cl_util_einv=>profiles-en16931 )
-    profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lt_as_xrechnung) = zabapdoc_cl_adoc_einv=>validate(
+    xml     = zabapdoc_cl_adoc_einv=>write( invoice = zcl_einvoice_sample=>invoice( )
+                                             profile = zabapdoc_cl_adoc_einv=>profiles-en16931 )
+    profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 ```
 
 | Parameter | Meaning |
@@ -105,19 +105,19 @@ DATA(lt_as_xrechnung) = zabaputil_cl_util_einv=>validate(
 | `xml` | The XML, CII or UBL, as an `xstring` - read as [Reading](./reading) says |
 | `profile` | A constant of `profiles` (`EN 16931`, `XRECHNUNG`, `MINIMUM`, `BASIC WL`, `BASIC`, `EXTENDED`), case-insensitive. Empty: the profile the specification identifier (`BT-24`) of the file names - a profile of ZUGFeRD by its identifier (see [Creating](./creating#syntaxes-and-profiles)), `XRECHNUNG` when it contains `xrechnung`, else `EN 16931` |
 
-`validate( )` raises `zabaputil_cx_util_einv_error` when the XML cannot be read and when the profile is none of the six.
+`validate( )` raises `zabapdoc_cx_adoc_einv_error` when the XML cannot be read and when the profile is none of the six.
 
 ## Validating data
 
-`zabaputil_cl_util_einv=>validate_invoice( )` runs the same rules on an invoice held as data, before anything is written:
+`zabapdoc_cl_adoc_einv=>validate_invoice( )` runs the same rules on an invoice held as data, before anything is written:
 
 ```abap
 DATA(ls_invoice) = zcl_einvoice_sample=>invoice( ).
-ls_invoice-type_code = zabaputil_cl_util_einv=>type_codes-invoice.
+ls_invoice-type_code = zabapdoc_cl_adoc_einv=>type_codes-invoice.
 
 " no finding
-DATA(lt_finding) = zabaputil_cl_util_einv=>validate_invoice( invoice = ls_invoice
-                                                             profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lt_finding) = zabapdoc_cl_adoc_einv=>validate_invoice( invoice = ls_invoice
+                                                             profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 ```
 
 `profile` is required here. An empty specification identifier (`BT-24`) is taken as the one of the profile, as `write( )` writes it; with `XRECHNUNG` an empty business process (`BT-23`) is then filled too, as `write( )` fills it. The type code is not filled in: an empty one is reported (`BR-04`, and `BR-DE-17` with `XRECHNUNG`) although `write( )` would write `380`. Fill it, as above, or validate the XML.
@@ -128,8 +128,8 @@ An invoice read from an XML has the `BT-24` of its file, so `BT-23` is filled on
 
 | Profile | Rules |
 | --- | --- |
-| `EN 16931` | The rules of EN 16931 (`zabaputil_cl_util_einv_rule=>check( )`) |
-| `XRECHNUNG` | The same, with `BR-CL-21` and `BR-CL-23` graded as warnings, as the validator configuration of XRechnung grades them; and the rules of XRechnung (`zabaputil_cl_util_einv_rule_de=>check( )`) |
+| `EN 16931` | The rules of EN 16931 (`zabapdoc_cl_adoc_einv_rule=>check( )`) |
+| `XRECHNUNG` | The same, with `BR-CL-21` and `BR-CL-23` graded as warnings, as the validator configuration of XRechnung grades them; and the rules of XRechnung (`zabapdoc_cl_adoc_einv_rule_de=>check( )`) |
 | `EXTENDED` | The rules of EN 16931 |
 | `BASIC` | The rules of EN 16931; and a warning `NOT-IN-PROFILE` for each filled field the profile has no place for |
 | `MINIMUM`, `BASIC WL` | Only the warnings `NOT-IN-PROFILE`. These profiles have no lines, so they are no invoice in the sense of EN 16931, and its rules are not checked |
@@ -144,7 +144,7 @@ The rules carry the identifiers of the validation artifacts of CEN, release `val
 | --- | --- | --- |
 | `BR-n` | What must be there: number, dates, parties, lines, the VAT breakdown, and so on | `BR-01` to `BR-11`, `BR-16` to `BR-21`, `BR-23`, `BR-25`, `BR-27` to `BR-30`, `BR-32`, `BR-33`, `BR-37`, `BR-38`, `BR-42`, `BR-44`, `BR-47`, `BR-49` to `BR-57`, `BR-61` to `BR-65` |
 | `BR-CO-n` | Conditions and calculations: the totals against the lines, the VAT breakdown against its amounts | `BR-CO-03`, `-04`, `-09` to `-18`, `-21` to `-26` |
-| `BR-CL-n` | Codes against their lists (`zabaputil_cl_util_einv_code`); an empty code is no finding | `BR-CL-01`, `-04` to `-08`, `-10`, `-11`, `-13` to `-26` |
+| `BR-CL-n` | Codes against their lists (`zabapdoc_cl_adoc_einv_code`); an empty code is no finding | `BR-CL-01`, `-04` to `-08`, `-10`, `-11`, `-13` to `-26` |
 | `BR-S`, `BR-Z`, `BR-E`, `BR-AE`, `BR-IC`, `BR-G`, `BR-O`, `BR-AF`, `BR-AG` | The VAT rules of each category: S, Z, E, AE, K, G, O, L and M | `01` to `10` each; also `BR-IC-11`, `-12` and `BR-O-11` to `-14` |
 | `BR-B` | Split payment | `BR-B-01`, `-02` |
 
@@ -169,15 +169,15 @@ The rules the validator configuration for XRechnung 3.0.2 (release 2026-08-31) c
 
 ### The profiles of ZUGFeRD
 
-`MINIMUM`, `BASIC WL` and `BASIC` have no place for a part of the invoice, and `write( )` leaves that part out (see [Creating](./creating#the-profiles-of-zugferd)). `validate_invoice( )` tells it before anything is written, as one warning per path that [`left_out( )`](/reference/abap-einvoice/zabaputil_cl_util_einv_cii) of `zabaputil_cl_util_einv_cii` returns:
+`MINIMUM`, `BASIC WL` and `BASIC` have no place for a part of the invoice, and `write( )` leaves that part out (see [Creating](./creating#the-profiles-of-zugferd)). `validate_invoice( )` tells it before anything is written, as one warning per path that [`left_out( )`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_cii) of `zabapdoc_cl_adoc_einv_cii` returns:
 
 ```abap
 DATA(ls_invoice) = zcl_einvoice_sample=>invoice( ).
-ls_invoice-type_code = zabaputil_cl_util_einv=>type_codes-invoice.
+ls_invoice-type_code = zabapdoc_cl_adoc_einv=>type_codes-invoice.
 
 " one warning NOT-IN-PROFILE: BASIC has no place for the contact of the seller
-DATA(lt_finding) = zabaputil_cl_util_einv=>validate_invoice( invoice = ls_invoice
-                                                             profile = zabaputil_cl_util_einv=>profiles-basic ).
+DATA(lt_finding) = zabapdoc_cl_adoc_einv=>validate_invoice( invoice = ls_invoice
+                                                             profile = zabapdoc_cl_adoc_einv=>profiles-basic ).
 ```
 
 The `text` of the finding names the path in the XML:

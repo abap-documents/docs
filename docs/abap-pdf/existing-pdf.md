@@ -11,7 +11,7 @@ In this example the letterhead is itself made by the library, so that the exampl
 <!-- picture: img/existing-pdf.png from lv_pdf dpi 50 -->
 ```abap
 " the letterhead: a PDF file made somewhere else
-DATA(lo_head) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_head) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 DATA(lo_head_page) = lo_head->add_page( ).
 lo_head_page->set_fill_color( `1F5FA8` ).
 lo_head_page->rect( x = 0 y = 0 w = 210 h = 12 style = `F` ).
@@ -25,15 +25,15 @@ lo_head_page->text( x = 105 y = 287 val = `ACME GmbH - Musterstraße 1 - 12345 M
 DATA(lv_letterhead) = lo_head->render( ).
 
 " the form, printed on it
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-margin_top = 50.
 ls_form-background = lv_letterhead.
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = |Example AG\nBeispielweg 2\n54321 Beispielstadt| )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-spacer h = 15 )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 14 text = `Order confirmation 4711` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `Thank you for your order. We deliver in week 3.` ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( ls_form ).
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = |Example AG\nBeispielweg 2\n54321 Beispielstadt| )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-spacer h = 15 )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Order confirmation 4711` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Thank you for your order. We deliver in week 3.` ) ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```
 
 ![An A4 page with a blue band at the top, "ACME GmbH" in blue at the right, the address of Example AG, the heading "Order confirmation 4711", a sentence, and the company line at the bottom](./img/existing-pdf.png)
@@ -42,7 +42,7 @@ The letterhead is drawn first; everything of the form covers it. The file holds 
 
 ## A page placed anywhere
 
-Without a form, `import_page( )` of [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) reads a page of a file, and a page of your document draws it:
+Without a form, `import_page( )` of [`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf) reads a page of a file, and a page of your document draws it:
 
 ```abap
 CLASS zcl_two_up DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -58,7 +58,7 @@ ENDCLASS.
 
 CLASS zcl_two_up IMPLEMENTATION.
   METHOD render.
-    DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit        = `mm`
+    DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit        = `mm`
                                                  orientation = `L` ).
     DATA(lo_first) = lo_pdf->import_page( content = file
                                           page    = 1 ).
@@ -83,11 +83,11 @@ ENDCLASS.
 | `import_page( content page )` of the document | A page of the file, from 1 - to be drawn on as many pages as needed; the file holds it once |
 | `place( page x y w h )` of a page | The imported page in the box `x`, `y`, `w`, `h`, stretched to it; with one of `w` and `h` the other follows, without both it has its own size |
 | `background( page )` of a page | The imported page under everything on this page, at the top left corner, in its own size |
-| `page_count( )`, `width( )`, `height( )` of the imported page ([`zabaputil_cl_util_pdf_reader`](/reference/abap-pdf/zabaputil_cl_util_pdf_reader)) | The number of pages of the file, the size of the page in points |
+| `page_count( )`, `width( )`, `height( )` of the imported page ([`zabapdoc_cl_adoc_pdf_reader`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_reader)) | The number of pages of the file, the size of the page in points |
 
 ## What is read
 
-The imported page becomes a form XObject of the new file: its content, decoded and joined, and its resources - fonts, images - with every object they refer to, copied byte for byte with new numbers. The rest of the file is not taken over: not its other pages, not its bookmarks, links, fields or attachments. The attachments of a file are read by `zabaputil_cl_util_pdf_reader=>attachments( )` - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf).
+The imported page becomes a form XObject of the new file: its content, decoded and joined, and its resources - fonts, images - with every object they refer to, copied byte for byte with new numbers. The rest of the file is not taken over: not its other pages, not its bookmarks, links, fields or attachments. The attachments of a file are read by `zabapdoc_cl_adoc_pdf_reader=>attachments( )` - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf).
 
 The reader knows cross-reference tables and streams, object streams and incremental updates. FlateDecode is the one filter it decodes, and only where it has to - the content of the page, cross-reference and object streams; every other stream is copied as it is, whatever its filter.
 

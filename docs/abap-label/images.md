@@ -20,7 +20,7 @@ DO 48 TIMES.
   INSERT lv_row INTO TABLE lt_logo.
 ENDDO.
 
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 60
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 60
                                                   height     = 14
                                                   resolution = 8 ).
 lo_label->image( x = 4 y = 4 rows = lt_logo ).
@@ -42,21 +42,21 @@ DATA(lv_svg) = lo_label->preview( ).
 | `rows` | The rows from the top |
 
 - **One character is one dot.** The image is not scaled: its size on the label depends on the resolution. The logo of 48 dots is 6 mm wide at 8 dots per millimeter, 4 mm at 12 and 2 mm at 24. Make the bitmap for the resolution of the printer.
-- All rows must be of the same length and hold `0` and `1` only, and there must be at least one row; anything else raises `zabaputil_cx_util_label_error` when the image is added.
+- All rows must be of the same length and hold `0` and `1` only, and there must be at least one row; anything else raises `zabapdoc_cx_adoc_label_error` when the image is added.
 - An image has no orientation: it is printed as given.
 - The preview draws every black dot, so it shows the image as the printer gets it.
 
 ## A BMP file
 
-`zabaputil_cl_util_label_image=>from_bmp( )` reads a BMP file into such rows. The file of this example is an arrow of 8 x 8 pixels:
+`zabapdoc_cl_adoc_label_image=>from_bmp( )` reads a BMP file into such rows. The file of this example is an arrow of 8 x 8 pixels:
 
 ```abap
 DATA(lv_bmp) = CONV xstring( `424D5E000000000000003E0000002800000008000000080000000100` &&
                              `01000000000020000000130B0000130B000002000000000000000000` &&
                              `0000FFFFFF00E7000000E7000000E7000000E70000000000000081000000C3000000E7000000` ).
-DATA(lt_rows) = zabaputil_cl_util_label_image=>from_bmp( lv_bmp ).
+DATA(lt_rows) = zabapdoc_cl_adoc_label_image=>from_bmp( lv_bmp ).
 
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 20
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 20
                                                   height     = 10
                                                   resolution = 8 ).
 lo_label->image( x = 2 y = 2 rows = lt_rows ).
@@ -75,7 +75,7 @@ What the method reads:
 
 - A BMP file of 1 bit per pixel, without compression, its rows stored from the bottom up or from the top down.
 - **Black is the darker of the two colors of the palette**, whichever of the two entries it is. The arrow above has black as its first entry and white as its second.
-- Any other depth, a compressed file, a file without palette or cut short raises `zabaputil_cx_util_label_error`.
+- Any other depth, a compressed file, a file without palette or cut short raises `zabapdoc_cx_adoc_label_error`.
 
 A color image or another format - PNG, JPEG, a BMP of more bits per pixel - is not read: convert it into a black-and-white BMP of 1 bit per pixel at the size in dots you need before.
 
@@ -92,4 +92,4 @@ The printer gets the image as a graphic field (`^GF`) in ASCII hexadecimal: eigh
 
 The unit tests of the library compare the compressed data and write it out again as the printer reads it. The scheme is the one the programming guide describes for downloaded graphics; whether a printer takes all of it in a graphic field, whose own description names only the comma, is an open question of the library, to be checked on a printer.
 
-`zabaputil_cl_util_label_image` has the steps as methods of their own - `check( )`, `bytes_per_row( )`, `hex( )`, `compress( )` - see the [reference](/reference/abap-label/zabaputil_cl_util_label_image).
+`zabapdoc_cl_adoc_label_image` has the steps as methods of their own - `check( )`, `bytes_per_row( )`, `hex( )`, `compress( )` - see the [reference](/reference/abap-label/zabapdoc_cl_adoc_label_image).

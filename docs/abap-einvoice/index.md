@@ -31,12 +31,12 @@ For an ABAP developer this means: fill one structure, choose a syntax and a prof
 - **Read**: [`read( )`](./reading) takes an XML in either syntax and returns the same ABAP structure. What the model has no place for is listed, not lost silently.
 - **Validate**: [`validate( )`](./validating) checks the rules of EN 16931 and, for XRechnung, the rules of XRechnung, and returns one finding per broken rule: its identifier, the business term, the field and a text. For `MINIMUM`, `BASIC WL` and `BASIC` it also warns about each filled field the profile has no place for.
 
-The invoice itself is one deep structure, `zabaputil_cl_util_einv=>ty_s_invoice`: [The invoice as data](./model) lists its fields.
+The invoice itself is one deep structure, `zabapdoc_cl_adoc_einv=>ty_s_invoice`: [The invoice as data](./model) lists its fields.
 
 ## The shortest invoice
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( VALUE #(
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
   number          = `RE-2027-0001`
   issue_date      = `20270115`
   currency        = `EUR`
@@ -60,11 +60,11 @@ DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( VALUE #(
                                vat_category = `S` vat_rate = 19 ) ) ) ).
 
 " an XRechnung in the CII syntax, as UTF-8 bytes
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 
 " the rules of EN 16931 and XRechnung: no finding for this invoice
-DATA(lt_finding) = zabaputil_cl_util_einv=>validate( lv_xml ).
+DATA(lt_finding) = zabapdoc_cl_adoc_einv=>validate( lv_xml ).
 ```
 
 `calculate( )` computes the line amount (12 x 100.00), the VAT breakdown (19 % of 1200.00) and the totals. `write( )` returns the XML as an `xstring`; its beginning reads:
@@ -101,13 +101,13 @@ The type code was left empty and is written as `380`, a commercial invoice. The 
 
 ## A sample invoice to try
 
-`zabaputil_cl_util_einv_demo=>invoice( )` returns a complete invoice, so that the classes can be tried without filling a structure first:
+`zabapdoc_cl_adoc_einv_demo=>invoice( )` returns a complete invoice, so that the classes can be tried without filling a structure first:
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv_demo=>invoice( ).
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv_demo=>invoice( ).
 
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 ```
 
 The invoice `RE-2027-0100` of ACME GmbH to Example AG holds seller and buyer with address and electronic address, a contact of the seller, an order reference, a note, a delivery date, three lines at 19 % and 7 %, a discount of 2 % and a freight charge on the document, a SEPA credit transfer and payment terms. Its amounts are those of `calculate( )`:
@@ -127,12 +127,12 @@ Run under the transpiler, `validate_invoice( )` finds no error in it for any pro
 
 | Class | What it is for |
 | --- | --- |
-| [`zabaputil_cl_util_einv`](/reference/abap-einvoice/zabaputil_cl_util_einv) | The one a caller needs: the types of the model, `write( )`, `calculate( )`, `read( )`, `validate( )`, `validate_invoice( )` |
-| [`zabaputil_cl_util_einv_cii`](/reference/abap-einvoice/zabaputil_cl_util_einv_cii), [`zabaputil_cl_util_einv_ubl`](/reference/abap-einvoice/zabaputil_cl_util_einv_ubl) | The writer and reader of each syntax; `skipped( )` and `findings( )` of the last read; in CII `left_out( )`, what a profile of ZUGFeRD leaves out |
-| [`zabaputil_cl_util_einv_rule`](/reference/abap-einvoice/zabaputil_cl_util_einv_rule), [`zabaputil_cl_util_einv_rule_de`](/reference/abap-einvoice/zabaputil_cl_util_einv_rule_de) | The rules of EN 16931 and of XRechnung |
-| [`zabaputil_cl_util_einv_code`](/reference/abap-einvoice/zabaputil_cl_util_einv_code) | The code lists the rules check against |
-| [`zabaputil_cl_util_einv_demo`](/reference/abap-einvoice/zabaputil_cl_util_einv_demo) | `invoice( )`, the sample invoice to try the classes with |
-| [`zabaputil_cx_util_einv_error`](/reference/abap-einvoice/zabaputil_cx_util_einv_error) | The one exception every class raises |
+| [`zabapdoc_cl_adoc_einv`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv) | The one a caller needs: the types of the model, `write( )`, `calculate( )`, `read( )`, `validate( )`, `validate_invoice( )` |
+| [`zabapdoc_cl_adoc_einv_cii`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_cii), [`zabapdoc_cl_adoc_einv_ubl`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_ubl) | The writer and reader of each syntax; `skipped( )` and `findings( )` of the last read; in CII `left_out( )`, what a profile of ZUGFeRD leaves out |
+| [`zabapdoc_cl_adoc_einv_rule`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_rule), [`zabapdoc_cl_adoc_einv_rule_de`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_rule_de) | The rules of EN 16931 and of XRechnung |
+| [`zabapdoc_cl_adoc_einv_code`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_code) | The code lists the rules check against |
+| [`zabapdoc_cl_adoc_einv_demo`](/reference/abap-einvoice/zabapdoc_cl_adoc_einv_demo) | `invoice( )`, the sample invoice to try the classes with |
+| [`zabapdoc_cx_adoc_einv_error`](/reference/abap-einvoice/zabapdoc_cx_adoc_einv_error) | The one exception every class raises |
 
 abapGit installs the library alone; it needs no other library. [Installation](/get-started/) says how.
 

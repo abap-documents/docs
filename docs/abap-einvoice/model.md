@@ -1,16 +1,16 @@
 # The invoice as data
 
-After this page you know which field of `zabaputil_cl_util_einv=>ty_s_invoice` holds which part of an invoice, and which business term of EN 16931 it stands for.
+After this page you know which field of `zabapdoc_cl_adoc_einv=>ty_s_invoice` holds which part of an invoice, and which business term of EN 16931 it stands for.
 
-The invoice is one deep structure. Its fields are named after what they are; the ABAP Doc of each field names its business term (`BT-n`) or business group (`BG-n`), so a finding of [validation](./validating) or an element of the XML can be traced back to a field. The full signature is in the [reference](/reference/abap-einvoice/zabaputil_cl_util_einv).
+The invoice is one deep structure. Its fields are named after what they are; the ABAP Doc of each field names its business term (`BT-n`) or business group (`BG-n`), so a finding of [validation](./validating) or an element of the XML can be traced back to a field. The full signature is in the [reference](/reference/abap-einvoice/zabapdoc_cl_adoc_einv).
 
 ## A small invoice
 
 ```abap
-DATA(ls_invoice) = VALUE zabaputil_cl_util_einv=>ty_s_invoice(
+DATA(ls_invoice) = VALUE zabapdoc_cl_adoc_einv=>ty_s_invoice(
   number     = `RE-2027-0002`
   issue_date = `20270201`
-  type_code  = zabaputil_cl_util_einv=>type_codes-invoice
+  type_code  = zabapdoc_cl_adoc_einv=>type_codes-invoice
   currency   = `EUR`
   seller     = VALUE #( name    = `ACME GmbH`
                         vat_id  = `DE123456789`
@@ -21,12 +21,12 @@ DATA(ls_invoice) = VALUE zabaputil_cl_util_einv=>ty_s_invoice(
                           vat_category = `S` vat_rate = 19 ) ) ).
 
 " the line amount, the VAT breakdown and the totals
-ls_invoice = zabaputil_cl_util_einv=>calculate( ls_invoice ).
+ls_invoice = zabapdoc_cl_adoc_einv=>calculate( ls_invoice ).
 ```
 
 Every field you leave empty is written as no element at all. Which fields an invoice must have is decided by the rules, not by the structure: [Validating](./validating) reports what is missing.
 
-The profiles `MINIMUM`, `BASIC WL` and `BASIC` of ZUGFeRD have no place for some fields: `write( )` leaves them out, see [Creating](./creating#the-profiles-of-zugferd). An invoice with many fields filled is `zabaputil_cl_util_einv_demo=>invoice( )` - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
+The profiles `MINIMUM`, `BASIC WL` and `BASIC` of ZUGFeRD have no place for some fields: `write( )` leaves them out, see [Creating](./creating#the-profiles-of-zugferd). An invoice with many fields filled is `zabapdoc_cl_adoc_einv_demo=>invoice( )` - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
 
 ## The types of values
 
@@ -242,12 +242,12 @@ A line's `t_allowance_charge` has no VAT fields - the line's VAT category and ra
 
 ## Codes
 
-The code fields take the codes of the lists EN 16931 names - currency (ISO 4217), country (ISO 3166-1 alpha-2), unit of measure (UN/ECE Recommendation 20 and 21), VAT category (UNTDID 5305), document type (UNTDID 1001), payment means (UNTDID 4461), electronic address scheme (EAS), allowance and charge reasons (UNTDID 5189, 7161) and a few more. `zabaputil_cl_util_einv_code=>exists( )` answers whether a code is in a list:
+The code fields take the codes of the lists EN 16931 names - currency (ISO 4217), country (ISO 3166-1 alpha-2), unit of measure (UN/ECE Recommendation 20 and 21), VAT category (UNTDID 5305), document type (UNTDID 1001), payment means (UNTDID 4461), electronic address scheme (EAS), allowance and charge reasons (UNTDID 5189, 7161) and a few more. `zabapdoc_cl_adoc_einv_code=>exists( )` answers whether a code is in a list:
 
 ```abap
 " abap_true: C62 ("one") is a unit of UN/ECE Recommendation 20
-DATA(lv_known) = zabaputil_cl_util_einv_code=>exists( list = zabaputil_cl_util_einv_code=>list-unit
+DATA(lv_known) = zabapdoc_cl_adoc_einv_code=>exists( list = zabapdoc_cl_adoc_einv_code=>list-unit
                                                       code = `C62` ).
 ```
 
-Codes are compared as they are - they are case-sensitive. The values are those of the CEN validation artifacts of the release `zabaputil_cl_util_einv_code=>release` names (`validation-1.3.16`).
+Codes are compared as they are - they are case-sensitive. The values are those of the CEN validation artifacts of the release `zabapdoc_cl_adoc_einv_code=>release` names (`validation-1.3.16`).

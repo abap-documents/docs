@@ -31,7 +31,7 @@ function declaredTypes(obj) {
 export function nameIndex(reg) {
   const index = new Map();
   for (const obj of reg.getObjects()) {
-    if (reg.isDependency(obj) || !obj.getName().toLowerCase().startsWith('zabaputil_')) continue;
+    if (reg.isDependency(obj) || !obj.getName().toLowerCase().startsWith('zabapdoc_')) continue;
     const type = obj.getType();
     if (type !== 'CLAS' && type !== 'INTF') continue;
     const name = lower(obj.getName());

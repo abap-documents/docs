@@ -2,35 +2,35 @@
 
 After this page you can turn a received XML invoice - CII or UBL - into the ABAP structure `ty_s_invoice`, and see what of it the structure has no place for.
 
-The method is `zabaputil_cl_util_einv=>read( )`: the XML goes in as an `xstring`, the invoice comes out. The syntax is told by the root element, so you do not need to know it in advance.
+The method is `zabapdoc_cl_adoc_einv=>read( )`: the XML goes in as an `xstring`, the invoice comes out. The syntax is told by the root element, so you do not need to know it in advance.
 
 ## The shortest call
 
 ```abap
 " an invoice as it arrives - here one written a moment ago
-DATA(lv_xml) = zabaputil_cl_util_einv=>write(
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write(
                    invoice = VALUE #( number     = `RE-2027-0003`
                                       issue_date = `20270301`
                                       currency   = `EUR`
                                       seller     = VALUE #( name = `ACME GmbH` vat_id = `DE123456789` )
                                       buyer      = VALUE #( name = `Example AG` ) )
-                   syntax  = zabaputil_cl_util_einv=>syntaxes-ubl
-                   profile = zabaputil_cl_util_einv=>profiles-en16931 ).
+                   syntax  = zabapdoc_cl_adoc_einv=>syntaxes-ubl
+                   profile = zabapdoc_cl_adoc_einv=>profiles-en16931 ).
 
-DATA(ls_invoice) = zabaputil_cl_util_einv=>read( lv_xml ).
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>read( lv_xml ).
 " ls_invoice-number is RE-2027-0003, ls_invoice-seller-vat_id DE123456789
 ```
 
 | Root element | Syntax | Read by |
 | --- | --- | --- |
-| `CrossIndustryInvoice` | CII | `zabaputil_cl_util_einv_cii=>read( )` |
-| `Invoice`, `CreditNote` | UBL | `zabaputil_cl_util_einv_ubl=>read( )` |
+| `CrossIndustryInvoice` | CII | `zabapdoc_cl_adoc_einv_cii=>read( )` |
+| `Invoice`, `CreditNote` | UBL | `zabapdoc_cl_adoc_einv_ubl=>read( )` |
 
-Any other root, or an XML that is not well-formed, raises `zabaputil_cx_util_einv_error`. The elements are recognized by their local names along their path from the root, so the namespace prefixes may be any - `ram:`, `cac:`, a default namespace or others.
+Any other root, or an XML that is not well-formed, raises `zabapdoc_cx_adoc_einv_error`. The elements are recognized by their local names along their path from the root, so the namespace prefixes may be any - `ram:`, `cac:`, a default namespace or others.
 
 ## What is skipped
 
-An element the model has no place for is left out, with everything inside it. `read( )` cannot return that list beside the invoice, so the class of the syntax keeps it until the next read: `skipped( )` of `zabaputil_cl_util_einv_cii` or `zabaputil_cl_util_einv_ubl` returns it. Call the class of the syntax directly when you want the list:
+An element the model has no place for is left out, with everything inside it. `read( )` cannot return that list beside the invoice, so the class of the syntax keeps it until the next read: `skipped( )` of `zabapdoc_cl_adoc_einv_cii` or `zabapdoc_cl_adoc_einv_ubl` returns it. Call the class of the syntax directly when you want the list:
 
 ```abap
 CLASS zcl_inbound_invoice DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -40,14 +40,14 @@ CLASS zcl_inbound_invoice DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         xml     TYPE xstring
       EXPORTING
-        invoice TYPE zabaputil_cl_util_einv=>ty_s_invoice
+        invoice TYPE zabapdoc_cl_adoc_einv=>ty_s_invoice
         skipped TYPE string_table.
 ENDCLASS.
 
 CLASS zcl_inbound_invoice IMPLEMENTATION.
   METHOD receive.
-    invoice = zabaputil_cl_util_einv_cii=>read( xml ).
-    skipped = zabaputil_cl_util_einv_cii=>skipped( ).
+    invoice = zabapdoc_cl_adoc_einv_cii=>read( xml ).
+    skipped = zabapdoc_cl_adoc_einv_cii=>skipped( ).
   ENDMETHOD.
 ENDCLASS.
 ```
@@ -85,7 +85,7 @@ Texts are taken as they are; numbers and dates are condensed first.
 
 ## Amounts with more than 2 decimals
 
-An amount of the model has 2 decimals, so reading would round a third decimal away silently. The readers note it instead: `findings( )` of `zabaputil_cl_util_einv_cii` or `zabaputil_cl_util_einv_ubl` lists every amount written with more than 2 decimals, as a finding of its rule (`BR-DEC-n`), with the path of the element in the XML. [`validate( )`](./validating) returns these findings together with those of the rules.
+An amount of the model has 2 decimals, so reading would round a third decimal away silently. The readers note it instead: `findings( )` of `zabapdoc_cl_adoc_einv_cii` or `zabapdoc_cl_adoc_einv_ubl` lists every amount written with more than 2 decimals, as a finding of its rule (`BR-DEC-n`), with the path of the element in the XML. [`validate( )`](./validating) returns these findings together with those of the rules.
 
 ## Document types
 
@@ -105,7 +105,7 @@ Under the transpiler a very large document is slow: the library's `AGENTS.md` no
 
 ## Reading a received PDF
 
-A ZUGFeRD or Factur-X file is a PDF with the XML embedded. abap-pdf takes the embedded files out with `zabaputil_cl_util_pdf_reader=>attachments( )`; `read( )` and `validate( )` then take the one that is an invoice:
+A ZUGFeRD or Factur-X file is a PDF with the XML embedded. abap-pdf takes the embedded files out with `zabapdoc_cl_adoc_pdf_reader=>attachments( )`; `read( )` and `validate( )` then take the one that is an invoice:
 
 ```abap
 CLASS zcl_received_zugferd DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -114,22 +114,22 @@ CLASS zcl_received_zugferd DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         iv_pdf     TYPE xstring
       EXPORTING
-        es_invoice TYPE zabaputil_cl_util_einv=>ty_s_invoice
-        et_finding TYPE zabaputil_cl_util_einv=>ty_t_finding.
+        es_invoice TYPE zabapdoc_cl_adoc_einv=>ty_s_invoice
+        et_finding TYPE zabapdoc_cl_adoc_einv=>ty_t_finding.
 ENDCLASS.
 
 CLASS zcl_received_zugferd IMPLEMENTATION.
   METHOD read_pdf.
     " the files embedded into the PDF - abap-pdf
-    DATA(lt_attachment) = zabaputil_cl_util_pdf_reader=>attachments( iv_pdf ).
+    DATA(lt_attachment) = zabapdoc_cl_adoc_pdf_reader=>attachments( iv_pdf ).
 
     " the invoice is the attachment read( ) takes - CII or UBL; it raises for any other file
     LOOP AT lt_attachment INTO DATA(ls_attachment).
       TRY.
-          es_invoice = zabaputil_cl_util_einv=>read( ls_attachment-content ).
-          et_finding = zabaputil_cl_util_einv=>validate( ls_attachment-content ).
+          es_invoice = zabapdoc_cl_adoc_einv=>read( ls_attachment-content ).
+          et_finding = zabapdoc_cl_adoc_einv=>validate( ls_attachment-content ).
           RETURN.
-        CATCH zabaputil_cx_util_einv_error ##NO_HANDLER.
+        CATCH zabapdoc_cx_adoc_einv_error ##NO_HANDLER.
       ENDTRY.
     ENDLOOP.
   ENDMETHOD.
@@ -138,5 +138,5 @@ ENDCLASS.
 
 - **Two libraries.** `attachments( )` is part of abap-pdf, so both are installed - see [ZUGFeRD files](/abap-pdf/zugferd).
 - **Each attachment** comes with its name, media type, description, the relation PDF/A-3 gives it (`Data`, `Alternative`, ...) and its bytes. The loop above does not rely on the name `factur-x.xml`: it takes the first file `read( )` accepts.
-- **What raises:** `attachments( )` raises `zabaputil_cx_util_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter other than FlateDecode.
+- **What raises:** `attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter other than FlateDecode.
 - **How it is checked:** the library's workflow `zugferd_pdf` writes one invoice of each profile as a PDF with abap-pdf, has Mustang validate the file, reads it back with `attachments( )` and `read( )` and compares the invoice with the one that went in.

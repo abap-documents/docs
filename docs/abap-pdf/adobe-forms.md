@@ -2,7 +2,7 @@
 
 After this page you can turn the layout of an Adobe form into a form of abap-pdf, print it without Adobe Document Services, and read what the conversion could not take over.
 
-[`zabaputil_cl_util_pdf_xdp`](/reference/abap-pdf/zabaputil_cl_util_pdf_xdp) reads the layout of an Adobe form - the XDP file of transaction SFP and of the Forms Service by Adobe - as text and returns an absolute form: every element at the place the template gives it. **It is a start for a form, not a second renderer**: nothing of Adobe Document Services is called, scripts are not run, and what the conversion leaves out it says.
+[`zabapdoc_cl_adoc_pdf_xdp`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_xdp) reads the layout of an Adobe form - the XDP file of transaction SFP and of the Forms Service by Adobe - as text and returns an absolute form: every element at the place the template gives it. **It is a start for a form, not a second renderer**: nothing of Adobe Document Services is called, scripts are not run, and what the conversion leaves out it says.
 
 ## A template converted and printed
 
@@ -44,7 +44,7 @@ DATA(lv_xdp) =
   && `<event activity="initialize"><script contentType="application/x-javascript">this.rawValue = 42;</script></event></field>`
   && `</subform></subform></template></xdp:xdp>`.
 
-DATA(ls_result) = zabaputil_cl_util_pdf_xdp=>convert( lv_xdp ).
+DATA(ls_result) = zabapdoc_cl_adoc_pdf_xdp=>convert( lv_xdp ).
 
 " what the template binds, and what was not taken over
 DATA(lt_field) = ls_result-t_field.
@@ -69,7 +69,7 @@ DATA(ls_delivery) = VALUE ty_s_delivery(
   t_items = VALUE #( ( posnr = `10` arktx = `Pump` lfimg = `2` )
                      ( posnr = `20` arktx = `Valve` lfimg = `10` ) ) ).
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( val  = ls_result-form
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( val  = ls_result-form
                                                data = ls_delivery ).
 ```
 
@@ -84,7 +84,7 @@ The bindings became placeholders - `{HEAD-NAME1}`, `{HEAD-ERDAT:date}` - and the
 | `t_note` | What the template has and the form has not, a line each - here `Total: its script is not taken over` |
 | `t_type` | With the interface of the form: the type of every top component the form uses |
 
-`to_form( )` returns the form alone. `convert( )` takes two more files that abapGit writes beside the layout - the context (`.sfpf.xml`) as `context`, the interface (`.sfpi.xml`) as `interface` - and then fills `t_type` with the types the interface gives, which [`zabaputil_cl_util_pdf_source`](/reference/abap-pdf/zabaputil_cl_util_pdf_source) uses when it writes the class of the form. `convert( )` raises `zabaputil_cx_util_pdf_error` when the text has no template.
+`to_form( )` returns the form alone. `convert( )` takes two more files that abapGit writes beside the layout - the context (`.sfpf.xml`) as `context`, the interface (`.sfpi.xml`) as `interface` - and then fills `t_type` with the types the interface gives, which [`zabapdoc_cl_adoc_pdf_source`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_source) uses when it writes the class of the form. `convert( )` raises `zabapdoc_cx_adoc_pdf_error` when the text has no template.
 
 ## What is taken over
 

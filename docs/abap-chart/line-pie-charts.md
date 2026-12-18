@@ -4,7 +4,7 @@ A line chart draws a line per series through the categories; a pie chart draws t
 
 ## A line chart
 
-`zabaputil_cl_util_chart=>type-line` draws each series as a line through the middle of the band of each category, with a marker on every point.
+`zabapdoc_cl_adoc_chart=>type-line` draws each series as a line through the middle of the band of each category, with a marker on every point.
 
 <!-- picture: img/line.svg from lv_svg -->
 ```abap
@@ -23,9 +23,9 @@ lt_stock = VALUE #( ( week = `W01` hamburg = 420 leipzig = 310 cologne = 150 )
                     ( week = `W05` hamburg = 430 leipzig = 350 cologne = 310 )
                     ( week = `W06` hamburg = 495 leipzig = 365 cologne = 295 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_stock
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-line
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-line
                     category = `WEEK`
                     t_series = VALUE #( ( field = `HAMBURG` label = `Warehouse Hamburg` )
                                         ( field = `LEIPZIG` label = `Warehouse Leipzig` )
@@ -46,7 +46,7 @@ An area chart is a line chart with the room below each line filled - see [Area, 
 
 ## A pie chart
 
-`zabaputil_cl_util_chart=>type-pie` takes the first series of `t_series` and draws a slice per category, clockwise from the top. Further series are not drawn.
+`zabapdoc_cl_adoc_chart=>type-pie` takes the first series of `t_series` and draws a slice per category, clockwise from the top. Further series are not drawn.
 
 <!-- picture: img/pie.svg from lv_svg -->
 ```abap
@@ -62,9 +62,9 @@ lt_channel = VALUE #( ( channel = `Web shop`     orders = 4210 )
                       ( channel = `EDI`          orders = 960 )
                       ( channel = `Trade fairs`  orders = 75 ) ).
 
-DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
+DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
   data   = lt_channel
-  config = VALUE #( type     = zabaputil_cl_util_chart=>type-pie
+  config = VALUE #( type     = zabapdoc_cl_adoc_chart=>type-pie
                     category = `CHANNEL`
                     t_series = VALUE #( ( field = `ORDERS` ) )
                     title    = `Orders per channel` ) ).
@@ -76,7 +76,7 @@ DATA(lv_svg) = zabaputil_cl_util_chart=>svg(
 - **The percentage** stands inside a slice where it fits, in white or dark text, whichever contrasts more with the slice. A slice too narrow for it shows none; its share is still in the legend.
 - **The legend** names every slice as `Category (42 %)` and is there unless `no_legend` is set - also for a single series. A share below a half percent reads `<1 %`; the percentages have no decimals and use the decimal separator of `format`.
 - **Zero values** are left out of slices and legend; when all values are zero, the chart says `No data`.
-- **A negative value** raises `zabaputil_cx_util_chart_error` with the category it stands in - a pie cannot show it.
+- **A negative value** raises `zabapdoc_cx_adoc_chart_error` with the category it stands in - a pie cannot show it.
 - **The radius** is half the shorter side of the room left by title and legend, less 4 pixels; a slice of 100 % is a whole circle.
 
 `x_title` and `y_title` mean nothing to a pie - it has no axes.

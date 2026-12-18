@@ -4,7 +4,7 @@ After this page you know what `preview( )` returns, what it shows of a label and
 
 <!-- picture: img/preview.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 80
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 80
                                                   height     = 40
                                                   resolution = 8 ).
 lo_label->box( x = 1 y = 1 width = 78 height = 38 thickness = '0.25' ).
@@ -15,23 +15,23 @@ lo_label->text( x           = 14
                 y           = 4
                 height      = 4
                 text        = `rotated`
-                orientation = zabaputil_cl_util_label=>cs_orientation-rotated ).
+                orientation = zabapdoc_cl_adoc_label=>cs_orientation-rotated ).
 lo_label->text( x           = 20
                 y           = 12
                 height      = 4
                 text        = `inverted`
-                orientation = zabaputil_cl_util_label=>cs_orientation-inverted ).
+                orientation = zabapdoc_cl_adoc_label=>cs_orientation-inverted ).
 lo_label->text( x           = 4
                 y           = 12
                 height      = 4
                 text        = `bottom up`
-                orientation = zabaputil_cl_util_label=>cs_orientation-bottom_up ).
+                orientation = zabapdoc_cl_adoc_label=>cs_orientation-bottom_up ).
 
 " characters wider than high, and what XML reserves
 lo_label->text( x = 20 y = 20 height = 4 width = 6 text = `wide` ).
 lo_label->text( x = 20 y = 28 height = 3 text = `<ACME & Example AG>` ).
 
-lo_label->barcode( type = zabaputil_cl_util_label=>cs_barcode-qr
+lo_label->barcode( type = zabapdoc_cl_adoc_label=>cs_barcode-qr
                    x    = 62
                    y    = 22
                    data = `https://example.com/p/4711` ).
@@ -43,7 +43,7 @@ DATA(lv_svg) = lo_label->preview( ).
 
 ## What `preview( )` returns
 
-`preview( )` returns the label as SVG in a string. It does the same as `zabaputil_cl_util_label_svg=>svg( )` with the model of the label, `lo_label->get( )`. The library does not show or store the SVG: write it into a file or a web page yourself. The preview of a template raises - fill it first ([Templates](./templates)).
+`preview( )` returns the label as SVG in a string. It does the same as `zabapdoc_cl_adoc_label_svg=>svg( )` with the model of the label, `lo_label->get( )`. The library does not show or store the SVG: write it into a file or a web page yourself. The preview of a template raises - fill it first ([Templates](./templates)).
 
 The SVG begins like this for the example:
 

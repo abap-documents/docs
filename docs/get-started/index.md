@@ -28,7 +28,7 @@ program.
    Standard ABAP from 7.50 on, `702` on older releases - see [Releases](./releases).
 4. Pull. abapGit creates the classes in the package and activates them.
 
-The classes keep their names (`zabaputil_*`); the folder logic of every library is *prefix*, its
+The classes keep their names (`zabapdoc_*`); the folder logic of every library is *prefix*, its
 objects live under `/src/`.
 
 ## No library needs another one

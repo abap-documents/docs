@@ -5,7 +5,7 @@ This page lists what abap-docx does not do, so that you can tell before you writ
 ## Files
 
 - **The binary format `.doc`** is not read.
-- **The Strict form of DOCX** ("Strict Open XML Document" in Word) is not read: `fill( )` and `read( )` raise `zabaputil_cx_util_docx_error`, as they find no main document. See [The form of the file](./writing-templates#the-form-of-the-file).
+- **The Strict form of DOCX** ("Strict Open XML Document" in Word) is not read: `fill( )` and `read( )` raise `zabapdoc_cx_adoc_docx_error`, as they find no main document. See [The form of the file](./writing-templates#the-form-of-the-file).
 - **PDF**: abap-docx writes DOCX only; it does not convert a document to PDF.
 - **Layout**: abap-docx computes no pages. Where a page or a line breaks is decided by the program that opens the document.
 
@@ -29,7 +29,7 @@ See [Filling a template](./filling) for what each placeholder does.
 
 ## Creating a document
 
-The methods of [`zabaputil_cl_util_docx_doc`](./without-template) are all there is to a document made without a template.
+The methods of [`zabapdoc_cl_adoc_docx_doc`](./without-template) are all there is to a document made without a template.
 
 - **The page** is A4 in portrait with margins of 2.5 cm, the font Arial at 11 pt; there is no method to change them, and no landscape page or second section.
 - **The styles** are the seven of `cs_style` that the document defines; a style of your own cannot be defined.

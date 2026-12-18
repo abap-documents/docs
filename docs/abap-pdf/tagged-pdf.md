@@ -25,23 +25,23 @@ lv_logo = `89504E470D0A1A0A0000000D49484452000000080000000808020000004B6D29DC000
        && `415478DA63908F5F01449FB6B30211329B01AB2890C18055142A81D534063AD8010069555A81D9`
        && `730F920000000049454E44AE426082`.
 
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-title = `Delivery note 80004711`.
 ls_form-language = `en`.
 ls_form-pdfua = abap_true.
-ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
 ls_form-margin_top = 40.
 ls_form-footer = `Page {page} of {pages}`.
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-image fixed = abap_true x = 175 y = 15 w = 15
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-image fixed = abap_true x = 175 y = 15 w = 15
     image = lv_logo alt = `ACME GmbH` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 16 bookmark = 1 text = `Delivery note 80004711` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `ACME GmbH delivers to Example AG:` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_ITEM`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 16 bookmark = 1 text = `Delivery note 80004711` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `ACME GmbH delivers to Example AG:` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-table source = `T_ITEM`
     t_column = VALUE #( ( name = `TEXT` title = `Item` )
                         ( name = `QUANTITY` title = `Quantity` align = `R` ) ) )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-barcode text = `80004711` size = 8 ) ).
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>render( val  = ls_form
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode text = `80004711` size = 8 ) ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( val  = ls_form
                                                    data = ls_note ).
 ```
 
@@ -57,7 +57,7 @@ A form with `pdfua` needs:
 | `language` | What a screen reader reads the texts in: `en`, `de-DE` |
 | `fallback_font` | Every font is embedded, as in [PDF/A](./pdfa-attachments): every text is written in this TrueType font - the [built-in font](./images-fonts#the-built-in-font) or a file of your own |
 
-Without a title or a language `build( )` raises `zabaputil_cx_util_pdf_error` (`PDF/UA: the form needs a title and a language`), without a fallback font too. `pdfua` and `pdfa` may be set together.
+Without a title or a language `build( )` raises `zabapdoc_cx_adoc_pdf_error` (`PDF/UA: the form needs a title and a language`), without a fallback font too. `pdfua` and `pdfa` may be set together.
 
 ## What the elements become
 
@@ -76,7 +76,7 @@ In a flow form the fixed elements are drawn last and read first; an absolute for
 
 ## Without a form
 
-[`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) is tagged with `set_pdfua( )`, before anything is drawn. The layout tags what it writes itself - a paragraph, a heading with `tag`, a table. What you draw on a page directly is content between `tag_begin( )` and `tag_end( )` of the page, and an artifact outside of them.
+[`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf) is tagged with `set_pdfua( )`, before anything is drawn. The layout tags what it writes itself - a paragraph, a heading with `tag`, a table. What you draw on a page directly is content between `tag_begin( )` and `tag_end( )` of the page, and an artifact outside of them.
 
 ```abap
 CLASS zcl_accessible_page DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -88,13 +88,13 @@ ENDCLASS.
 
 CLASS zcl_accessible_page IMPLEMENTATION.
   METHOD render.
-    DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+    DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
     lo_pdf->set_pdfua( ).
     lo_pdf->set_info( title = `Opening hours` ).
     lo_pdf->set_language( `en` ).
 
-    DATA(lo_font) = lo_pdf->font_ttf( zabaputil_cl_util_pdf_font_emb=>regular( ) ).
-    DATA(lo_layout) = NEW zabaputil_cl_util_pdf_layout( lo_pdf ).
+    DATA(lo_font) = lo_pdf->font_ttf( zabapdoc_cl_adoc_pdf_font_emb=>regular( ) ).
+    DATA(lo_layout) = NEW zabapdoc_cl_adoc_pdf_layout( lo_pdf ).
     lo_layout->set_font( font = lo_font
                          size = 18 ).
     lo_layout->text( val = `Opening hours`
@@ -125,7 +125,7 @@ ENDCLASS.
 | `text( val tag )`, `rich_text( val tag )` of the layout | A paragraph `P`, or a heading `H1` ... `H6` |
 | `tag_begin( tag id alt )`, `tag_end( )` of the page | What is drawn between them is content of a new element - `P`, `H1`, `Figure` with `alt` - or of one there is |
 | `link( x y w h url alt )` of the page | A `Link` element; `alt` says where it leads |
-| `structure( )` of the document | The tree itself ([`zabaputil_cl_util_pdf_struct`](/reference/abap-pdf/zabaputil_cl_util_pdf_struct)): `open( )` and `close( )` a container such as `Sect` |
+| `structure( )` of the document | The tree itself ([`zabapdoc_cl_adoc_pdf_struct`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_struct)): `open( )` and `close( )` a container such as `Sect` |
 
 Only standard structure types are allowed - there is no role map; `add( )` of the tree raises for another type. On a document that is not tagged every one of these does nothing, so the same code writes a file with and without tags.
 
@@ -143,5 +143,5 @@ The catalog has the structure tree, `/MarkInfo`, the language and `DisplayDocTit
 
 - A language per element: the whole document has one.
 - `ActualText` and the bounding box of a figure.
-- Lists outside of an element of the type `HTML` ([`zabaputil_cl_util_pdf_html`](/reference/abap-pdf/zabaputil_cl_util_pdf_html)): the layout has no list of its own.
+- Lists outside of an element of the type `HTML` ([`zabapdoc_cl_adoc_pdf_html`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_html)): the layout has no list of its own.
 - Fields of a fillable form in a tagged file.

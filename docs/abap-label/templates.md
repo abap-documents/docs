@@ -5,25 +5,25 @@ After this page you can build a label once with named fields such as `{customer}
 <!-- picture: img/template.svg from lv_svg -->
 ```abap
 " the template: placeholders in the texts and in the data of the barcodes
-DATA(lo_template) = zabaputil_cl_util_label=>template( width      = 100
+DATA(lo_template) = zabapdoc_cl_adoc_label=>template( width      = 100
                                                        height     = 50
                                                        resolution = 8 ).
 lo_template->box( x = 1 y = 1 width = 98 height = 48 thickness = '0.5' ).
 lo_template->text( x = 4 y = 4 height = 6 text = `{customer}` ).
 lo_template->text( x = 4 y = 12 height = 4 text = `Order {order}, bin {bin}` ).
-lo_template->barcode( type     = zabaputil_cl_util_label=>cs_barcode-gs1_128
+lo_template->barcode( type     = zabapdoc_cl_adoc_label=>cs_barcode-gs1_128
                       x        = 4
                       y        = 20
                       height   = 15
                       data     = `(00){sscc}`
-                      readable = zabaputil_cl_util_label=>cs_readable-below ).
-lo_template->barcode( type = zabaputil_cl_util_label=>cs_barcode-qr
+                      readable = zabapdoc_cl_adoc_label=>cs_readable-below ).
+lo_template->barcode( type = zabapdoc_cl_adoc_label=>cs_barcode-qr
                       x    = 74
                       y    = 20
                       data = `https://example.com/o/{order}` ).
 
 " one label: the template filled with its values
-DATA(lo_label) = zabaputil_cl_util_label_tmpl=>fill(
+DATA(lo_label) = zabapdoc_cl_adoc_label_tmpl=>fill(
     template = lo_template
     t_value  = VALUE #( ( name = `customer` value = `Example AG` )
                         ( name = `order`    value = `4500012345` )
@@ -54,7 +54,7 @@ The filled label is a label like any other; its program has the values where the
 
 ## The template
 
-`zabaputil_cl_util_label=>template( )` takes the size and resolution as `create( )` does and returns a label that is a template; `is_template( )` tells the one from the other. It is built with the same methods as a label - `text( )`, `text_block( )`, `barcode( )`, `box( )`, `line( )`, `ellipse( )`, `image( )`, `copies( )`.
+`zabapdoc_cl_adoc_label=>template( )` takes the size and resolution as `create( )` does and returns a label that is a template; `is_template( )` tells the one from the other. It is built with the same methods as a label - `text( )`, `text_block( )`, `barcode( )`, `box( )`, `line( )`, `ellipse( )`, `image( )`, `copies( )`.
 
 - A **placeholder** is a name in braces, `{order}`, in the text of `text( )` and `text_block( )` and in the data of `barcode( )`. A text may hold several, and the same name may occur in several elements.
 - Everything else of an element - its position, size, font, barcode type - is fixed in the template. An image has no placeholders.
@@ -64,22 +64,22 @@ The filled label is a label like any other; its program has the values where the
   Bin {{bin}}: {bin}
   ```
 - The data of a barcode is not checked when it is added to a template, since it holds placeholders - only its type is. It is checked when the template is filled.
-- `render( )` and `preview( )` of a template raise `zabaputil_cx_util_label_error`: fill it first.
+- `render( )` and `preview( )` of a template raise `zabapdoc_cx_adoc_label_error`: fill it first.
 
 ## Filling it
 
-`zabaputil_cl_util_label_tmpl=>fill( )` takes the template and the values as name and value pairs, the table type `zabaputil_cl_util_label_tmpl=>ty_t_value`. It returns a new label; the template stays as it is and can be filled again for the next label.
+`zabapdoc_cl_adoc_label_tmpl=>fill( )` takes the template and the values as name and value pairs, the table type `zabapdoc_cl_adoc_label_tmpl=>ty_t_value`. It returns a new label; the template stays as it is and can be filled again for the next label.
 
 - A name is compared without regard to case: `{SSCC}` and `{sscc}` are filled by the same value.
 - A placeholder without a value raises, and so does a `{` that is not closed and a `}` that closes nothing.
 - A value that is not needed is ignored.
 - The filled label is built element by element with the methods of a label, so it is checked as a label built by hand: data a barcode cannot hold raises here. The unit tests of the library build a label both ways and compare program, preview and model.
 
-`zabaputil_cl_util_label_tmpl=>names( )` returns the names of the placeholders of a template, each once, in upper case and in the order they first occur - for the example `CUSTOMER`, `ORDER`, `BIN`, `SSCC`.
+`zabapdoc_cl_adoc_label_tmpl=>names( )` returns the names of the placeholders of a template, each once, in upper case and in the order they first occur - for the example `CUSTOMER`, `ORDER`, `BIN`, `SSCC`.
 
 ## Filling it from a structure
 
-`zabaputil_cl_util_label_tmpl=>fill_structure( )` takes the values from the components of a flat structure: each component fills the placeholder of its name.
+`zabapdoc_cl_adoc_label_tmpl=>fill_structure( )` takes the values from the components of a flat structure: each component fills the placeholder of its name.
 
 ```abap
 CLASS zcl_pallet_label DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -99,25 +99,25 @@ CLASS zcl_pallet_label DEFINITION PUBLIC FINAL CREATE PUBLIC.
         VALUE(result) TYPE string.
 
   PRIVATE SECTION.
-    DATA mo_template TYPE REF TO zabaputil_cl_util_label.
+    DATA mo_template TYPE REF TO zabapdoc_cl_adoc_label.
 ENDCLASS.
 
 CLASS zcl_pallet_label IMPLEMENTATION.
   METHOD print.
     " the template is built once and filled for every pallet
     IF mo_template IS NOT BOUND.
-      mo_template = zabaputil_cl_util_label=>template( width      = 100
+      mo_template = zabapdoc_cl_adoc_label=>template( width      = 100
                                                        height     = 30
                                                        resolution = 8 ).
       mo_template->text( x = 4 y = 4 height = 5 text = `{customer} - order {order}` ).
-      mo_template->barcode( type     = zabaputil_cl_util_label=>cs_barcode-gs1_128
+      mo_template->barcode( type     = zabapdoc_cl_adoc_label=>cs_barcode-gs1_128
                             x        = 4
                             y        = 12
                             height   = 12
                             data     = `(00){sscc}`
-                            readable = zabaputil_cl_util_label=>cs_readable-below ).
+                            readable = zabapdoc_cl_adoc_label=>cs_readable-below ).
     ENDIF.
-    result = zabaputil_cl_util_label_tmpl=>fill_structure( template = mo_template
+    result = zabapdoc_cl_adoc_label_tmpl=>fill_structure( template = mo_template
                                                            data     = is_pallet )->render( ).
   ENDMETHOD.
 ENDCLASS.

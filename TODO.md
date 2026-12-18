@@ -72,7 +72,7 @@ feeds it a page it must refuse.
   folder and lints it with abaplint against the libraries under `.deps/`: it parses, and every
   class, method and parameter it names exists. A method body is wrapped into a class first.
   *Done when:* an example that names a method that does not exist fails the check.
-- [x] **1.3 `check:api-names`.** Every `zabaputil_*` name in prose and in inline code - class,
+- [x] **1.3 `check:api-names`.** Every `zabapdoc_*` name in prose and in inline code - class,
   `class=>method`, `class->method` - exists in the library at its pin.
 - [x] **1.4 `check:links`.** Reads the built site: every internal link has a target, every link
   into a repository of the family points to a file that exists at the pin.

@@ -14,7 +14,7 @@ A form is a class. Its public attributes are the data the form prints, and its m
 CLASS zcl_delivery_note DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_data.
+    INTERFACES zabapdoc_if_adoc_pdf_data.
 
     TYPES:
       BEGIN OF ty_s_item,
@@ -34,7 +34,7 @@ ENDCLASS.
 
 CLASS zcl_delivery_note IMPLEMENTATION.
 
-  METHOD zabaputil_if_util_pdf_data~get.
+  METHOD zabapdoc_if_adoc_pdf_data~get.
 
     result = `<form version="1"><TITLE>Delivery note</TITLE><FORMAT>A4</FORMAT>` &&
              `<MARGIN_LEFT>20</MARGIN_LEFT><MARGIN_TOP>20</MARGIN_TOP>` &&
@@ -70,7 +70,7 @@ lo_form->t_items = VALUE #(
   ( posnr = 10 matnr = `M-01` arktx = `Pump` lfimg = 12 meins = `PC` )
   ( posnr = 20 matnr = `M-02` arktx = `Hose, 5 m` lfimg = 3 meins = `PC` ) ).
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( lo_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```
 
 `lv_pdf` holds the bytes of the PDF file - to download, to mail, to store or to send to a printer:
@@ -94,3 +94,7 @@ Nobody has to write the text of `get( )` by hand: the [editor](./editor) draws t
 The classes use no SAP API of their own: everything that depends on the system (the user's date format, compression, hashes) goes through one context class that comes with the library. `main` is for ABAP Cloud and Standard ABAP from 7.50 on, the branch `702` for older releases - see [Releases](/get-started/releases). abapGit installs the library in one pull, with no other library needed - see [Installation](/get-started/).
 
 The classes are checked by abaplint for ABAP Cloud and for Standard ABAP 7.50, and by unit tests that run transpiled to JavaScript - see [How the libraries are tested](/get-started/testing). The pictures on these pages are made the same way: by running the example of the page in the transpiled runtime.
+
+## Renamed in 2026-12
+
+The classes and interfaces were renamed from `zabaputil_<type>_util_` to `zabapdoc_<type>_adoc_`: `zabaputil_cl_util_pdf_form` is now `zabapdoc_cl_adoc_pdf_form`. If you installed an earlier version, pull the new one with abapGit, change your own code to the new names, then delete the old `zabaputil_*_util_pdf*` objects.

@@ -14,11 +14,11 @@ abap-label writes one printer language: **ZPL II**, the language of Zebra label 
 
 <!-- picture: img/shortest.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 60
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 60
                                                   height     = 30
                                                   resolution = 8 ).
 lo_label->text( x = 4 y = 4 height = 5 text = `ACME GmbH` ).
-lo_label->barcode( type   = zabaputil_cl_util_label=>cs_barcode-code128
+lo_label->barcode( type   = zabapdoc_cl_adoc_label=>cs_barcode-code128
                    x      = 4
                    y      = 13
                    height = 12
@@ -63,11 +63,11 @@ The barcode data carries the code sets the library chose: `>:` starts in code se
 | `render( )` | The program for the printer, as a string |
 | `preview( )` | The label as SVG, to look at without a printer - see [The preview](./preview) |
 
-`zabaputil_cl_util_label_demo=>label( )` returns a complete sample label to try the classes with: a shipping label of 100 by 150 millimeters with every kind of element.
+`zabapdoc_cl_adoc_label_demo=>label( )` returns a complete sample label to try the classes with: a shipping label of 100 by 150 millimeters with every kind of element.
 
 Sending the program to the printer is up to you - see [What is not supported](./not-supported).
 
-The class is [`zabaputil_cl_util_label`](/reference/abap-label/zabaputil_cl_util_label). Install the library with abapGit as described in [Installation](/get-started/); its `main` is written for Standard ABAP from 7.50 and ABAP Cloud, and the branch `702` is generated from it ([Releases](/get-started/releases)).
+The class is [`zabapdoc_cl_adoc_label`](/reference/abap-label/zabapdoc_cl_adoc_label). Install the library with abapGit as described in [Installation](/get-started/); its `main` is written for Standard ABAP from 7.50 and ABAP Cloud, and the branch `702` is generated from it ([Releases](/get-started/releases)).
 
 ## What is checked
 

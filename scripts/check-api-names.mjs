@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check:api-names - every zabaputil_* name in the prose and the inline code
+// check:api-names - every zabapdoc_* name in the prose and the inline code
 // of a page exists in the library at its pin: a class or an interface, and
 // what follows it - cls=>method, cls->method, intf~method, cls=>intf~method -
 // a method, attribute, constant or type it declares. Fenced code is left to
@@ -12,7 +12,7 @@ import { markdownFiles } from './lib/pages.mjs';
 import { libraryRegistry } from './lib/abap.mjs';
 import { nameIndex, unknownName } from './lib/names.mjs';
 
-const NAME = /\b(zabaputil_\w+)(?:(=>|->|~)(\w+)(?:~(\w+))?)?/gi;
+const NAME = /\b(zabapdoc_\w+)(?:(=>|->|~)(\w+)(?:~(\w+))?)?/gi;
 
 // The lines of a page outside fenced code and outside a generated part of
 // the reference (its text is the ABAP Doc of the library), with their numbers.

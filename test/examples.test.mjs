@@ -8,23 +8,23 @@ const page = (text) => [{ name: 'page.md', text }];
 const fence = (code, marker = '') => `${marker}\n\`\`\`abap\n${code}\n\`\`\`\n`;
 
 test('accepts a method body that calls what exists', () => {
-  const { errors, count } = checkExamples(page(fence('DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( ).\nDATA(lv_pdf) = lo_pdf->render( ).')), reg);
+  const { errors, count } = checkExamples(page(fence('DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( ).\nDATA(lv_pdf) = lo_pdf->render( ).')), reg);
   assert.deepEqual(errors, []);
   assert.equal(count, 1);
 });
 
 test('refuses a method that does not exist', () => {
-  const { errors } = checkExamples(page(fence('DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print_it( 1 ).')), reg);
+  const { errors } = checkExamples(page(fence('DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print_it( 1 ).')), reg);
   assert.match(errors.join('\n'), /page\.md:3: Method "print_it" not found/);
 });
 
 test('refuses a parameter that does not exist', () => {
-  const { errors } = checkExamples(page(fence('DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( ).\nlo_pdf->render( no_such_parameter = 1 ).')), reg);
+  const { errors } = checkExamples(page(fence('DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( ).\nlo_pdf->render( no_such_parameter = 1 ).')), reg);
   assert.equal(errors.length, 1);
 });
 
 test('refuses a type that does not exist', () => {
-  const { errors } = checkExamples(page(fence('DATA ls_form TYPE zabaputil_cl_util_pdf_form=>ty_s_no_such_type.')), reg);
+  const { errors } = checkExamples(page(fence('DATA ls_form TYPE zabapdoc_cl_adoc_pdf_form=>ty_s_no_such_type.')), reg);
   assert.match(errors.join('\n'), /TY_S_NO_SUCH_TYPE/i);
 });
 
@@ -39,6 +39,6 @@ test('skips a fragment, but only with a reason', () => {
 });
 
 test('knows the exception classes of the libraries: a cx_no_check class is no RAISING in 7.50', () => {
-  const code = 'CLASS zcl_docs_raising DEFINITION PUBLIC.\n  PUBLIC SECTION.\n    METHODS run RAISING zabaputil_cx_util_pdf_error.\nENDCLASS.\nCLASS zcl_docs_raising IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.';
+  const code = 'CLASS zcl_docs_raising DEFINITION PUBLIC.\n  PUBLIC SECTION.\n    METHODS run RAISING zabapdoc_cx_adoc_pdf_error.\nENDCLASS.\nCLASS zcl_docs_raising IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.';
   assert.match(checkExamples(page(fence(code)), reg).errors.join('\n'), /only subclasses of CX_STATIC_CHECK or CX_DYNAMIC_CHECK/);
 });

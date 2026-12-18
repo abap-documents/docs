@@ -10,7 +10,7 @@ A `TABLE` element prints one row per row of a table of the data. `SOURCE` names 
 CLASS zcl_stock_list DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
   PUBLIC SECTION.
-    INTERFACES zabaputil_if_util_pdf_data.
+    INTERFACES zabapdoc_if_adoc_pdf_data.
 
     TYPES:
       BEGIN OF ty_s_stock,
@@ -28,7 +28,7 @@ ENDCLASS.
 
 CLASS zcl_stock_list IMPLEMENTATION.
 
-  METHOD zabaputil_if_util_pdf_data~get.
+  METHOD zabapdoc_if_adoc_pdf_data~get.
 
     result = `<form version="1"><FORMAT>A4</FORMAT>` &&
              `<MARGIN_LEFT>20</MARGIN_LEFT><MARGIN_TOP>20</MARGIN_TOP>` &&
@@ -65,7 +65,7 @@ DO 46 TIMES.
                   value = ( sy-index MOD 9 + 1 ) * '12.50' ) INTO TABLE lo_form->t_stock.
 ENDDO.
 
-DATA(lv_pdf) = zabaputil_cl_util_pdf_form=>print( lo_form ).
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```
 
 ![Two pages side by side. Page 1: the headline, the header row on gray, rows with every second one shaded, a row whose description wraps onto two lines, the subtotal of plant 1000, and at the bottom a row "Carried forward" with the sums so far. Page 2: the header row again, a row "Brought forward" with the same sums, the rest of plant 2000, its subtotal and the total](./img/stock-list.png)

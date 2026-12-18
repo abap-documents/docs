@@ -2,18 +2,18 @@
 
 After this page you can write a PDF in code, without a form: a document of pages, text and shapes drawn at fixed positions, and text and tables that flow over as many pages as they need.
 
-A form is data that [`zabaputil_cl_util_pdf_form`](/reference/abap-pdf/zabaputil_cl_util_pdf_form) prints with the classes on this page. Call them yourself when a document is made by a program rather than designed - a list of any length, a report, a page whose content is worked out at runtime.
+A form is data that [`zabapdoc_cl_adoc_pdf_form`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_form) prints with the classes on this page. Call them yourself when a document is made by a program rather than designed - a list of any length, a report, a page whose content is worked out at runtime.
 
 | Class | Does |
 | --- | --- |
-| [`zabaputil_cl_util_pdf`](/reference/abap-pdf/zabaputil_cl_util_pdf) | The document: its pages, fonts and images, its properties, the file |
-| [`zabaputil_cl_util_pdf_page`](/reference/abap-pdf/zabaputil_cl_util_pdf_page) | One page: draws at the position it is given. Nothing flows, nothing breaks |
-| [`zabaputil_cl_util_pdf_layout`](/reference/abap-pdf/zabaputil_cl_util_pdf_layout) | The flow: paragraphs wrapped at the margins, tables continued on the next page, header and footer |
+| [`zabapdoc_cl_adoc_pdf`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf) | The document: its pages, fonts and images, its properties, the file |
+| [`zabapdoc_cl_adoc_pdf_page`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_page) | One page: draws at the position it is given. Nothing flows, nothing breaks |
+| [`zabapdoc_cl_adoc_pdf_layout`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_layout) | The flow: paragraphs wrapped at the margins, tables continued on the next page, header and footer |
 
 ## The shortest document
 
 ```abap
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 DATA(lo_page) = lo_pdf->add_page( ).
 lo_page->set_font( font = lo_pdf->font( `Helvetica-Bold` )
                    size = 16 ).
@@ -27,7 +27,7 @@ DATA(lv_pdf) = lo_pdf->render( ).
 
 ## The document
 
-`zabaputil_cl_util_pdf=>create( )` makes an empty document:
+`zabapdoc_cl_adoc_pdf=>create( )` makes an empty document:
 
 | Parameter | |
 | --- | --- |
@@ -68,11 +68,11 @@ Coordinates are measured from the **top left corner** of the page, `y` downwards
 | `link_page( )` | An area that leads to a page of the document |
 | `save( )`, `restore( )`, `rotate( )`, `clip_rect( )`, `set_alpha( )` | Rotation, clipping and transparency, until `restore( )` |
 
-Barcodes are drawn on a page by [`zabaputil_cl_util_pdf_barcode`](./barcodes#drawing-a-barcode-yourself), SVG pictures by [`zabaputil_cl_util_pdf_svg`](./images-fonts#svg).
+Barcodes are drawn on a page by [`zabapdoc_cl_adoc_pdf_barcode`](./barcodes#drawing-a-barcode-yourself), SVG pictures by [`zabapdoc_cl_adoc_pdf_svg`](./images-fonts#svg).
 
 ## The layout
 
-`NEW zabaputil_cl_util_pdf_layout( lo_pdf )` flows content down the pages of a document. It keeps a cursor - the `y` of the next line - and adds a page when the content reaches the bottom margin. The margins start at 20 mm on every side.
+`NEW zabapdoc_cl_adoc_pdf_layout( lo_pdf )` flows content down the pages of a document. It keeps a cursor - the `y` of the next line - and adds a page when the content reaches the bottom margin. The margins start at 20 mm on every side.
 
 <!-- picture: img/without-form.png from lv_pdf dpi 60 -->
 ```abap
@@ -86,9 +86,9 @@ lt_item = VALUE #( ( pos = 10 text = `Pump, stainless steel` price = '1200.00' )
                    ( pos = 20 text = `Valve` price = '85.50' )
                    ( pos = 30 text = `Hose, 5 m` price = '19.90' ) ).
 
-DATA(lo_pdf) = zabaputil_cl_util_pdf=>create( unit = `mm` ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf=>create( unit = `mm` ).
 lo_pdf->set_info( title = `Price list` ).
-DATA(lo_layout) = NEW zabaputil_cl_util_pdf_layout( lo_pdf ).
+DATA(lo_layout) = NEW zabapdoc_cl_adoc_pdf_layout( lo_pdf ).
 lo_layout->set_margins( left = 20 top = 35 right = 20 bottom = 20 ).
 lo_layout->set_font( font = lo_pdf->font( `Helvetica` )
                      size = 10 ).
@@ -137,4 +137,4 @@ DATA(lv_pdf) = lo_pdf->render( ).
 
 What the layout writes and what you draw on its pages are the same page objects. `page( )` of the layout is where the cursor is; `y( )` is the cursor in the unit of the document. To draw beside the flow, take both and move the cursor on with `set_y( )` - the layout does not know what you drew.
 
-A form element at a fixed position is drawn that way, too: the form is a layer on top of these classes, not a renderer of its own. `zabaputil_cl_util_pdf_form=>build( )` returns the document of a form, and you can go on with it - add a page, attach a file, set a password - before you call `render( )`.
+A form element at a fixed position is drawn that way, too: the form is a layer on top of these classes, not a renderer of its own. `zabapdoc_cl_adoc_pdf_form=>build( )` returns the document of a form, and you can go on with it - add a page, attach a file, set a password - before you call `render( )`.

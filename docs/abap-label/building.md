@@ -4,7 +4,7 @@ After this page you can give a label its size and resolution, place text, boxes,
 
 <!-- picture: img/building.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 80
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 80
                                                   height     = 50
                                                   resolution = 8 ).
 
@@ -29,7 +29,7 @@ lo_label->text( x           = 72
                 y           = 12
                 height      = 3
                 text        = `FRAGILE`
-                orientation = zabaputil_cl_util_label=>cs_orientation-rotated ).
+                orientation = zabapdoc_cl_adoc_label=>cs_orientation-rotated ).
 
 DATA(lv_zpl) = lo_label->render( ).
 DATA(lv_svg) = lo_label->preview( ).
@@ -41,7 +41,7 @@ Every method that adds an element returns the label, so the calls can also be ch
 
 ## Size and resolution
 
-`create( )` takes the width and height of the label in millimeters and the resolution of the printer in dots per millimeter; the constants are those of `zabaputil_cl_util_label`:
+`create( )` takes the width and height of the label in millimeters and the resolution of the printer in dots per millimeter; the constants are those of `zabapdoc_cl_adoc_label`:
 
 | `resolution` | Constant | Printers sold as |
 | --- | --- | --- |
@@ -49,16 +49,16 @@ Every method that adds an element returns the label, so the calls can also be ch
 | 12 | `cs_resolution-dpmm12` | 300 dpi |
 | 24 | `cs_resolution-dpmm24` | 600 dpi |
 
-Any other resolution, and a width or height that is not positive, raises `zabaputil_cx_util_label_error`. The width becomes the print width of the program, the height its label length - both in dots.
+Any other resolution, and a width or height that is not positive, raises `zabapdoc_cx_adoc_label_error`. The width becomes the print width of the program, the height its label length - both in dots.
 
 ## Millimeters and dots
 
-Every position and length is given in millimeters, with up to two decimals (the type `zabaputil_cl_util_label=>ty_mm`). Write a decimal as a text literal, `'0.5'`; ABAP has no decimal literal.
+Every position and length is given in millimeters, with up to two decimals (the type `zabapdoc_cl_adoc_label=>ty_mm`). Write a decimal as a text literal, `'0.5'`; ABAP has no decimal literal.
 
-The library converts a length into dots with `zabaputil_cl_util_label=>dots( )`: millimeters times the resolution, rounded half away from zero. A module of 0.25 mm is 2 dots at 8 dots per millimeter, 3 at 12 and 6 at 24. So the same label written for another resolution gets other numbers in its program, and a length that falls between two dots is rounded - leave a little room.
+The library converts a length into dots with `zabapdoc_cl_adoc_label=>dots( )`: millimeters times the resolution, rounded half away from zero. A module of 0.25 mm is 2 dots at 8 dots per millimeter, 3 at 12 and 6 at 24. So the same label written for another resolution gets other numbers in its program, and a length that falls between two dots is rounded - leave a little room.
 
 ```abap
-DATA(lv_dots) = zabaputil_cl_util_label=>dots( mm         = '0.25'
+DATA(lv_dots) = zabapdoc_cl_adoc_label=>dots( mm         = '0.25'
                                                resolution = 12 ).
 " lv_dots is 3
 ```
@@ -115,7 +115,7 @@ Whether a line is horizontal or vertical is decided in dots, after both points a
 
 <!-- picture: img/ellipses.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 80
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 80
                                                   height     = 30
                                                   resolution = 8 ).
 " a ring, a circle, a ring of the least thickness and a filled circle
@@ -145,7 +145,7 @@ A box, a line or an ellipse can be white, and a text or a barcode can be printed
 
 <!-- picture: img/white-on-black.svg from lv_svg -->
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 80
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 80
                                                   height     = 30
                                                   resolution = 8 ).
 " a black box with a text in reverse that runs off its edge
@@ -154,8 +154,8 @@ lo_label->text( x = 6 y = 6 height = 6 text = `KEEP DRY!!` reverse = abap_true )
 " a white line through a second black box, and a barcode in reverse on it
 lo_label->box( x = 4 y = 17 width = 72 height = 10 thickness = 5 ).
 lo_label->line( x1 = 4 y1 = 22 x2 = 76 y2 = 22 thickness = '0.5'
-                color = zabaputil_cl_util_label=>cs_color-white ).
-lo_label->barcode( type    = zabaputil_cl_util_label=>cs_barcode-code128
+                color = zabapdoc_cl_adoc_label=>cs_color-white ).
+lo_label->barcode( type    = zabapdoc_cl_adoc_label=>cs_barcode-code128
                    x       = 50
                    y       = 19
                    height  = 6
@@ -175,7 +175,7 @@ DATA(lv_svg) = lo_label->preview( ).
 `copies( )` sets how many labels the printer prints of this one, from 1 to 99,999,999; anything else raises.
 
 ```abap
-DATA(lo_label) = zabaputil_cl_util_label=>create( width      = 60
+DATA(lo_label) = zabapdoc_cl_adoc_label=>create( width      = 60
                                                   height     = 30
                                                   resolution = 8 ).
 lo_label->text( x = 4 y = 4 height = 5 text = `ACME GmbH` ).
@@ -199,7 +199,7 @@ One copy is the printer's default and writes no `^PQ`. The preview always shows 
 
 ## When a call raises
 
-Every check is made when an element is added, so `render( )` and `preview( )` do not raise for a label built with `create( )` and these methods. A template is the exception: its `render( )` and `preview( )` raise until it is filled - see [Templates](./templates). The exception is `zabaputil_cx_util_label_error`, a subclass of `cx_no_check`: catch it where the data of a label comes from a user.
+Every check is made when an element is added, so `render( )` and `preview( )` do not raise for a label built with `create( )` and these methods. A template is the exception: its `render( )` and `preview( )` raise until it is filled - see [Templates](./templates). The exception is `zabapdoc_cx_adoc_label_error`, a subclass of `cx_no_check`: catch it where the data of a label comes from a user.
 
 - A position left of or above the label (a negative `x` or `y`) raises.
 - A position right of or below the label does not: the library does not check that an element fits. Look at the [preview](./preview), which shows the label only - what lies outside is cut off there.
@@ -232,4 +232,4 @@ A box becomes a graphic box (`^GB`), the diagonal line a graphic diagonal line (
 
 ## The model
 
-`get( )` returns the label as data, `zabaputil_cl_util_label=>ty_s_label`: the width, the height, the resolution, the table of elements in the order they were added - all in millimeters - and the number of copies. `render( )` and `preview( )` are computed from it; the full signature is in the [reference](/reference/abap-label/zabaputil_cl_util_label).
+`get( )` returns the label as data, `zabapdoc_cl_adoc_label=>ty_s_label`: the width, the height, the resolution, the table of elements in the order they were added - all in millimeters - and the number of copies. `render( )` and `preview( )` are computed from it; the full signature is in the [reference](/reference/abap-label/zabapdoc_cl_adoc_label).

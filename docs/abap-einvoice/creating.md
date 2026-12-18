@@ -2,11 +2,11 @@
 
 After this page you can turn an invoice held as ABAP data into an e-invoice XML file - EN 16931 or XRechnung in the CII or the UBL syntax, or one of the profiles of ZUGFeRD in CII - with its totals calculated.
 
-The method is `zabaputil_cl_util_einv=>write( )`: the invoice, a syntax and a profile go in, the XML comes out as an `xstring` in UTF-8.
+The method is `zabapdoc_cl_adoc_einv=>write( )`: the invoice, a syntax and a profile go in, the XML comes out as an `xstring` in UTF-8.
 
 ## The shortest call
 
-The examples of this page take their invoice from a small class of their own. To try `write( )` without one, `zabaputil_cl_util_einv_demo=>invoice( )` returns a complete invoice - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
+The examples of this page take their invoice from a small class of their own. To try `write( )` without one, `zabapdoc_cl_adoc_einv_demo=>invoice( )` returns a complete invoice - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
 
 ```abap
 CLASS zcl_einvoice_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -14,7 +14,7 @@ CLASS zcl_einvoice_sample DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! An invoice of ACME GmbH to Example AG, without amounts
     CLASS-METHODS invoice
       RETURNING
-        VALUE(result) TYPE zabaputil_cl_util_einv=>ty_s_invoice.
+        VALUE(result) TYPE zabapdoc_cl_adoc_einv=>ty_s_invoice.
 ENDCLASS.
 
 CLASS zcl_einvoice_sample IMPLEMENTATION.
@@ -48,11 +48,11 @@ ENDCLASS.
 `calculate( )` fills in the amounts, `write( )` makes the XML:
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
 
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              syntax  = zabaputil_cl_util_einv=>syntaxes-cii
-                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              syntax  = zabapdoc_cl_adoc_einv=>syntaxes-cii
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 ```
 
 The line of the invoice comes out like this:
@@ -110,7 +110,7 @@ The last four are the profiles of ZUGFeRD and Factur-X, which embed CII only; in
 
 With `XRECHNUNG`, an empty business process (`BT-23`) is written as `urn:fdc:peppol.eu:2017:poacc:billing:01:1.0`, since XRechnung asks for one.
 
-The two classes behind the facade can be called directly with the same parameters (without `syntax`): `zabaputil_cl_util_einv_cii=>write( )` and `zabaputil_cl_util_einv_ubl=>write( )`.
+The two classes behind the facade can be called directly with the same parameters (without `syntax`): `zabapdoc_cl_adoc_einv_cii=>write( )` and `zabapdoc_cl_adoc_einv_ubl=>write( )`.
 
 ## The profiles of ZUGFeRD
 
@@ -123,17 +123,17 @@ The two classes behind the facade can be called directly with the same parameter
 | `BASIC` | What its schema has no place for, such as the contact of the seller, the description and seller's identifier of an item, the name of a credit transfer account |
 | `EXTENDED` | Nothing |
 
-The element paths of each subset are generated from the Factur-X schemas that Mustang ships, as the library's `AGENTS.md` says. `zabaputil_cl_util_einv_cii=>left_out( )` tells beforehand what a profile leaves out of an invoice:
+The element paths of each subset are generated from the Factur-X schemas that Mustang ships, as the library's `AGENTS.md` says. `zabapdoc_cl_adoc_einv_cii=>left_out( )` tells beforehand what a profile leaves out of an invoice:
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
 
 " the paths of the elements MINIMUM has no place for
-DATA(lt_left_out) = zabaputil_cl_util_einv_cii=>left_out( invoice = ls_invoice
-                                                          profile = zabaputil_cl_util_einv=>profiles-minimum ).
+DATA(lt_left_out) = zabapdoc_cl_adoc_einv_cii=>left_out( invoice = ls_invoice
+                                                          profile = zabapdoc_cl_adoc_einv=>profiles-minimum ).
 
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              profile = zabaputil_cl_util_einv=>profiles-minimum ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-minimum ).
 ```
 
 For the invoice of this page `lt_left_out` holds 13 paths, the local names from below the root, each once, in the order of the document. Its first rows:
@@ -189,13 +189,13 @@ The XML is what ZUGFeRD and Factur-X embed into a PDF/A-3. abap-einvoice does no
 `write( )` writes two document types (`BT-3`): `type_codes-invoice` (`380`, a commercial invoice) and `type_codes-credit_note` (`381`, a credit note). An empty type code is written as `380`; any other code raises the exception. A credit note usually names the invoice it corrects in `t_preceding`:
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
-ls_invoice-type_code   = zabaputil_cl_util_einv=>type_codes-credit_note.
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).
+ls_invoice-type_code   = zabapdoc_cl_adoc_einv=>type_codes-credit_note.
 ls_invoice-t_preceding = VALUE #( ( number = `RE-2026-0042` issue_date = `20261215` ) ).
 
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              syntax  = zabaputil_cl_util_einv=>syntaxes-ubl
-                                              profile = zabaputil_cl_util_einv=>profiles-xrechnung ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              syntax  = zabapdoc_cl_adoc_einv=>syntaxes-ubl
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
 ```
 
 In UBL a credit note has a root of its own, `CreditNote`, and its lines are `CreditNoteLine`s:
@@ -240,10 +240,10 @@ A few fields are written by rules of their own:
 
 ## The totals
 
-`write( )` writes the amounts as the invoice holds them; it calculates nothing. Fill them yourself, or let `zabaputil_cl_util_einv=>calculate( )` do it:
+`write( )` writes the amounts as the invoice holds them; it calculates nothing. Fill them yourself, or let `zabapdoc_cl_adoc_einv=>calculate( )` do it:
 
 ```abap
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( VALUE #(
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
   currency           = `EUR`
   t_line             = VALUE #(
     ( id = `1` name = `Pump` quantity = 2 unit = `C62` net_price = `450.00` vat_category = `S` vat_rate = 19 )
@@ -282,14 +282,14 @@ Every amount is rounded to 2 decimals, half away from zero. `calculate( )` overw
 
 ## Errors
 
-Every class raises `zabaputil_cx_util_einv_error`. It inherits from `cx_no_check`, so it needs no `RAISING` clause, but you can catch it:
+Every class raises `zabapdoc_cx_adoc_einv_error`. It inherits from `cx_no_check`, so it needs no `RAISING` clause, but you can catch it:
 
 ```abap
 TRY.
-    DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = zcl_einvoice_sample=>invoice( )
-                                                  syntax  = zabaputil_cl_util_einv=>syntaxes-ubl
-                                                  profile = zabaputil_cl_util_einv=>profiles-basic ).
-  CATCH zabaputil_cx_util_einv_error INTO DATA(lx_error).
+    DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = zcl_einvoice_sample=>invoice( )
+                                                  syntax  = zabapdoc_cl_adoc_einv=>syntaxes-ubl
+                                                  profile = zabapdoc_cl_adoc_einv=>profiles-basic ).
+  CATCH zabapdoc_cx_adoc_einv_error INTO DATA(lx_error).
     " Profile BASIC does not exist in UBL
     DATA(lv_text) = lx_error->get_text( ).
 ENDTRY.
@@ -301,7 +301,7 @@ ENDTRY.
 
 ## What checks the files
 
-The sample invoices of the library's unit tests - for `EN 16931` and `XRECHNUNG` in both syntaxes, among them the invoice of `zabaputil_cl_util_einv_demo` - are written and validated in the workflow `einvoice_validate` of the library by the KoSIT validator 1.6.3 with the configuration for XRechnung 3.0.2 (release 2026-08-31) and by Mustang-CLI 2.27.0. The workflow has at least one file per profile: those of `MINIMUM`, `BASIC WL`, `BASIC` and `EXTENDED` are CII and validated by Mustang alone, since the KoSIT configuration has no scenario for them. Any error fails the workflow.
+The sample invoices of the library's unit tests - for `EN 16931` and `XRECHNUNG` in both syntaxes, among them the invoice of `zabapdoc_cl_adoc_einv_demo` - are written and validated in the workflow `einvoice_validate` of the library by the KoSIT validator 1.6.3 with the configuration for XRechnung 3.0.2 (release 2026-08-31) and by Mustang-CLI 2.27.0. The workflow has at least one file per profile: those of `MINIMUM`, `BASIC WL`, `BASIC` and `EXTENDED` are CII and validated by Mustang alone, since the KoSIT configuration has no scenario for them. Any error fails the workflow.
 
 The workflow `zugferd_pdf` prints one sample invoice per profile as a PDF/A-3b with abap-pdf at a pinned commit and embeds the XML with `attach_invoice( )`; Mustang has to find each whole file valid.
 

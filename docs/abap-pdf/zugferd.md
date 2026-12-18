@@ -19,15 +19,15 @@ ENDCLASS.
 
 CLASS zcl_zugferd_invoice IMPLEMENTATION.
   METHOD render.
-    DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+    DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
     ls_form-title = `Invoice RE-2027-0001`.
     ls_form-pdfa = abap_true.
-    ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+    ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
     ls_form-t_element = VALUE #(
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 14 text = `Invoice RE-2027-0001` )
-      ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `ACME GmbH to Example AG` ) ).
+      ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Invoice RE-2027-0001` )
+      ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `ACME GmbH to Example AG` ) ).
 
-    DATA(lo_pdf) = zabaputil_cl_util_pdf_form=>build( ls_form ).
+    DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( ls_form ).
     lo_pdf->attach_invoice( xml   = xml
                             level = `EN 16931` ).
     result = lo_pdf->render( ).
@@ -37,7 +37,7 @@ ENDCLASS.
 
 `build( )` returns the document of the form, `attach_invoice( )` is a method of that document, `render( )` writes the file.
 
-**The form must be PDF/A** (`pdfa` and a `fallback_font`): `attach_invoice( )` switches the document to PDF/A-3b, and then `render( )` raises for a standard font. A form without `pdfa` uses the standard fonts - see [PDF/A and attachments](./pdfa-attachments). The [built-in font](./images-fonts#the-built-in-font) `zabaputil_cl_util_pdf_font_emb=>regular( )` has the Latin languages of Europe and the euro sign; an invoice in another script needs a font file of your own as `fallback_font`.
+**The form must be PDF/A** (`pdfa` and a `fallback_font`): `attach_invoice( )` switches the document to PDF/A-3b, and then `render( )` raises for a standard font. A form without `pdfa` uses the standard fonts - see [PDF/A and attachments](./pdfa-attachments). The [built-in font](./images-fonts#the-built-in-font) `zabapdoc_cl_adoc_pdf_font_emb=>regular( )` has the Latin languages of Europe and the euro sign; an invoice in another script needs a font file of your own as `fallback_font`.
 
 ## The levels
 
@@ -52,7 +52,7 @@ ENDCLASS.
 | `EXTENDED` | `factur-x.xml` | `Alternative` |
 | `XRECHNUNG` | `xrechnung.xml` | `Alternative` |
 
-MINIMUM and BASIC WL are no full invoice - their XML is data beside the document. From BASIC on the XML is the same invoice once more. `file_name` sets another name; any other `level` raises `zabaputil_cx_util_pdf_error`. The level is not case-sensitive.
+MINIMUM and BASIC WL are no full invoice - their XML is data beside the document. From BASIC on the XML is the same invoice once more. `file_name` sets another name; any other `level` raises `zabapdoc_cx_adoc_pdf_error`. The level is not case-sensitive.
 
 `attach_invoice( )` writes:
 
@@ -62,7 +62,7 @@ MINIMUM and BASIC WL are no full invoice - their XML is data beside the document
 
 ## Where the XML comes from
 
-abap-pdf attaches the XML; it does not write it. [abap-einvoice](/abap-einvoice/) writes an invoice as CII XML. At the commit this site documents, its `zabaputil_cl_util_einv=>write( )` writes all six profiles in CII; MINIMUM, BASIC WL and BASIC leave out what their schema has no place for - see [Creating](/abap-einvoice/creating). The `profile` of `write( )` and the `level` of `attach_invoice( )` are the same text, so every pair fits:
+abap-pdf attaches the XML; it does not write it. [abap-einvoice](/abap-einvoice/) writes an invoice as CII XML. At the commit this site documents, its `zabapdoc_cl_adoc_einv=>write( )` writes all six profiles in CII; MINIMUM, BASIC WL and BASIC leave out what their schema has no place for - see [Creating](/abap-einvoice/creating). The `profile` of `write( )` and the `level` of `attach_invoice( )` are the same text, so every pair fits:
 
 | abap-einvoice `profile` (syntax `CII`) | abap-pdf `level` |
 | --- | --- |
@@ -78,10 +78,10 @@ The two libraries are installed separately and do not know each other; your code
 <!-- picture: img/zugferd-invoice.png from lv_pdf crop dpi 72 -->
 ```abap
 " the invoice as data, its amounts worked out
-DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( VALUE #(
+DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
   number     = `RE-2027-0001`
   issue_date = `20270115`
-  type_code  = zabaputil_cl_util_einv=>type_codes-invoice
+  type_code  = zabapdoc_cl_adoc_einv=>type_codes-invoice
   currency   = `EUR`
   seller     = VALUE #( name    = `ACME GmbH`
                         vat_id  = `DE123456789`
@@ -95,27 +95,27 @@ DATA(ls_invoice) = zabaputil_cl_util_einv=>calculate( VALUE #(
                           net_price = 100 vat_category = `S` vat_rate = 19 ) ) ) ).
 
 " the XML, and what the rules of EN 16931 find in it
-DATA(lv_xml) = zabaputil_cl_util_einv=>write( invoice = ls_invoice
-                                              syntax  = zabaputil_cl_util_einv=>syntaxes-cii
-                                              profile = zabaputil_cl_util_einv=>profiles-en16931 ).
-DATA(lt_finding) = zabaputil_cl_util_einv=>validate( xml     = lv_xml
-                                                     profile = zabaputil_cl_util_einv=>profiles-en16931 ).
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write( invoice = ls_invoice
+                                              syntax  = zabapdoc_cl_adoc_einv=>syntaxes-cii
+                                              profile = zabapdoc_cl_adoc_einv=>profiles-en16931 ).
+DATA(lt_finding) = zabapdoc_cl_adoc_einv=>validate( xml     = lv_xml
+                                                     profile = zabapdoc_cl_adoc_einv=>profiles-en16931 ).
 
 " the PDF a person reads, printed from the same data
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-title = `Invoice RE-2027-0001`.
 ls_form-pdfa = abap_true.
-ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
+ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
 ls_form-t_element = VALUE #(
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text size = 14 text = `Invoice {NUMBER}` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `{SELLER-NAME} to {BUYER-NAME}` )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-table source = `T_LINE`
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Invoice {NUMBER}` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `{SELLER-NAME} to {BUYER-NAME}` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-table source = `T_LINE`
     t_column = VALUE #( ( name = `NAME` title = `Item` )
                         ( name = `QUANTITY` title = `Quantity` align = `R` )
                         ( name = `NET_AMOUNT` title = `Net` align = `R` ) ) )
-  ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `Total {TOTALS-GROSS_TOTAL} {CURRENCY}` ) ).
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Total {TOTALS-GROSS_TOTAL} {CURRENCY}` ) ).
 
-DATA(lo_pdf) = zabaputil_cl_util_pdf_form=>build( val  = ls_form
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( val  = ls_form
                                                   data = ls_invoice ).
 lo_pdf->attach_invoice( xml   = lv_xml
                         level = `EN 16931` ).
@@ -130,22 +130,22 @@ The quantity has the six decimals of its type in abap-einvoice: a table writes a
 
 ## Reading a received file
 
-A ZUGFeRD or Factur-X file you received is a PDF with the XML among its attachments. `zabaputil_cl_util_pdf_reader=>attachments( )` takes them out - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf):
+A ZUGFeRD or Factur-X file you received is a PDF with the XML among its attachments. `zabapdoc_cl_adoc_pdf_reader=>attachments( )` takes them out - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf):
 
 ```abap
 " a received file - here one written a moment ago
-DATA(ls_form) = zabaputil_cl_util_pdf_form=>new_form( ).
+DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-pdfa = abap_true.
-ls_form-fallback_font = zabaputil_cl_util_pdf_font_emb=>regular( ).
-ls_form-t_element = VALUE #( ( type = zabaputil_cl_util_pdf_form=>cs_type-text text = `Invoice RE-2027-0001` ) ).
-DATA(lo_pdf) = zabaputil_cl_util_pdf_form=>build( ls_form ).
+ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
+ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Invoice RE-2027-0001` ) ).
+DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( ls_form ).
 " a stand-in for the XML of an invoice - attach_invoice( ) does not check it
 lo_pdf->attach_invoice( xml   = cl_abap_codepage=>convert_to( `<CrossIndustryInvoice/>` )
                         level = `MINIMUM` ).
 DATA(lv_received) = lo_pdf->render( ).
 
 " the XML of the invoice: the attachment of the media type text/xml
-DATA(lt_attachment) = zabaputil_cl_util_pdf_reader=>attachments( lv_received ).
+DATA(lt_attachment) = zabapdoc_cl_adoc_pdf_reader=>attachments( lv_received ).
 LOOP AT lt_attachment INTO DATA(ls_attachment) WHERE mime = `text/xml`.
   DATA(lv_xml) = ls_attachment-content.
 ENDLOOP.

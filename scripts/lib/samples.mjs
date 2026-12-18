@@ -22,7 +22,7 @@ export function samplesOf(readme) {
     const m = /^(.*?)\s+-\s+(.*)$/.exec(head.trim());
     const body = rest.join('\n').trim();
     const paragraph = body.split(/\n\s*\n/)[0].replace(/\s*\n\s*/g, ' ');
-    const cls = /^`(zabaputil_\w+)`\s+-\s+(.*)$/.exec(paragraph);
+    const cls = /^`(zabapdoc_\w+)`\s+-\s+(.*)$/.exec(paragraph);
     if (!m || !cls) throw new Error(`samples: "${head}" is not "### <title> - <libraries>" with "\`<class>\` - <text>"`);
     const img = /<img[^>]*\balt="([^"]*)"[^>]*\bsrc="([^"]*)"/.exec(body) ?? /<img[^>]*\bsrc="([^"]*)"[^>]*\balt="([^"]*)"/.exec(body);
     let picture;
