@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `9d30ea5` - source: [zabapdoc_cl_adoc_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9d30ea5479af1ed99db19cbc3c91aabb148b39f4/src/zabapdoc_cl_adoc_einv_cii.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `564f4aa` - source: [zabapdoc_cl_adoc_einv_cii.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/564f4aa28a1003c94746974ddeed4055b3e7e3ab/src/zabapdoc_cl_adoc_einv_cii.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model.
+&lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model, read( ) the model of the XML.
 
 ## Methods
 
@@ -21,11 +21,11 @@ Class of [abap-einvoice](/abap-einvoice/) at `9d30ea5` - source: [zabapdoc_cl_ad
 
 ### write
 
-*Static method.* The invoice as CII XML. Empty optional fields write no element; amounts are written with 2 decimals and a dot, quantities, prices and rates without trailing zeros, dates in the format 102 (YYYYMMDD). The profile XRECHNUNG writes business_process_xrechnung as BT-23 when the invoice has no business process: XRechnung asks for one.
+*Static method.* The invoice as CII XML. Empty optional fields write no element; amounts are written with 2 decimals and a dot, quantities, prices and rates without trailing zeros, dates in the format 102 (YYYYMMDD). The profile XRECHNUNG writes business_process_xrechnung as BT-23 when the invoice has no business process: XRechnung asks for one. The profiles MINIMUM, BASIC WL and BASIC carry a part of the model only: what they have no place for is left out - left_out( ) lists it. EXTENDED writes all the model holds; the fields EXTENDED adds beyond EN 16931 are not in the model.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `invoice` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  | the invoice; an empty type code is written as 380 The profiles MINIMUM, BASIC WL and BASIC carry a part of the model only: what they have no place for is left out - left_out( ) lists it. EXTENDED writes all the model holds; the fields EXTENDED adds beyond EN 16931 are not in the model. |
+| `invoice` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  | the invoice; an empty type code is written as 380 |
 | `profile` | importing | `clike` |  | a constant of zabapdoc_cl_adoc_einv=&amp;gt;profiles |
 | `result` | returning | `xstring` |  | the XML, UTF-8 |
 

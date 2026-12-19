@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_writer.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_writer.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `f45fb62` - source: [zabapdoc_cl_adoc_pdf_writer.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f45fb621300c13d66130e892b17955261bd4abce/src/zabapdoc_cl_adoc_pdf_writer.clas.abap)
 
 ## Methods
 
@@ -106,9 +106,9 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_wri
 | --- | --- | --- | --- | --- |
 | `root` | importing | `i` |  | the object number of the catalog |
 | `info` | importing | `i` | `0` | the object number of the information dictionary, 0 for none |
-| `version` | importing | `clike` | `` `1.4` `` |  |
-| `id` | importing | `clike` | optional |  |
-| `encrypt` | importing | `i` | `0` |  |
+| `version` | importing | `clike` | `` `1.4` `` | the version the header names: `1.7` for %PDF-1.7 |
+| `id` | importing | `clike` | optional | the identifier of the file in hex, written twice as the trailer's /ID; empty for none |
+| `encrypt` | importing | `i` | `0` | the object number of the encryption dictionary, 0 for none |
 | `result` | returning | `xstring` |  |  |
 
 ### num

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cl_adoc_chart_color.clas.abap](https://github.com/abap-documents/abap-chart/blob/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3/src/zabapdoc_cl_adoc_chart_color.clas.abap)
+Class of [abap-chart](/abap-chart/) at `6cb4aa1` - source: [zabapdoc_cl_adoc_chart_color.clas.abap](https://github.com/abap-documents/abap-chart/blob/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a/src/zabapdoc_cl_adoc_chart_color.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - colours&lt;/p&gt; The colours of a chart. The default palette takes the qualitative schemes of the SRON technical note on colour schemes (AGENTS.md): its first three colours ("high contrast") stay apart for the common forms of colour blindness and in greyscale print - one dark, one light, one in between; the five after them ("muted") stay apart for colour-blind readers. A caller gives its own palette as a list of #RRGGBB.
 

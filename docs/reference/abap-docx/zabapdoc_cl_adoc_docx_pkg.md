@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105/src/zabapdoc_cl_adoc_docx_pkg.clas.abap)
+Class of [abap-docx](/abap-docx/) at `c1decc0` - source: [zabapdoc_cl_adoc_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/c1decc02b323fcd4aa38780a7e1f3665ac2205ce/src/zabapdoc_cl_adoc_docx_pkg.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - the package: ZIP, parts, relationships&lt;/p&gt; A package of the Open Packaging Conventions (ECMA-376 Part 2): the ZIP, the parts in it, their content types and their relationships. It knows nothing about Word - a library for another Office format can take it. A part is named as in the ZIP, without a leading slash (word/document.xml); names are compared without regard to case, as the conventions compare them. The relationships of the package itself are those of the part with the empty name. The XML of [Content_Types].xml and of a relationships part is changed where a change needs it and kept as it came in everywhere else; a part that was not changed goes into render( ) byte for byte as load( ) found it. The class also holds the small scanner of XML tags the DOCX classes share: xml_tags( ) finds the tags of a text with their offsets, so that a caller changes a document where it has to and leaves the rest untouched.
 
@@ -39,8 +39,6 @@ Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_
 | `val` | importing | `xstring` |  | the bytes of the ZIP |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_pkg` |  | the package |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no ZIP, or it has no [Content_Types].xml.
-
 ### parts
 
 *Instance method.* The parts of the package in the order of the ZIP, [Content_Types].xml not among them.
@@ -67,8 +65,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no ZIP, or it has no [Conte
 | `!name TYPE clike` | importing |  |  |  |
 | `result` | returning | `xstring` |  | its bytes |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
-
 ### get_text
 
 *Instance method.* The text of a part of XML, read as UTF-8.
@@ -77,8 +73,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 | --- | --- | --- | --- | --- |
 | `!name TYPE clike` | importing |  |  |  |
 | `result` | returning | `string` |  | its text |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 
 ### rels
 
@@ -98,8 +92,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 | `!name TYPE clike` | importing |  |  |  |
 | `!content TYPE xstring` | importing |  |  |  |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
-
 ### set_text
 
 *Instance method.* Replaces the text of a part of XML, written as UTF-8.
@@ -108,8 +100,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 | --- | --- | --- | --- | --- |
 | `!name TYPE clike` | importing |  |  |  |
 | `!text TYPE string` | importing |  |  |  |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 
 ### add
 
@@ -120,8 +110,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part.
 | `!name TYPE clike` | importing |  |  |  |
 | `!content TYPE xstring` | importing |  |  |  |
 | `!content_type TYPE clike` | importing |  |  |  |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the part is there already, or a name or content type is empty.
 
 ### add_rel
 
@@ -135,8 +123,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the part is there already, or a name or c
 | `!external TYPE abap_bool DEFAULT abap_false` | importing |  |  |  |
 | `result` | returning | `string` |  | the new id, unique among the relationships of the part: rId4 |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the source is not in the package, or type or target is empty.
-
 ### remove
 
 *Instance method.* Removes a part with its relationships. Its Override, its own relationships part and every relationship of another part that targets it go too.
@@ -145,8 +131,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the source is not in the package, or type
 | --- | --- | --- | --- | --- |
 | `!name TYPE clike` | importing |  |  |  |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part, or it is [Content_Types].xml.
-
 ### render
 
 *Instance method.* The package as a ZIP. [Content_Types].xml is its first file, the parts follow in the order load( ) found them, the added ones behind them. A part that was not changed holds the bytes load( ) found.
@@ -154,8 +138,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the package has no such part, or it is [C
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `result` | returning | `xstring` |  | the bytes of the ZIP |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the ZIP cannot be written.
 
 ### rels_name
 
@@ -175,8 +157,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the ZIP cannot be written.
 | `!xml TYPE string` | importing |  |  |  |
 | `result` | returning | `ty_t_tag` |  | offset, length, name and kind of every tag |
 
-Raises `zabapdoc_cx_adoc_docx_error` - a tag is not closed.
-
 ### xml_nodes
 
 *Static method.* The tags of an XML text with their place in the tree: for every tag the index of its counterpart (match) and of the element it stands in (parent). A close tag without its open tag - in a piece of a document - has no match.
@@ -185,8 +165,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - a tag is not closed.
 | --- | --- | --- | --- | --- |
 | `!xml TYPE string` | importing |  |  |  |
 | `result` | returning | `ty_t_node` |  | the tags of xml_tags( ) with match and parent |
-
-Raises `zabapdoc_cx_adoc_docx_error` - a tag is not closed.
 
 ### xml_prefix
 
@@ -198,8 +176,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - a tag is not closed.
 | `!namespace TYPE string` | importing |  |  |  |
 | `!fallback TYPE string` | importing |  | optional |  |
 | `result` | returning | `string` |  | w: for xmlns:w="...", empty for xmlns="...", else the fallback |
-
-Raises `zabapdoc_cx_adoc_docx_error` - a tag is not closed.
 
 ### xml_attr
 

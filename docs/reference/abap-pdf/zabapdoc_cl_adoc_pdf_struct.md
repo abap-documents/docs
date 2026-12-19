@@ -4,14 +4,14 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_struct.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_struct.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `f45fb62` - source: [zabapdoc_cl_adoc_pdf_struct.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f45fb621300c13d66130e892b17955261bd4abce/src/zabapdoc_cl_adoc_pdf_struct.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
 | [`activate`](#activate) | Switch the structure on: the root of the tree, a Document, is made |
-| [`is_active`](#is-active) |  |
+| [`is_active`](#is-active) | Whether activate( ) switched the structure on |
 | [`add`](#add) | A new element |
 | [`open`](#open) | Open an element: what is added from now on belongs to it, until close( ) |
 | [`close`](#close) | Close the open element: the one that was open before is again |
@@ -28,7 +28,7 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_str
 
 ### is_active
 
-*Instance method.*
+*Instance method.* Whether activate( ) switched the structure on
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

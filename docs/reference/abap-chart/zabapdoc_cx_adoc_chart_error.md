@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cx_adoc_chart_error.clas.abap](https://github.com/abap-documents/abap-chart/blob/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3/src/zabapdoc_cx_adoc_chart_error.clas.abap)
+Class of [abap-chart](/abap-chart/) at `6cb4aa1` - source: [zabapdoc_cx_adoc_chart_error.clas.abap](https://github.com/abap-documents/abap-chart/blob/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a/src/zabapdoc_cx_adoc_chart_error.clas.abap)
 
 Inherits from `cx_no_check`.
 

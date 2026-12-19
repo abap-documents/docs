@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_font_std.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_font_std.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `f45fb62` - source: [zabapdoc_cl_adoc_pdf_font_std.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f45fb621300c13d66130e892b17955261bd4abce/src/zabapdoc_cl_adoc_pdf_font_std.clas.abap)
 
 Implements `zabapdoc_if_adoc_pdf_font`.
 
@@ -14,7 +14,7 @@ Implements `zabapdoc_if_adoc_pdf_font`.
 | --- | --- |
 | [`constructor`](#constructor) |  |
 | [`set_fallback`](#set-fallback) | The font for the characters WinAnsiEncoding does not have |
-| [`fallback`](#fallback) |  |
+| [`fallback`](#fallback) | The fallback font from set_fallback( ); not bound when there is none |
 | [`parts`](#parts) | A text in pieces: what WinAnsiEncoding has, and what the fallback font writes - one piece when there is no fallback font |
 | [`missing`](#missing) | The characters written as a question mark so far, each once |
 | [`char`](#char) | The character of a Unicode code point |
@@ -41,7 +41,7 @@ Implements `zabapdoc_if_adoc_pdf_font`.
 
 ### fallback
 
-*Instance method.*
+*Instance method.* The fallback font from set_fallback( ); not bound when there is none
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
