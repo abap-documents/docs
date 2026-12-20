@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `f759d2a` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/f759d2a5da5d991dc06522f063ae2de7c6318c90).
+At `2da8e22` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/2da8e22a8ec6964c1a43de7bfcec461f817df61f).
 
 | Class | |
 | --- | --- |
@@ -41,27 +41,27 @@ At `f759d2a` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `9d30ea5` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/9d30ea5479af1ed99db19cbc3c91aabb148b39f4).
+At `564f4aa` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/564f4aa28a1003c94746974ddeed4055b3e7e3ab).
 
 | Class | |
 | --- | --- |
 | [`zabapdoc_cl_adoc_einv`](./abap-einvoice/zabapdoc_cl_adoc_einv) | &lt;p class="shorttext synchronized"&gt;einvoice - write, read and validate&lt;/p&gt; The facade of the e-invoice classes and the types of the model: the invoice of EN 16931 as ABAP data. |
-| [`zabapdoc_cl_adoc_einv_cii`](./abap-einvoice/zabapdoc_cl_adoc_einv_cii) | &lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model. |
+| [`zabapdoc_cl_adoc_einv_cii`](./abap-einvoice/zabapdoc_cl_adoc_einv_cii) | &lt;p class="shorttext synchronized"&gt;einvoice - UN/CEFACT CII&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as UN/CEFACT Cross Industry Invoice (D16B, the syntax EN 16931 binds): write( ) makes the XML of the model, read( ) the model of the XML. |
 | [`zabapdoc_cl_adoc_einv_code`](./abap-einvoice/zabapdoc_cl_adoc_einv_code) | &lt;p class="shorttext synchronized"&gt;einvoice - code lists&lt;/p&gt; The values of the code lists the rules of EN 16931 check against, as the reference validator accepts them (CEN validation-1.3.16). |
 | [`zabapdoc_cl_adoc_einv_context`](./abap-einvoice/zabapdoc_cl_adoc_einv_context) |  |
 | [`zabapdoc_cl_adoc_einv_demo`](./abap-einvoice/zabapdoc_cl_adoc_einv_demo) | &lt;p class="shorttext synchronized"&gt;einvoice - a sample invoice&lt;/p&gt; A sample invoice to try the classes with - see invoice( ) |
 | [`zabapdoc_cl_adoc_einv_rule`](./abap-einvoice/zabapdoc_cl_adoc_einv_rule) | &lt;p class="shorttext synchronized"&gt;einvoice - the business rules of EN 16931&lt;/p&gt; The business rules of EN 16931, checked on the model - so they hold for CII and UBL alike. |
 | [`zabapdoc_cl_adoc_einv_rule_de`](./abap-einvoice/zabapdoc_cl_adoc_einv_rule_de) | &lt;p class="shorttext synchronized"&gt;einvoice - the rules of XRechnung&lt;/p&gt; The rules XRechnung 3.0 adds to EN 16931: BR-DE-*, the rules of Peppol it takes over (PEPPOL-EN16931-R*) and BR-DE-TMP-32. |
-| [`zabapdoc_cl_adoc_einv_ubl`](./abap-einvoice/zabapdoc_cl_adoc_einv_ubl) | &lt;p class="shorttext synchronized"&gt;einvoice - OASIS UBL&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as OASIS UBL 2.1, the second syntax EN 16931 binds: write( ) makes an Invoice or a CreditNote of the model. |
+| [`zabapdoc_cl_adoc_einv_ubl`](./abap-einvoice/zabapdoc_cl_adoc_einv_ubl) | &lt;p class="shorttext synchronized"&gt;einvoice - OASIS UBL&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as OASIS UBL 2.1, the second syntax EN 16931 binds: write( ) makes an Invoice or a CreditNote of the model, read( ) the model of either. |
 | [`zabapdoc_cx_adoc_einv_error`](./abap-einvoice/zabapdoc_cx_adoc_einv_error) |  |
 
 ## abap-docx
 
-At `f2a6ba1` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105).
+At `c1decc0` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/c1decc02b323fcd4aa38780a7e1f3665ac2205ce).
 
 | Class | |
 | --- | --- |
-| [`zabapdoc_cl_adoc_docx`](./abap-docx/zabapdoc_cl_adoc_docx) | &lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template. |
+| [`zabapdoc_cl_adoc_docx`](./abap-docx/zabapdoc_cl_adoc_docx) | &lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template and fill_with_log( ) tells besides what was not replaced, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template. |
 | [`zabapdoc_cl_adoc_docx_context`](./abap-docx/zabapdoc_cl_adoc_docx_context) |  |
 | [`zabapdoc_cl_adoc_docx_demo`](./abap-docx/zabapdoc_cl_adoc_docx_demo) | &lt;p class="shorttext synchronized"&gt;docx - a sample: a delivery note&lt;/p&gt; The library tried without a file: template( ) builds a template with the classes themselves, data( ) gives made-up data for it, document( ) fills the one with the other. |
 | [`zabapdoc_cl_adoc_docx_doc`](./abap-docx/zabapdoc_cl_adoc_docx_doc) | &lt;p class="shorttext synchronized"&gt;docx - create a document&lt;/p&gt; A new document, built without a template: render( ) returns it as DOCX. |
@@ -72,7 +72,7 @@ At `f2a6ba1` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `6a03e9c` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/6a03e9c12d204f6ce3d0cf3aa9ea84d053c6bf97).
+At `19765eb` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/19765ebc03b6c4b24634eb99ac9008ffbda8e41c).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `6a03e9c` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `d5be9ad` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3).
+At `6cb4aa1` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a).
 
 | Class | |
 | --- | --- |

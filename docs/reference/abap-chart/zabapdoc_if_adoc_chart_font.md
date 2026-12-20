@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Interface of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_if_adoc_chart_font.intf.abap](https://github.com/abap-documents/abap-chart/blob/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3/src/zabapdoc_if_adoc_chart_font.intf.abap)
+Interface of [abap-chart](/abap-chart/) at `6cb4aa1` - source: [zabapdoc_if_adoc_chart_font.intf.abap](https://github.com/abap-documents/abap-chart/blob/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a/src/zabapdoc_if_adoc_chart_font.intf.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - text metrics&lt;/p&gt; The width and height of a text, which the chart classes need to place labels. zabapdoc_cl_adoc_chart_text implements it with the widths of Helvetica; a caller that has the metrics of the font its charts are shown in implements it and passes it to zabapdoc_cl_adoc_chart=&gt;svg( ).
 

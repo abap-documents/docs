@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_crypt.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_crypt.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `2da8e22` - source: [zabapdoc_cl_adoc_pdf_crypt.clas.abap](https://github.com/abap-documents/abap-pdf/blob/2da8e22a8ec6964c1a43de7bfcec461f817df61f/src/zabapdoc_cl_adoc_pdf_crypt.clas.abap)
 
 ## Methods
 
@@ -14,7 +14,7 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_cry
 | [`dict`](#dict) | The encryption dictionary |
 | [`encrypt`](#encrypt) | The bytes of a string or a stream of an object, encrypted: a random initialisation vector of 16 bytes, then the AES-128-CBC text |
 | [`encrypt_strings`](#encrypt-strings) | A dictionary or an array with its strings encrypted, as hex strings |
-| [`rc4`](#rc4) |  |
+| [`rc4`](#rc4) | RC4 of bytes with a key - encrypting and decrypting are the same |
 | [`aes_block`](#aes-block) | AES-128 of one block of 16 bytes |
 | [`aes_cbc`](#aes-cbc) | AES-128 in CBC mode with PKCS#5 padding |
 | [`literal_bytes`](#literal-bytes) | The bytes of a literal string as PDF writes it, without the brackets |
@@ -60,7 +60,7 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_cry
 
 ### rc4
 
-*Static method.*
+*Static method.* RC4 of bytes with a key - encrypting and decrypting are the same
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

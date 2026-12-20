@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105/src/zabapdoc_cl_adoc_docx.clas.abap)
+Class of [abap-docx](/abap-docx/) at `c1decc0` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/c1decc02b323fcd4aa38780a7e1f3665ac2205ce/src/zabapdoc_cl_adoc_docx.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
+&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template and fill_with_log( ) tells besides what was not replaced, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
 
 ## Methods
 
@@ -28,8 +28,6 @@ Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx.
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `xstring` |  | the filled document |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of WordprocessingML.
-
 ### fill_with_log
 
 *Static method.* Fills a template and tells what was not replaced.
@@ -39,8 +37,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of Wordproces
 | `!template TYPE xstring` | importing |  |  |  |
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_tpl` |  | document( ) is the filled document, missing( ) the placeholders that stay |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of WordprocessingML.
 
 ### create
 
@@ -57,9 +53,7 @@ Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of Wordproces
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `val` | importing | `xstring` |  | the DOCX |
-| `result` | returning | `REF TO zabapdoc_cl_adoc_docx_reader` |  | the reader: paragraphs( ), text( ) |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package, or it has no main document.
+| `result` | returning | `REF TO zabapdoc_cl_adoc_docx_reader` |  | the reader: paragraphs( ), text( ), tables( ), placeholders( ), properties( ) |
 
 ### set_properties
 
@@ -70,8 +64,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package, or it has no ma
 | `!docx TYPE xstring` | importing |  |  |  |
 | `!properties TYPE zabapdoc_cl_adoc_docx_reader=>ty_s_properties` | importing |  |  |  |
 | `result` | returning | `xstring` |  | the DOCX with the properties |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package.
 
 :::
 

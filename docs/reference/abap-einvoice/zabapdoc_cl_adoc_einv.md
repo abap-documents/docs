@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `9d30ea5` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9d30ea5479af1ed99db19cbc3c91aabb148b39f4/src/zabapdoc_cl_adoc_einv.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `564f4aa` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/564f4aa28a1003c94746974ddeed4055b3e7e3ab/src/zabapdoc_cl_adoc_einv.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - write, read and validate&lt;/p&gt; The facade of the e-invoice classes and the types of the model: the invoice of EN 16931 as ABAP data. Every field is named after what it is; its ABAP Doc names the business term (BT-n) or business group (BG-n) it holds, so that a rule and a mapping can be traced. AGENTS.md lists every business term with its field.
 
@@ -59,7 +59,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `9d30ea5` - source: [zabapdoc_cl_ad
 
 ### validate_invoice
 
-*Static method.* What is wrong with an invoice as data: the rules the profile asks for. An empty specification identifier (BT-24) is taken as the one of the profile, as write( ) writes it - and then, for XRECHNUNG, an empty business process (BT-23) as well. EN16931: the rules of EN 16931. XRECHNUNG: those and the rules of XRechnung; BR-CL-21 and BR-CL-23 are warnings, as the validator configuration of XRechnung grades them. BASIC and EXTENDED: the rules of EN 16931. MINIMUM and BASIC WL are no invoices in the sense of EN 16931, its rules are not checked. MINIMUM, BASIC WL and BASIC: a warning NOT-IN-PROFILE for each filled field the profile has no place for - write( ) leaves it out; the text names its XML path.
+*Static method.* What is wrong with an invoice as data: the rules the profile asks for. An empty specification identifier (BT-24) is taken as the one of the profile, as write( ) writes it - and then, for XRECHNUNG, an empty business process (BT-23) as well. EN 16931: the rules of EN 16931. XRECHNUNG: those and the rules of XRechnung; BR-CL-21 and BR-CL-23 are warnings, as the validator configuration of XRechnung grades them. BASIC and EXTENDED: the rules of EN 16931. MINIMUM and BASIC WL are no invoices in the sense of EN 16931, its rules are not checked. MINIMUM, BASIC WL and BASIC: a warning NOT-IN-PROFILE for each filled field the profile has no place for - write( ) leaves it out; the text names its XML path.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

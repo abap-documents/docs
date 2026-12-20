@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_font_ttf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_font_ttf.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `2da8e22` - source: [zabapdoc_cl_adoc_pdf_font_ttf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/2da8e22a8ec6964c1a43de7bfcec461f817df61f/src/zabapdoc_cl_adoc_pdf_font_ttf.clas.abap)
 
 Implements `zabapdoc_if_adoc_pdf_font`.
 
