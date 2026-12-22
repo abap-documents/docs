@@ -1,0 +1,7 @@
+# Order documents
+
+Pass an invoice to `zabapdoc_cl_adoc_business=>render`. The renderer recalculates totals and returns one structure. Use `invoice` for the calculated model, `pdf` for the summary, `xml` for the XRechnung output and `word` for the confirmation. The other fields hold HTML, SVG and ZPL strings. Render once, then store or deliver each file separately.
+
+[Try the same renderer in Studio](https://abap-documents.github.io/app-document-studio/projects.html). The demo uses sample addresses, account numbers and fixed tax settings. Reconcile amounts and validate the target invoice profile before sending anything.
+
+[Installation](../get-started/business) · [API](../reference/abap-business-documents/zabapdoc_cl_adoc_business) · [Repository](https://github.com/abap-documents/abap-business-documents)

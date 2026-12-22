@@ -1,0 +1,27 @@
+# Installation and data flow
+
+For one format, install just its library. For a multi-format order use the [release table](./releases) and the [interactive selector](https://abap-documents.github.io/#install).
+
+## Install in order
+
+1. Install abap-einvoice, abap-pdf, abap-docx, abap-html, abap-label and abap-chart with abapGit. Give each its own package and use the same release family throughout.
+2. Install [abap-business-documents](https://github.com/abap-documents/abap-business-documents). Call `zabapdoc_cl_adoc_business=>render` with the invoice structure. Start with `zabapdoc_cl_adoc_einv_demo=>invoice` for synthetic examples. The renderer recalculates line amounts and totals. It returns XML, a summary PDF, a Word confirmation, HTML, ZPL and an SVG chart. A summary PDF does not contain invoice XML.
+3. For an SAP source, optionally install [abap-sap-integration](https://github.com/abap-documents/abap-sap-integration). Supply authorized rows and a header. Convert price units and currencies upstream. Reject duplicate item numbers and reconcile tax totals with the source before rendering.
+4. For delivery, optionally install [abap-output](https://github.com/abap-documents/abap-output). Implement the destination in your environment. Keep durable request IDs, access checks and transaction control there. Queue state is in memory. An accepted job still needs delivery confirmation.
+5. For [apps](./apps) follow each README for abap2UI5 dependencies. Browser tools need no SAP installation.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Missing method or type | Match the dependency revisions and activate dependencies first. Do not mix 702 with main. |
+| Editor opens its example | Save and reopen the project. Allow session storage and stay on the same origin and tab. |
+| No automatic amount | Use a trusted text PDF with one labeled amount due. Compare the currency manually. |
+| Different print size | Verify millimeters and dots per millimeter. Print a sample and scan its codes before use. |
+| Unexpected tax | Check price basis, allowances, rounding and the source currency. The Studio example fixes tax at 19%. |
+
+## Verification
+
+[Integration tests](https://github.com/abap-documents/integration-tests) track combined syntax, package collisions and sample output. Compare timings on the same runner. Transpiled timings cannot predict SAP performance. No SAP activation, printer compatibility or formal invoice conformance is claimed.
+
+[Report an issue or discuss a use case](https://github.com/abap-documents/.github/discussions) with anonymized sample data and exact versions.

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `43a30f3` - source: [zabapdoc_cx_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/43a30f3342732d7ffa3daca19a400de9453dea1a/src/zabapdoc_cx_adoc_textblocks.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `62d9951` - source: [zabapdoc_cx_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/62d99514c47fa28e5496b92fef76688f8eb5f4b4/src/zabapdoc_cx_adoc_textblocks.clas.abap)
 
 Inherits from `cx_no_check`.
 
