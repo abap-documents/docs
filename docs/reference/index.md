@@ -114,7 +114,7 @@ At `e635606` of [abap-documents/abap-chart](https://github.com/abap-documents/ab
 
 ## abap-html
 
-At `f4c97b0` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/f4c97b0579137a8d8363ec6bec93580a8a43a1ac).
+At `2e10187` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/2e10187999674c974e8904814159e3a6d1c6a146).
 
 | Class | |
 | --- | --- |
@@ -122,12 +122,36 @@ At `f4c97b0` of [abap-documents/abap-html](https://github.com/abap-documents/aba
 
 ## abap-textblocks
 
-At `43a30f3` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/43a30f3342732d7ffa3daca19a400de9453dea1a).
+At `62d9951` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/62d99514c47fa28e5496b92fef76688f8eb5f4b4).
 
 | Class | |
 | --- | --- |
 | [`zabapdoc_cl_adoc_textblocks`](./abap-textblocks/zabapdoc_cl_adoc_textblocks) | Reusable paragraphs. |
 | [`zabapdoc_cx_adoc_textblocks`](./abap-textblocks/zabapdoc_cx_adoc_textblocks) |  |
+
+## abap-business-documents
+
+At `822fd75` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/822fd75a30163aa2b64e53be8d34e352f3d839fa).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_business`](./abap-business-documents/zabapdoc_cl_adoc_business) |  |
+
+## abap-sap-integration
+
+At `ab13b8c` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/ab13b8c254b63844e98ff7b7713509dae0db102a).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_sap`](./abap-sap-integration/zabapdoc_cl_adoc_sap) |  |
+
+## abap-output
+
+At `ddb305e` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/ddb305ee63d58e4ff12b997284d560fd06fbfcb4).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_output`](./abap-output/zabapdoc_cl_adoc_output) |  |
 
 :::
 

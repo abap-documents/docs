@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `43a30f3` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/43a30f3342732d7ffa3daca19a400de9453dea1a/src/zabapdoc_cl_adoc_textblocks.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `62d9951` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/62d99514c47fa28e5496b92fef76688f8eb5f4b4/src/zabapdoc_cl_adoc_textblocks.clas.abap)
 
 Reusable paragraphs. Templates are trusted, replacement values are data.
 
@@ -12,6 +12,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 | Method | |
 | --- | --- |
+| [`resolve`](#resolve) |  |
 | [`create`](#create) |  |
 | [`from_itf`](#from-itf) |  |
 | [`add`](#add) |  |
@@ -23,6 +24,18 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 | [`document_lines`](#document-lines) |  |
 | [`placeholders`](#placeholders) |  |
 | [`add_if`](#add-if) |  |
+
+### resolve
+
+*Static method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `versions` | importing | `ty_versions` |  |  |
+| `language` | importing | `string` |  |  |
+| `on_date` | importing | `d` |  |  |
+| `fallback` | importing | `string` | `` `EN` `` |  |
+| `result` | returning | `ty_version` |  |  |
 
 ### create
 

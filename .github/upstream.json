@@ -28,12 +28,27 @@
     {
       "name": "abap-html",
       "repository": "https://github.com/abap-documents/abap-html",
-      "commit": "f4c97b0579137a8d8363ec6bec93580a8a43a1ac"
+      "commit": "2e10187999674c974e8904814159e3a6d1c6a146"
     },
     {
       "name": "abap-textblocks",
       "repository": "https://github.com/abap-documents/abap-textblocks",
-      "commit": "43a30f3342732d7ffa3daca19a400de9453dea1a"
+      "commit": "62d99514c47fa28e5496b92fef76688f8eb5f4b4"
+    },
+    {
+      "name": "abap-business-documents",
+      "repository": "https://github.com/abap-documents/abap-business-documents",
+      "commit": "822fd75a30163aa2b64e53be8d34e352f3d839fa"
+    },
+    {
+      "name": "abap-sap-integration",
+      "repository": "https://github.com/abap-documents/abap-sap-integration",
+      "commit": "ab13b8c254b63844e98ff7b7713509dae0db102a"
+    },
+    {
+      "name": "abap-output",
+      "repository": "https://github.com/abap-documents/abap-output",
+      "commit": "ddb305ee63d58e4ff12b997284d560fd06fbfcb4"
     },
     {
       "name": "samples",

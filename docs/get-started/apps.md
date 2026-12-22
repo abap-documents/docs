@@ -13,6 +13,15 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 | [Text blocks](https://abap-documents.github.io/app-textblock-editor/) | Reuse paragraphs in PDF, Word and HTML. | [Install](https://github.com/abap-documents/app-textblock-editor) |
 | [HTML editor](https://abap-documents.github.io/app-html-editor/) | Preview a report or email body and export its source. | [Install](https://github.com/abap-documents/app-html-editor) |
 
+## Start with one order
+
+[Open an order project](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready).
+Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the HTML and text editors. Editor changes stay in that editor.
+
+The browser demo retains fixed sample dates, addresses and bank details. It assumes EUR and 19% VAT for all lines. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
+
+See [installation and data flow](./business) or [Schnellstart auf Deutsch](./de).
+
 ## Try a complete workflow
 
 1. Open Studio and edit a translation. Keep the same placeholders on both sides. Save a draft, submit it for review and approve the unchanged version.
@@ -23,9 +32,10 @@ Studio saves favorites, recent tools and explicitly saved versions in browser st
 
 ## Output checks
 
-- The [label grid](https://abap-documents.github.io/app-label-editor/tools.html) positions anchors. Match dimensions and resolution in the editor and paste the rows before checking SVG or downloading ZPL.
-- The [invoice comparison](https://abap-documents.github.io/app-einvoice-viewer/tools.html) uses the printed amount you type and the amount due read from the extracted XML. Review PDF includes all findings, even when the table is filtered.
+- The [label grid](https://abap-documents.github.io/app-label-editor/tools.html) supports Shift-drag, snap spacing and approximate overlap warnings. Insert `{SERIAL}` for numbered JSON batches. Choose Open in editor and Replace from grid before checking SVG or downloading ZPL.
+- The [invoice comparison](https://abap-documents.github.io/app-einvoice-viewer/tools.html) uses a labeled amount read from PDF text or the value you enter and the amount due read from the extracted XML. Review PDF includes all findings, even when the table is filtered.
 - Open a [Word business template](https://github.com/abap-documents/templates/tree/main/word) and supply one item per line. Each row contains material, description, quantity and EUR amount separated by semicolons. The example uses a sample address, date and document number.
+- [Workbook charts](https://abap-documents.github.io/app-chart-editor/tools.html) accept simple XLSX sheets with labels in A and values in B, without formulas or headers. Export a waterfall, horizontal chart or sparkline as SVG.
 - Chart trends accept YYYYMMDD, volume and rate separated by semicolons. Leave a missing measurement blank. Use PDF preview to inspect the vector output. Excel ABAP downloads code for the chart data. Run it with [abap2xlsx](https://github.com/abap2xlsx/abap2xlsx) installed separately.
 
 ## Compatibility

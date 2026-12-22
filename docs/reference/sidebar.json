@@ -328,5 +328,35 @@
         "link": "/reference/abap-textblocks/zabapdoc_cx_adoc_textblocks"
       }
     ]
+  },
+  {
+    "text": "abap-business-documents",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_business",
+        "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_business"
+      }
+    ]
+  },
+  {
+    "text": "abap-sap-integration",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_sap",
+        "link": "/reference/abap-sap-integration/zabapdoc_cl_adoc_sap"
+      }
+    ]
+  },
+  {
+    "text": "abap-output",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_output",
+        "link": "/reference/abap-output/zabapdoc_cl_adoc_output"
+      }
+    ]
   }
 ]
