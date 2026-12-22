@@ -21,10 +21,13 @@ Choose a tag in abapGit to keep the same source between systems. For a 7.02 inst
 | abap-einvoice | [v0.6.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.6.0-702) |
 | abap-html | [v0.3.0](https://github.com/abap-documents/abap-html/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-html/tree/v0.3.0-702) |
 | abap-textblocks | [v0.3.0](https://github.com/abap-documents/abap-textblocks/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.3.0-702) |
-| abap-business-documents | [v0.2.0](https://github.com/abap-documents/abap-business-documents/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.2.0-702) |
+| abap-branding | [v0.1.0](https://github.com/abap-documents/abap-branding/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-branding/tree/v0.1.0-702) |
+| abap-templates | [v0.1.0](https://github.com/abap-documents/abap-templates/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-templates/tree/v0.1.0-702) |
+| abap-document-checks | [v0.1.0](https://github.com/abap-documents/abap-document-checks/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0-702) |
+| abap-business-documents | [v0.3.0](https://github.com/abap-documents/abap-business-documents/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.3.0-702) |
 | abap-sap-integration | [v0.2.1](https://github.com/abap-documents/abap-sap-integration/releases/tag/v0.2.1) | [v0.2.1-702](https://github.com/abap-documents/abap-sap-integration/tree/v0.2.1-702) |
 | samples | [v0.2.0](https://github.com/abap-documents/samples/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/samples/tree/v0.2.0-702) |
-| abap-output | [v0.2.0](https://github.com/abap-documents/abap-output/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-output/tree/v0.2.0-702) |
+| abap-output | [v0.3.0](https://github.com/abap-documents/abap-output/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-output/tree/v0.3.0-702) |
 
 The [document apps](./apps) follow a separate release cycle and use the abap2UI5 framework.
 

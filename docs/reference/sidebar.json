@@ -358,5 +358,35 @@
         "link": "/reference/abap-output/zabapdoc_cl_adoc_output"
       }
     ]
+  },
+  {
+    "text": "abap-branding",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_brand",
+        "link": "/reference/abap-branding/zabapdoc_cl_adoc_brand"
+      }
+    ]
+  },
+  {
+    "text": "abap-templates",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_templates",
+        "link": "/reference/abap-templates/zabapdoc_cl_adoc_templates"
+      }
+    ]
+  },
+  {
+    "text": "abap-document-checks",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_checks",
+        "link": "/reference/abap-document-checks/zabapdoc_cl_adoc_checks"
+      }
+    ]
   }
 ]

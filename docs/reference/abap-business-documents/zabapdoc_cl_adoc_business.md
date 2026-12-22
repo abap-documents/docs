@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `ac79d40` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/ac79d40bce1af0c5b0f7dd63fc433e5e429f2629/src/zabapdoc_cl_adoc_business.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `f688768` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/f688768bd11477ca07a3d82f5c92974bed4bd2dc/src/zabapdoc_cl_adoc_business.clas.abap)
 
 ## Methods
 
@@ -12,6 +12,9 @@ Class of [abap-business-documents](/abap-business-documents/) at `ac79d40` - sou
 | --- | --- |
 | [`packing_slip`](#packing-slip) | Create a packing slip without prices, reusing the calculated invoice lines. |
 | [`print_set`](#print-set) | Assemble a printable bundle of summary and packing slip. |
+| [`from_invoice`](#from-invoice) |  |
+| [`compose`](#compose) |  |
+| [`verify`](#verify) |  |
 | [`render`](#render) |  |
 
 ### packing_slip
@@ -21,6 +24,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `ac79d40` - sou
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `invoice` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
+| `heading` | importing | `string` | `` `Packing slip` `` |  |
 | `result` | returning | `xstring` |  |  |
 
 ### print_set
@@ -33,6 +37,35 @@ Class of [abap-business-documents](/abap-business-documents/) at `ac79d40` - sou
 | `stamp` | importing | `string` | optional |  |
 | `result` | returning | `xstring` |  |  |
 
+### from_invoice
+
+*Static method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `invoice` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
+| `doc` | returning | `ty_document` |  |  |
+
+### compose
+
+*Static method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `doc` | importing | `ty_document` |  |  |
+| `base` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` | optional |  |
+| `brand` | importing | `zabapdoc_cl_adoc_brand=>ty_profile` | optional |  |
+| `files` | returning | `ty_set` |  |  |
+
+### verify
+
+*Static method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `files` | importing | `ty_set` |  |  |
+| `issues` | returning | `zabapdoc_cl_adoc_checks=>ty_issues` |  |  |
+
 ### render
 
 *Static method.*
@@ -40,6 +73,8 @@ Class of [abap-business-documents](/abap-business-documents/) at `ac79d40` - sou
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `invoice` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
+| `heading` | importing | `string` | optional |  |
+| `brand` | importing | `zabapdoc_cl_adoc_brand=>ty_profile` | optional |  |
 | `result` | returning | `ty_set` |  |  |
 
 :::

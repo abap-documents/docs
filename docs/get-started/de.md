@@ -5,7 +5,7 @@
 1. Öffne das [Document Studio](https://abap-documents.github.io/app-document-studio/projects.html) und nutze ausschließlich Testdaten. Ändere Käufer und Auftragsnummer.
 2. Trage jede Position in eine eigene Zeile ein, etwa `Pumpe;2;123.45`. Der Stückpreis ist netto in Euro. Bei 19 Prozent Umsatzsteuer ergibt diese Position 293,81 Euro brutto.
 3. Wähle eine Nachricht aus dem Katalog. Mit **Save revision** speicherst du den Stand im Browser. Über **Export JSON** kannst du ihn auf einen anderen Rechner übertragen.
-4. Wähle **Generate** und öffne die sechs Dateien. Das PDF ist eine Zusammenfassung. Die elektronische Rechnung liegt separat als XML vor. Adressen, Bankdaten und Datumsangaben sind Beispieldaten.
+4. Wähle **Invoice** und **Generate** und öffne die sechs Dateien. Das PDF ist eine Zusammenfassung. Die elektronische Rechnung liegt separat als XML vor. Adressen, Bankdaten und Datumsangaben sind Beispieldaten.
 5. Öffne einen Editor im selben Tab. Die Übergabe ist einmalig und eine Minute gültig. Mit „Return snapshot to Studio“ übernimmst du ausgewählte Editorfelder. Speichere danach eine Revision. Die Auftragsdaten bleiben unabhängig vom Editorstand.
 
 ## In ABAP einsteigen
@@ -36,3 +36,11 @@ Die [Integrationsanleitung](./business) beschreibt die Schnittstellen. Die autom
 ## Zur vorherigen Version zurückkehren
 
 Exportiere vor dem Wechsel das Projekt und notiere alle Tags. Stelle bei Problemen die zusammengehörigen Versionen wieder her. Gleiche offene Ausgabeaufträge vor einem erneuten Versand mit dem Empfänger ab.
+
+## Angebot, Lieferung und Rechnung
+
+1. Wähle im [Designstudio](https://abap-documents.github.io/app-branding-editor/) eine Farbpalette. Exportiere das Profil als JSON und lade es im Projekt unter **Designprofil laden**.
+2. Erfasse `Pumpe;2;123.45;19;C62` und `Montage;1.5;85;19;HUR` in getrennten Zeilen. Der Bruttobetrag beträgt 445,54 EUR. Rabatte sind negativ, Frachtkosten positiv. Für beide gilt der Steuersatz der ersten Position.
+3. Speichere das Angebot als Version. Wechsle zur Auftragsbestätigung. Lade das ZIP mit Etikett herunter. Der Lieferschein zeigt nur Mengen und Artikel. Für das XML wähle Rechnung oder Gutschrift.
+4. Importiere die Datei order.json aus dem ZIP, um weiterzuarbeiten. Vergleiche die Versionen und stelle einzelne Felder oder gespeicherte Editorstände wieder her.
+5. Die [deutschen Vorlagenpakete](https://github.com/abap-documents/templates/tree/main/packs) enthalten 25 Beispiele aus acht Bereichen. Für den lokalen Ausgabetest verwendet der [Vorschau-Worker](https://github.com/abap-documents/abap-output/blob/main/worker/preview.py) nur ein neues Verzeichnis. Er sendet keine E-Mail.

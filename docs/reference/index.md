@@ -131,7 +131,7 @@ At `b21214f` of [abap-documents/abap-textblocks](https://github.com/abap-documen
 
 ## abap-business-documents
 
-At `ac79d40` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/ac79d40bce1af0c5b0f7dd63fc433e5e429f2629).
+At `f688768` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/f688768bd11477ca07a3d82f5c92974bed4bd2dc).
 
 | Class | |
 | --- | --- |
@@ -147,11 +147,35 @@ At `e79a6e1` of [abap-documents/abap-sap-integration](https://github.com/abap-do
 
 ## abap-output
 
-At `0bfb698` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/0bfb698c35cba05f312fafd0267842dff8ab53ae).
+At `15b6fe0` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/15b6fe0edfad870b6554c29d6e5d271f55190985).
 
 | Class | |
 | --- | --- |
 | [`zabapdoc_cl_adoc_output`](./abap-output/zabapdoc_cl_adoc_output) |  |
+
+## abap-branding
+
+At `6175709` of [abap-documents/abap-branding](https://github.com/abap-documents/abap-branding/tree/617570973288b424a739604b3a5f65171efdbadb).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_brand`](./abap-branding/zabapdoc_cl_adoc_brand) |  |
+
+## abap-templates
+
+At `35ec146` of [abap-documents/abap-templates](https://github.com/abap-documents/abap-templates/tree/35ec1467134ffc57ee0d9d4c09a257cc3a3b38b4).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_templates`](./abap-templates/zabapdoc_cl_adoc_templates) |  |
+
+## abap-document-checks
+
+At `ced5481` of [abap-documents/abap-document-checks](https://github.com/abap-documents/abap-document-checks/tree/ced5481b46a9731a12dd48877d2369c6f252870b).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_checks`](./abap-document-checks/zabapdoc_cl_adoc_checks) |  |
 
 :::
 
