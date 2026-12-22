@@ -139,7 +139,7 @@ At `ac79d40` of [abap-documents/abap-business-documents](https://github.com/abap
 
 ## abap-sap-integration
 
-At `598282f` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/598282f93f587335e6d91f09426aa6d4d6212817).
+At `e79a6e1` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/e79a6e1162bcc385c2492f0539aed421a28e66bb).
 
 | Class | |
 | --- | --- |

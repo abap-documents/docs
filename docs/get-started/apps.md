@@ -16,7 +16,7 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 ## Start with one order
 
 [Open an order project](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready).
-Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the HTML and text editors. Editor changes stay in that editor.
+Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the HTML and text editors. Return a snapshot to keep selected editor fields with the order.
 
 The browser demo retains fixed sample dates, addresses and bank details. It assumes EUR and 19% VAT for all lines. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
 
@@ -43,3 +43,17 @@ Studio saves favorites, recent tools and explicitly saved versions in browser st
 Each app checks the source on `main` as Standard ABAP 7.50 and ABAP Cloud. A separate workflow generates and lints a copy for 7.02. On older systems use the app's `702` branch with compatible versions of abap2UI5, the controls and the libraries. For fixed installations, select the matching release and `-702` tag in abapGit. The app README lists the required repositories.
 
 Unit tests exercise transpiled ABAP. Chromium checks the browser examples. Browser storage, the layout grid and PDF comparison belong to the hosted tools. SAP activation, device output and formal invoice compliance require separate verification.
+
+## What an editor returns
+
+Open an editor from a Studio project. Run its preview or processing action to apply your edits. Choose **Return snapshot to Studio** in the same tab, inspect the saved fields and save a project revision. Export that revision to move it to another browser. Returning an editor snapshot leaves the commercial order unchanged.
+
+| Tool | What to keep | What to verify |
+| --- | --- | --- |
+| HTML and text | Source and placeholder values | Resolve nested dependencies for the chosen language and date. |
+| Word | Form data and line values | Retain the original template separately. |
+| Labels | Layout elements | Confirm dot density, overlap and scan quality on the actual device. |
+| Charts | Title and data rows | Keep the original workbook for repeat imports. |
+| Invoice | Review fields | Regenerate XML from the order. Recheck OCR candidates against the source before comparison. |
+
+The PDF form editor runs separately. Retain the original PDF and export the edited copy from that editor.
