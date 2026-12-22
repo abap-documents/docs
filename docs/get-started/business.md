@@ -18,7 +18,7 @@ For one format, install just its library. For a multi-format order use the [rele
 | Editor opens its example | Save and reopen the project. Allow session storage and stay on the same origin and tab. |
 | No automatic amount | Use a trusted text PDF with one labeled amount due. Compare the currency manually. |
 | Different print size | Verify millimeters and dots per millimeter. Print a sample and scan its codes before use. |
-| Unexpected tax | Check price basis, allowances, rounding and the source currency. The Studio example fixes tax at 19%. |
+| Unexpected tax | Check price basis, allowances, rounding and the source currency. The Studio starts at 19% and accepts a rate for each item. |
 
 ## Verification
 
