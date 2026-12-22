@@ -18,7 +18,7 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 [Open an order project](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready).
 Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the HTML and text editors. Return a snapshot to keep selected editor fields with the order.
 
-The browser demo retains fixed sample dates, addresses and bank details. It assumes EUR and 19% VAT for all lines. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
+The browser demo keeps fictional bank details and tax IDs. Edit the dates, currency and individual VAT rates in the project. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
 
 See [installation and data flow](./business) or [Schnellstart auf Deutsch](./de).
 
