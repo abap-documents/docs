@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `6cb4aa1` - source: [zabapdoc_cl_adoc_chart_legend.clas.abap](https://github.com/abap-documents/abap-chart/blob/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a/src/zabapdoc_cl_adoc_chart_legend.clas.abap)
+Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_legend.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_legend.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - legend&lt;/p&gt; The legend of a chart: an entry per series (per category of a pie), a swatch in its colour and its label, side by side and wrapped into rows by the width at hand, each row centred. A label too long for a row of its own is shortened with .... The entry of a line is a short line with the marker of its series; that of a scatter chart the marker alone.
 

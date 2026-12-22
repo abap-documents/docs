@@ -4,12 +4,12 @@ After reading this page you know where the form editor runs, how a form gets fro
 
 ## What it is
 
-The text that `get( )` of a [form class](./form-class) returns is not written by hand: a form is drawn in an editor, and the editor writes the class. The editor is an [abap2UI5](https://github.com/abap2UI5/abap2UI5) app of its own, [app-pdf-forms](https://github.com/abap2UI5-addons/app-pdf-forms) - not part of abap-pdf, and not needed to print.
+The text that `get( )` of a [form class](./form-class) returns is not written by hand: a form is drawn in an editor, and the editor writes the class. The editor is an [abap2UI5](https://github.com/abap2UI5/abap2UI5) app of its own, [app-pdf-form-editor](https://github.com/abap-documents/app-pdf-form-editor) - not part of abap-pdf, and not needed to print.
 
 It runs in two places:
 
-- **In the browser, without a system**: [try it](https://abap2ui5-addons.github.io/app-pdf-form-editor/?app_start=z2ui5_cl_pdf_editor).
-- **On your own system**: install app-pdf-forms next to abap-pdf. It names the classes of abap-pdf directly.
+- **In the browser, without a system**: [try it](https://abap-documents.github.io/app-pdf-form-editor/?app_start=z2ui5_cl_pdf_editor).
+- **On your own system**: install app-pdf-form-editor next to abap-pdf. It names the classes of abap-pdf directly.
 
 A form is drawn, the class is exported and pasted into the system. Since the text of a form is read and written the same on every release and runtime, a form designed in the browser prints the same on a system.
 

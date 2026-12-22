@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `c1decc0` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/c1decc02b323fcd4aa38780a7e1f3665ac2205ce/src/zabapdoc_cl_adoc_docx.clas.abap)
+Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template and fill_with_log( ) tells besides what was not replaced, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
 
@@ -13,6 +13,7 @@ Class of [abap-docx](/abap-docx/) at `c1decc0` - source: [zabapdoc_cl_adoc_docx.
 | Method | |
 | --- | --- |
 | [`fill`](#fill) | Fills a template: every placeholder {NAME} gets the value of the component NAME of the data - see zabapdoc_cl_adoc_docx_tpl. |
+| [`fill_strict`](#fill-strict) | Fills a template and refuses unresolved placeholders in the rendered content. |
 | [`fill_with_log`](#fill-with-log) | Fills a template and tells what was not replaced. |
 | [`create`](#create) | A new document without a template - see zabapdoc_cl_adoc_docx_doc. |
 | [`read`](#read) | Opens a document for reading - see zabapdoc_cl_adoc_docx_reader. |
@@ -27,6 +28,16 @@ Class of [abap-docx](/abap-docx/) at `c1decc0` - source: [zabapdoc_cl_adoc_docx.
 | `!template TYPE xstring` | importing |  |  |  |
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `xstring` |  | the filled document |
+
+### fill_strict
+
+*Static method.* Fills a template and refuses unresolved placeholders in the rendered content.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!template TYPE xstring` | importing |  |  |  |
+| `!data TYPE any` | importing |  |  |  |
+| `result` | returning | `xstring` |  |  |
 
 ### fill_with_log
 

@@ -4,15 +4,13 @@ This page lists what abap-chart does not do at the commit this site documents, s
 
 ## Chart types
 
-Bar, line, area, pie, donut and scatter charts are built. Not built:
+The [daily performance report](./index#daily-performance-report) supports one volume series and one rate series, two scales and proportional time intervals. In the generic chart configuration categories remain equally spaced.
 
-- **Bars and lines in one chart**, and a second value axis.
-- **A time axis**: a date is a category like any other text, one per row, at equal distances.
 - **Values on the marks**, reference lines (a target, an average) and notes.
 
 ## Data
 
-- **No missing values.** ABAP has no null: an initial value is a zero - a bar is not drawn, a line goes through zero.
+- **Generic charts.** In the dedicated trend report, use explicit gap flags. In the generic configuration, an initial value is a zero - a bar is not drawn, a line goes through zero.
 - **A pie or a donut draws only the first series**, and no negative value.
 - **The category is text**, written as a string template writes the component. A scatter chart turns it back into a number and raises for one that is no number.
 - **A scatter chart joins no points**: there is no line through them and no trend line.

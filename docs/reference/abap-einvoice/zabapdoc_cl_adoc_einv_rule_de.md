@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `564f4aa` - source: [zabapdoc_cl_adoc_einv_rule_de.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/564f4aa28a1003c94746974ddeed4055b3e7e3ab/src/zabapdoc_cl_adoc_einv_rule_de.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `b1ec742` - source: [zabapdoc_cl_adoc_einv_rule_de.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/b1ec7424f8645513ccf466810c497937ca870951/src/zabapdoc_cl_adoc_einv_rule_de.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - the rules of XRechnung&lt;/p&gt; The rules XRechnung 3.0 adds to EN 16931: BR-DE-*, the rules of Peppol it takes over (PEPPOL-EN16931-R*) and BR-DE-TMP-32. Checked on the model, as errors or as warnings as XRechnung grades them. One method per rule, named after it; code and texts are this repository's own. Rules that only the XML can break, and the rules of the extension and of the CVD of XRechnung, are not here - AGENTS.md lists them.
 

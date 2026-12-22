@@ -22,6 +22,7 @@ program.
    | abap-einvoice | `https://github.com/abap-documents/abap-einvoice` |
    | abap-docx | `https://github.com/abap-documents/abap-docx` |
    | abap-label | `https://github.com/abap-documents/abap-label` |
+   | abap-html | `https://github.com/abap-documents/abap-html` |
    | abap-chart | `https://github.com/abap-documents/abap-chart` |
 
 3. Choose the package of step 1 and the branch for your system: `main` on ABAP Cloud and on

@@ -63,3 +63,19 @@ To try the library on a system without data of your own, `zabapdoc_cl_adoc_chart
 ## How it is checked
 
 The unit tests of the library compare the SVG of every sample chart with an expected file; a workflow parses every one of them as XML, checks it against the elements and attributes abap-pdf reads, and renders it with one pinned renderer. Texts that leave the picture or overlap each other fail that run. The same workflow then places every sample chart on a PDF page with abap-pdf at a pinned commit, with abap-pdf at the commit this site pins too, and fails when abap-pdf raises or names a part of a chart it leaves out. This runs under the transpiler, not on an SAP system - see [How the libraries are tested](/get-started/testing). The library is installed with abapGit on its own, see [Installation](/get-started/); `main` and the branch `702` are described under [Releases](/get-started/releases).
+
+## Daily performance report
+
+Use the trend class for a fixed 800 × 380 SVG with one column series and one line. The left scale measures volume and the right scale measures rate. Pass at least two valid, strictly increasing dates. The x distance is proportional to the elapsed days. Use short axis titles.
+
+```abap
+DATA(lv_report) = zabapdoc_cl_adoc_chart_trend=>svg(
+    points = VALUE #( ( day = '20260101' volume = 1000 rate = 3 )
+                      ( day = '20260102' volume = 1100 rate = 4 )
+                      ( day = '20260105' volume = 850 rate_gap = abap_true )
+                      ( day = '20260106' volume_gap = abap_true rate = 0 ) )
+    title = `Daily shipments and returns`
+    left_title = `Shipments` right_title = `Returns (%)` ).
+```
+
+A missing rate interrupts the line. A missing volume suppresses that column. An explicit zero remains a measurement.

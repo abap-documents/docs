@@ -8,6 +8,19 @@ Every library comes in two branches, and you pull the one that fits your system.
 | Standard ABAP from release 7.50 on | `main` |
 | Standard ABAP from 7.02 to 7.40 | `702` |
 
+## Install a fixed revision
+
+Choose a tag in abapGit to keep the same source between systems. For a 7.02 installation use the matching tag in the right column. Check the changelog of each library before you upgrade. A release records source and automated test results. SAP verification is tracked in the [compatibility matrix](./testing#sap-compatibility-matrix).
+
+| Library | Main source | Downport |
+| --- | --- | --- |
+| abap-pdf | [v0.9.0](https://github.com/abap-documents/abap-pdf/releases/tag/v0.9.0) | [v0.9.0-702](https://github.com/abap-documents/abap-pdf/tree/v0.9.0-702) |
+| abap-docx | [v0.5.0](https://github.com/abap-documents/abap-docx/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-docx/tree/v0.5.0-702) |
+| abap-label | [v0.5.0](https://github.com/abap-documents/abap-label/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-label/tree/v0.5.0-702) |
+| abap-chart | [v0.5.0](https://github.com/abap-documents/abap-chart/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-chart/tree/v0.5.0-702) |
+| abap-einvoice | [v0.5.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.5.0-702) |
+| abap-html | [v0.1.0](https://github.com/abap-documents/abap-html/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-html/tree/v0.1.0-702) |
+
 ## What differs between them
 
 Nothing in function: the branch `702` is the source of `main` in the syntax of release 7.02.

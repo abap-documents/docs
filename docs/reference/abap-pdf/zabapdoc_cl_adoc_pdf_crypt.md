@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `2da8e22` - source: [zabapdoc_cl_adoc_pdf_crypt.clas.abap](https://github.com/abap-documents/abap-pdf/blob/2da8e22a8ec6964c1a43de7bfcec461f817df61f/src/zabapdoc_cl_adoc_pdf_crypt.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf_crypt.clas.abap](https://github.com/abap-documents/abap-pdf/blob/e4b918752381bdd4ea283829914822ae45dd4fc0/src/zabapdoc_cl_adoc_pdf_crypt.clas.abap)
 
 ## Methods
 

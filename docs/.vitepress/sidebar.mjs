@@ -13,6 +13,7 @@ export const sidebar = [
       { text: 'Installation', link: '/get-started/' },
       { text: 'Releases', link: '/get-started/releases' },
       { text: 'How the libraries are tested', link: '/get-started/testing' },
+      { text: 'HTML reports', link: '/abap-html/' },
       { text: 'License', link: '/get-started/license' },
     ],
   },

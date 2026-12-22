@@ -72,3 +72,14 @@ The class is [`zabapdoc_cl_adoc_label`](/reference/abap-label/zabapdoc_cl_adoc_l
 ## What is checked
 
 The unit tests of the library compare the exact output: the program for the printer and the SVG. They run under the abaplint transpiler, not on an SAP system and not on a printer ([Testing](/get-started/testing)). A green run proves that the output is what the tests expect - not that a printer prints the label exactly as the preview shows it.
+
+## Shipping label by print head
+
+```abap
+DATA(lo_shipping) = zabapdoc_cl_adoc_label_demo=>shipping(
+    resolution = 12 recipient = `Example AG`
+    address = `Sample Road 2, 20095 Hamburg` sscc = `34012345000000002` ).
+DATA(lv_program) = lo_shipping->render( ).
+```
+
+Choose 8, 12 or 24 dots per millimeter for the 203, 300 or 600 dpi examples. Compare the output with the [ZPL and SVG files](https://github.com/abap-documents/templates/tree/main/shipping). The example uses a 100 × 150 mm label. Check the physical barcode size on the intended printer.

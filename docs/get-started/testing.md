@@ -40,7 +40,7 @@ Every pull request and every push to `main` of a library runs:
 | Library | Checked with | In a workflow |
 | --- | --- | --- |
 | abap-pdf | veraPDF (inside Mustang) for PDF/A-3b; Mustang for a Factur-X file as a whole - the PDF/A part, the XMP of the invoice, the XML against its schema and the rules of its profile | `pdf_validate` |
-| abap-einvoice | The KoSIT validator with the configuration of XRechnung (the schemas of CII D16B and UBL 2.1, the Schematron of EN 16931 and of XRechnung) and Mustang. The public test instances are also validated by the library and by the KoSIT validator, and the number of instances with the same verdict may not fall. A sample invoice of every profile, attached to a PDF/A-3b by abap-pdf, validated by Mustang | `einvoice_validate`, `zugferd_pdf` |
+| abap-einvoice | The KoSIT validator with the configuration of XRechnung (the schemas of CII D16B and UBL 2.1, the Schematron of EN 16931 and of XRechnung) and Mustang. The public test instances are also validated by the library and by the KoSIT validator, and both the number and the percentage of matching verdicts must meet the recorded baseline. A sample invoice of every profile, attached to a PDF/A-3b by abap-pdf, validated by Mustang | `einvoice_validate`, `zugferd_pdf` |
 | abap-docx | Every part of a document against the schemas of ECMA-376, the text read back with python-docx, and every document converted to PDF by LibreOffice | `docx_validate` |
 | abap-label | The SVG of every preview parsed as XML and drawn by one renderer at a pinned version. The code for the printer is not sent to a printer | `label_preview` |
 | abap-chart | The SVG of every chart parsed as XML, checked against the subset of SVG that abap-pdf reads, and drawn by one renderer with one pinned font - a text cut off or two texts on each other fail. Every chart also placed in a PDF by abap-pdf, which may leave nothing of it out | `chart_render` |
@@ -119,4 +119,11 @@ ASSERT lv_zpl CS `^XA` AND lv_zpl CS `^XZ`.
 ```abap
 DATA(lv_svg) = zabapdoc_cl_adoc_chart_demo=>chart( zabapdoc_cl_adoc_chart=>type-donut ).
 ASSERT lv_svg CS `<svg`.
+```
+
+#### HTML
+
+```abap
+DATA(lv_body) = zabapdoc_cl_adoc_html=>report( `A & B` ).
+ASSERT lv_body CS `A &amp; B`.
 ```

@@ -288,6 +288,10 @@
         "link": "/reference/abap-chart/zabapdoc_cl_adoc_chart_text"
       },
       {
+        "text": "zabapdoc_cl_adoc_chart_trend",
+        "link": "/reference/abap-chart/zabapdoc_cl_adoc_chart_trend"
+      },
+      {
         "text": "zabapdoc_cx_adoc_chart_error",
         "link": "/reference/abap-chart/zabapdoc_cx_adoc_chart_error"
       },
@@ -298,6 +302,16 @@
       {
         "text": "zabapdoc_if_adoc_chart_font",
         "link": "/reference/abap-chart/zabapdoc_if_adoc_chart_font"
+      }
+    ]
+  },
+  {
+    "text": "abap-html",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_html",
+        "link": "/reference/abap-html/zabapdoc_cl_adoc_html"
       }
     ]
   }

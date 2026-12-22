@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `2da8e22` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/2da8e22a8ec6964c1a43de7bfcec461f817df61f).
+At `e4b9187` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/e4b918752381bdd4ea283829914822ae45dd4fc0).
 
 | Class | |
 | --- | --- |
@@ -41,7 +41,7 @@ At `2da8e22` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `564f4aa` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/564f4aa28a1003c94746974ddeed4055b3e7e3ab).
+At `b1ec742` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/b1ec7424f8645513ccf466810c497937ca870951).
 
 | Class | |
 | --- | --- |
@@ -57,7 +57,7 @@ At `564f4aa` of [abap-documents/abap-einvoice](https://github.com/abap-documents
 
 ## abap-docx
 
-At `c1decc0` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/c1decc02b323fcd4aa38780a7e1f3665ac2205ce).
+At `3aae39b` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff).
 
 | Class | |
 | --- | --- |
@@ -72,7 +72,7 @@ At `c1decc0` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `19765eb` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/19765ebc03b6c4b24634eb99ac9008ffbda8e41c).
+At `d714137` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/d714137f1e27e22dac378ecf352c50c429d4284b).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `19765eb` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `6cb4aa1` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/6cb4aa10e87b096d5c9a6a219682ed8b21044e4a).
+At `e635606` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/e635606e3e493f63810d200a80b1438b027c3655).
 
 | Class | |
 | --- | --- |
@@ -107,9 +107,18 @@ At `6cb4aa1` of [abap-documents/abap-chart](https://github.com/abap-documents/ab
 | [`zabapdoc_cl_adoc_chart_scale`](./abap-chart/zabapdoc_cl_adoc_chart_scale) | &lt;p class="shorttext synchronized"&gt;chart - scales&lt;/p&gt; How a value becomes a position. |
 | [`zabapdoc_cl_adoc_chart_svg`](./abap-chart/zabapdoc_cl_adoc_chart_svg) | &lt;p class="shorttext synchronized"&gt;chart - SVG writer&lt;/p&gt; Writes what is drawn as an SVG file - only the elements and attributes zabapdoc_cl_adoc_pdf_svg of abap-pdf reads, so that a chart can be placed in a PDF as it is (AGENTS.md, "The SVG subset"). |
 | [`zabapdoc_cl_adoc_chart_text`](./abap-chart/zabapdoc_cl_adoc_chart_text) | &lt;p class="shorttext synchronized"&gt;chart - text widths&lt;/p&gt; The width of a text in Helvetica - the font abap-pdf draws an SVG text in, and close to Arial and the other sans-serif fonts a browser takes for it. |
+| [`zabapdoc_cl_adoc_chart_trend`](./abap-chart/zabapdoc_cl_adoc_chart_trend) | A date series with independently scaled columns and line. |
 | [`zabapdoc_cx_adoc_chart_error`](./abap-chart/zabapdoc_cx_adoc_chart_error) |  |
 | [`zabapdoc_if_adoc_chart_draw`](./abap-chart/zabapdoc_if_adoc_chart_draw) | &lt;p class="shorttext synchronized"&gt;chart - drawing interface&lt;/p&gt; What a chart draws with: lines, rectangles, paths and texts. |
 | [`zabapdoc_if_adoc_chart_font`](./abap-chart/zabapdoc_if_adoc_chart_font) | &lt;p class="shorttext synchronized"&gt;chart - text metrics&lt;/p&gt; The width and height of a text, which the chart classes need to place labels. |
+
+## abap-html
+
+At `f4c97b0` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/f4c97b0579137a8d8363ec6bec93580a8a43a1ac).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_html`](./abap-html/zabapdoc_cl_adoc_html) |  |
 
 :::
 
