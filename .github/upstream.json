@@ -43,7 +43,7 @@
     {
       "name": "abap-sap-integration",
       "repository": "https://github.com/abap-documents/abap-sap-integration",
-      "commit": "598282f93f587335e6d91f09426aa6d4d6212817"
+      "commit": "e79a6e1162bcc385c2492f0539aed421a28e66bb"
     },
     {
       "name": "abap-output",
@@ -53,7 +53,7 @@
     {
       "name": "samples",
       "repository": "https://github.com/abap-documents/samples",
-      "commit": "82abdb1ae667ceb2e6df7bff4d8277554e875ceb"
+      "commit": "a50d6459d07cf23a1edf13a25d621d6236b320f2"
     }
   ],
   "tools": [

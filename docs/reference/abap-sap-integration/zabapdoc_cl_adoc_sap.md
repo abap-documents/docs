@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-sap-integration](/abap-sap-integration/) at `598282f` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/598282f93f587335e6d91f09426aa6d4d6212817/src/zabapdoc_cl_adoc_sap.clas.abap)
+Class of [abap-sap-integration](/abap-sap-integration/) at `e79a6e1` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/e79a6e1162bcc385c2492f0539aed421a28e66bb/src/zabapdoc_cl_adoc_sap.clas.abap)
 
 ## Methods
 

@@ -21,3 +21,18 @@ Die [Integrationsanleitung](./business) beschreibt die Schnittstellen. Die autom
 - Lade einen der [30 Musterbriefe](https://github.com/abap-documents/templates/tree/v0.3.0/letters) und vergleiche ihn mit der ausgefüllten PDF. Nutze für den Versand ohne Preisangaben den Lieferschein aus `packing_slip`.
 - Für eine gemeinsame Freigabe betreibst du den [Teamdienst](https://github.com/abap-documents/app-document-studio/tree/main/team) hinter der eigenen Anmeldung. Die öffentliche Demo speichert keine serverseitigen Teamprojekte.
 - Teste die Ausgabe zuerst mit einem lokalen Archiv. Nach einem Verbindungsabbruch prüfst du den Zustellstatus vor einem erneuten Versand. Echte SAP-Aktivierung und Druckfreigabe sind offen.
+
+## Welche Funktion gehört wohin?
+
+| Aufgabe | Einstieg | Grenze des Beispiels |
+| --- | --- | --- |
+| Word-Brief erstellen | [Word-Editor](https://abap-documents.github.io/app-docx-template-editor/) und Platzhalteranalyse | Bewahre die ursprüngliche DOCX-Datei separat auf. |
+| PDF zusammenstellen | [PDF-Bibliothek](../abap-pdf/) und `assemble` | Prüfe Formulare, Signaturen und Barrierefreiheit separat. |
+| Texte wiederverwenden | [Textbausteine](https://abap-documents.github.io/app-textblock-editor/) | Prüfe Sprache, Gültigkeit und Freigabe der eingebundenen Texte. |
+| Rechnungen prüfen | [Positionsvergleich](https://abap-documents.github.io/app-einvoice-viewer/tools.html) | Prüfe erkannte Mengen und Beträge mit dem Original. |
+| Etiketten drucken | [Raster und Serien](https://abap-documents.github.io/app-label-editor/tools.html) | Ein digitaler Scan ersetzt den Test am Drucker nicht. |
+| Diagramme aus Excel übernehmen | [Diagrammwerkzeuge](https://abap-documents.github.io/app-chart-editor/tools.html) | Installiere für den ABAP-Import [abap2xlsx](https://github.com/abap2xlsx/abap2xlsx) separat. |
+
+## Zur vorherigen Version zurückkehren
+
+Exportiere vor dem Wechsel das Projekt und notiere alle Tags. Stelle bei Problemen die zusammengehörigen Versionen wieder her. Gleiche offene Ausgabeaufträge vor einem erneuten Versand mit dem Empfänger ab.
