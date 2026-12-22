@@ -5,7 +5,7 @@ check the files the libraries write. None of the checks runs on an SAP system.
 
 ## What runs on every change
 
-Every pull request and every push to `main` of a library runs:
+The table describes the library checks. Individual workflows vary. HTML and text blocks use syntax and unit tests without separate file validators. The optional SO10 adapter needs a Standard ABAP system. See [Document apps](./apps) for browser checks.
 
 | Check | What it is |
 | --- | --- |

@@ -31,6 +31,11 @@
       "commit": "f4c97b0579137a8d8363ec6bec93580a8a43a1ac"
     },
     {
+      "name": "abap-textblocks",
+      "repository": "https://github.com/abap-documents/abap-textblocks",
+      "commit": "43a30f3342732d7ffa3daca19a400de9453dea1a"
+    },
+    {
       "name": "samples",
       "repository": "https://github.com/abap-documents/samples",
       "commit": "82abdb1ae667ceb2e6df7bff4d8277554e875ceb"

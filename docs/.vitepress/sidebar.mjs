@@ -14,6 +14,8 @@ export const sidebar = [
       { text: 'Releases', link: '/get-started/releases' },
       { text: 'How the libraries are tested', link: '/get-started/testing' },
       { text: 'HTML reports', link: '/abap-html/' },
+      { text: 'Reusable text blocks', link: '/abap-textblocks/' },
+      { text: 'Document apps', link: '/get-started/apps' },
       { text: 'License', link: '/get-started/license' },
     ],
   },
