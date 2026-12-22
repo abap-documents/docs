@@ -206,7 +206,7 @@ Every check is made when an element is added, so `render( )` and `preview( )` do
 
 ## The program
 
-`render( )` returns the label as a program for the printer, one command per line. For the example above:
+`render( )` returns the label as a program for the printer, one line per frame command or field. For the example above:
 
 ```text
 ^XA

@@ -30,7 +30,7 @@ DATA(lv_zpl) = lo_label->render( ).
 DATA(lv_svg) = lo_label->preview( ).
 ```
 
-`render( )` returns the program as a string, one command per line. The 60 millimeters are 480 dots at 8 dots per millimeter (`^PW480`), and every field starts at its top left corner in dots (`^FO32,32` is 4 mm from the left and from the top):
+`render( )` returns the program as a string, one line per frame command or field. The 60 millimeters are 480 dots at 8 dots per millimeter (`^PW480`), and every field starts at its top left corner in dots (`^FO32,32` is 4 mm from the left and from the top):
 
 ```text
 ^XA
