@@ -4,7 +4,7 @@ For one format, install just its library. For a multi-format order use the [rele
 
 ## Install in order
 
-1. Install abap-einvoice, abap-pdf, abap-docx, abap-html, abap-label and abap-chart with abapGit. Give each its own package and use the same release family throughout.
+1. Install abap-einvoice, abap-pdf, abap-docx, abap-html, abap-label, abap-chart, abap-branding, abap-templates and abap-document-checks with abapGit. Give each its own package and use the same release family throughout.
 2. Install [abap-business-documents](https://github.com/abap-documents/abap-business-documents). Call `zabapdoc_cl_adoc_business=>render` with the invoice structure. Start with `zabapdoc_cl_adoc_einv_demo=>invoice` for synthetic examples. The renderer recalculates line amounts and totals. It returns XML, a summary PDF, a Word confirmation, HTML, ZPL and an SVG chart. A summary PDF does not contain invoice XML.
 3. For an SAP source, optionally install [abap-sap-integration](https://github.com/abap-documents/abap-sap-integration). Supply authorized rows and a header. Convert price units and currencies upstream. Reject duplicate item numbers and reconcile tax totals with the source before rendering.
 4. For delivery, optionally install [abap-output](https://github.com/abap-documents/abap-output). Implement the destination in your environment. Keep durable request IDs, access checks and transaction control there. Queue state is in memory. An accepted job still needs delivery confirmation.
@@ -33,3 +33,29 @@ Keep a project export and the previous tag set together. Install the [matched re
 Studio can keep selected editor fields alongside project revisions. Use **Return snapshot to Studio**, save the revision and reopen it in the same browser. File uploads stay in their editor. Regenerate invoice XML from the order. For shared review deploy the [optional team service](https://github.com/abap-documents/app-document-studio/tree/main/team) behind authenticated HTTPS. A second user approves a specific revision.
 
 For delivery, the [optional worker](https://github.com/abap-documents/abap-output/tree/main/worker) persists requests in SQLite. Configure destinations and access before starting it. Resolve ambiguous delivery outcomes with the receiver before retrying.
+
+## From a quotation to a delivery preview
+
+Choose **Quotation** in [Studio](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready). Enter two pumps at 123.45 and 1.5 hours of service at 85. At 19 percent VAT, the order totals 445.54 EUR. Apply a JSON profile from [Brand studio](https://abap-documents.github.io/app-branding-editor/). Save a revision before changing the document type.
+
+1. Select Order confirmation and generate the commercial summary. Save a separate revision for each business event.
+2. Select Delivery note to generate a PDF with quantities and no prices. Use the order ZIP for the ZPL label.
+3. Select Invoice for all six outputs. Compare the total, check the exported XML in an independent validator and inspect the ZIP. Keep the synthetic bank data out of production.
+4. Save the ZIP and use [the local preview worker](https://github.com/abap-documents/abap-output/blob/main/worker/preview.py) with a new folder. It creates an unsent message, local archive and event log. Never open untrusted attachments.
+
+The project ZIP includes example.abap, order.json, checks.json, the selected correspondence template and available outputs. Load order.json to edit the project. Removed snapshot fields and changed order lines appear in the revision comparison. Restore a field to try an earlier value.
+
+## Compose a document in ABAP
+
+Use the invoice adapter for existing applications. Keep the source as the base to preserve additional billing fields.
+
+```abap
+DATA(base) = zabapdoc_cl_adoc_einv_demo=>invoice( ).
+DATA(doc) = zabapdoc_cl_adoc_business=>from_invoice( base ).
+doc-kind = 'INVOICE'.
+DATA(files) = zabapdoc_cl_adoc_business=>compose(
+  doc = doc base = base brand = zabapdoc_cl_adoc_brand=>theme( `Modern` ) ).
+DATA(issues) = zabapdoc_cl_adoc_business=>verify( files ).
+```
+
+Use the [template catalog](https://github.com/abap-documents/abap-templates) to resolve approved plain text for the company, date and language. The [checks library](https://github.com/abap-documents/abap-document-checks) compares normalized values. Extract those values independently when testing another document. The check on the example above reads back invoice XML.
