@@ -4,12 +4,13 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `d714137` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/d714137f1e27e22dac378ecf352c50c429d4284b/src/zabapdoc_cl_adoc_label.clas.abap)
+Class of [abap-label](/abap-label/) at `f355c4e` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/f355c4ee0caf8cbbd2a8b5ec199685f95cb184a5/src/zabapdoc_cl_adoc_label.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`mobile_text`](#mobile-text) | Emit an upright text-only mobile label at eight dots per millimetre. |
 | [`create`](#create) | A new label without elements. |
 | [`template`](#template) | A new template: a label whose texts and barcode data may hold placeholders {name}, filled by zabapdoc_cl_adoc_label_tmpl=&gt;fill( ). |
 | [`dots`](#dots) | A length in dots of the printer, rounded half away from zero |
@@ -27,6 +28,14 @@ Class of [abap-label](/abap-label/) at `d714137` - source: [zabapdoc_cl_adoc_lab
 | [`is_template`](#is-template) | Whether this is a template, made by template( ) |
 | [`get`](#get) | The model of the label |
 | [`render`](#render) | The label in the printer language: a line for each command of the frame and for each field |
+
+### mobile_text
+
+*Instance method.* Emit an upright text-only mobile label at eight dots per millimetre.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `string` |  |  |
 
 ### create
 

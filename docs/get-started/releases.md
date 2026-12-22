@@ -14,16 +14,16 @@ Choose a tag in abapGit to keep the same source between systems. For a 7.02 inst
 
 | Library | Main source | Downport |
 | --- | --- | --- |
-| abap-pdf | [v0.9.0](https://github.com/abap-documents/abap-pdf/releases/tag/v0.9.0) | [v0.9.0-702](https://github.com/abap-documents/abap-pdf/tree/v0.9.0-702) |
-| abap-docx | [v0.5.0](https://github.com/abap-documents/abap-docx/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-docx/tree/v0.5.0-702) |
-| abap-label | [v0.5.0](https://github.com/abap-documents/abap-label/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-label/tree/v0.5.0-702) |
-| abap-chart | [v0.5.0](https://github.com/abap-documents/abap-chart/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-chart/tree/v0.5.0-702) |
-| abap-einvoice | [v0.5.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.5.0-702) |
-| abap-html | [v0.2.0](https://github.com/abap-documents/abap-html/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-html/tree/v0.2.0-702) |
-| abap-textblocks | [v0.2.0](https://github.com/abap-documents/abap-textblocks/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.2.0-702) |
-| abap-business-documents | [v0.1.0](https://github.com/abap-documents/abap-business-documents/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.1.0-702) |
-| abap-sap-integration | [v0.1.0](https://github.com/abap-documents/abap-sap-integration/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-sap-integration/tree/v0.1.0-702) |
-| abap-output | [v0.1.0](https://github.com/abap-documents/abap-output/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-output/tree/v0.1.0-702) |
+| abap-pdf | [v0.10.0](https://github.com/abap-documents/abap-pdf/releases/tag/v0.10.0) | [v0.10.0-702](https://github.com/abap-documents/abap-pdf/tree/v0.10.0-702) |
+| abap-docx | [v0.6.0](https://github.com/abap-documents/abap-docx/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-docx/tree/v0.6.0-702) |
+| abap-label | [v0.6.0](https://github.com/abap-documents/abap-label/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-label/tree/v0.6.0-702) |
+| abap-chart | [v0.6.0](https://github.com/abap-documents/abap-chart/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-chart/tree/v0.6.0-702) |
+| abap-einvoice | [v0.6.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.6.0-702) |
+| abap-html | [v0.3.0](https://github.com/abap-documents/abap-html/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-html/tree/v0.3.0-702) |
+| abap-textblocks | [v0.3.0](https://github.com/abap-documents/abap-textblocks/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.3.0-702) |
+| abap-business-documents | [v0.2.0](https://github.com/abap-documents/abap-business-documents/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.2.0-702) |
+| abap-sap-integration | [v0.2.0](https://github.com/abap-documents/abap-sap-integration/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-sap-integration/tree/v0.2.0-702) |
+| abap-output | [v0.2.0](https://github.com/abap-documents/abap-output/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/abap-output/tree/v0.2.0-702) |
 
 The [document apps](./apps) follow a separate release cycle and use the abap2UI5 framework.
 

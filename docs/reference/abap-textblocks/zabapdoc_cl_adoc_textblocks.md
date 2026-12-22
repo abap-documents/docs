@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `62d9951` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/62d99514c47fa28e5496b92fef76688f8eb5f4b4/src/zabapdoc_cl_adoc_textblocks.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `b21214f` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/b21214f7f1883cb5d566e731c11920d4d45cf47f/src/zabapdoc_cl_adoc_textblocks.clas.abap)
 
 Reusable paragraphs. Templates are trusted, replacement values are data.
 
@@ -12,6 +12,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 | Method | |
 | --- | --- |
+| [`expand_collection`](#expand-collection) | Resolve include rows with format IN. |
 | [`resolve`](#resolve) |  |
 | [`create`](#create) |  |
 | [`from_itf`](#from-itf) |  |
@@ -24,6 +25,19 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 | [`document_lines`](#document-lines) |  |
 | [`placeholders`](#placeholders) |  |
 | [`add_if`](#add-if) |  |
+
+### expand_collection
+
+*Static method.* Resolve include rows with format IN. Nested content inherits the requested locale.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `blocks` | importing | `ty_collection` |  |  |
+| `root` | importing | `string` |  |  |
+| `language` | importing | `string` |  |  |
+| `on_date` | importing | `d` |  |  |
+| `fallback` | importing | `string` | `` `EN` `` |  |
+| `result` | returning | `ty_expansion` |  |  |
 
 ### resolve
 

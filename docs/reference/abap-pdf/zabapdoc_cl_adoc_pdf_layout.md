@@ -4,12 +4,13 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/e4b918752381bdd4ea283829914822ae45dd4fc0/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`grouped`](#grouped) | Render one table per section with an optional, externally computed subtotal row. |
 | [`constructor`](#constructor) |  |
 | [`set_margins`](#set-margins) | The margins of the pages that follow, in the unit of the document |
 | [`set_font`](#set-font) | The font of the content that follows |
@@ -40,6 +41,16 @@ Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf_lay
 | [`wrap_markup`](#wrap-markup) | The lines a text with markup breaks into at a width; every line is a text with markup of its own, for markup_line( ) |
 | [`markup_line`](#markup-line) | One line of a text with markup on a page, in the current font and size |
 | [`wrap`](#wrap) | The lines a text breaks into at a width, in the current font. |
+
+### grouped
+
+*Instance method.* Render one table per section with an optional, externally computed subtotal row.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `columns` | importing | `ty_t_column` |  |  |
+| `groups` | importing | `ty_groups` |  |  |
+| `result` | returning | `REF TO zabapdoc_cl_adoc_pdf_layout` |  |  |
 
 ### constructor
 
