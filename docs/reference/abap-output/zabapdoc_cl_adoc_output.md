@@ -4,15 +4,47 @@
 
 ::: v-pre
 
-Class of [abap-output](/abap-output/) at `ddb305e` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/ddb305ee63d58e4ff12b997284d560fd06fbfcb4/src/zabapdoc_cl_adoc_output.clas.abap)
+Class of [abap-output](/abap-output/) at `0bfb698` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/0bfb698c35cba05f312fafd0267842dff8ab53ae/src/zabapdoc_cl_adoc_output.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`mail_batch`](#mail-batch) |  |
+| [`restore`](#restore) |  |
+| [`confirm`](#confirm) |  |
 | [`enqueue`](#enqueue) |  |
 | [`dispatch`](#dispatch) |  |
 | [`history`](#history) |  |
+
+### mail_batch
+
+*Instance method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `request` | importing | `ty_request` |  |  |
+| `recipients` | importing | `ty_recipients` |  |  |
+| `accepted` | returning | `abap_bool` |  |  |
+
+### restore
+
+*Instance method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `snapshot` | importing | `ty_jobs` |  |  |
+| `accepted` | returning | `abap_bool` |  |  |
+
+### confirm
+
+*Instance method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `id` | importing | `string` |  |  |
+| `receipt` | importing | `string` |  |  |
+| `accepted` | returning | `abap_bool` |  |  |
 
 ### enqueue
 

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_bar.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_bar.clas.abap)
+Class of [abap-chart](/abap-chart/) at `f2be38f` - source: [zabapdoc_cl_adoc_chart_bar.clas.abap](https://github.com/abap-documents/abap-chart/blob/f2be38f3dbfa272d12b7e981d9615c5869e45aaa/src/zabapdoc_cl_adoc_chart_bar.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - bar chart&lt;/p&gt; Bars: a band per category and a bar per series in it, from the line at zero up for a positive value and down for a negative one - or, stacked, one bar per category with the series on top of each other: the positive values up from zero, the negative ones down from it. With horizontal set, the categories stand one below the other on the left and the bars grow to the right (and left). Called by zabapdoc_cl_adoc_chart=&gt;draw( ) for the type bar.
 

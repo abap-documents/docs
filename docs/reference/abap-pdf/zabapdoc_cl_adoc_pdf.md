@@ -4,12 +4,13 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/e4b918752381bdd4ea283829914822ae45dd4fc0/src/zabapdoc_cl_adoc_pdf.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`assemble`](#assemble) | Assemble visual pages in the indicated order, reusing repeated pages per source. |
 | [`create`](#create) | A new, empty document |
 | [`add_page`](#add-page) | A new page at the end of the document. |
 | [`page`](#page) | A page by its number, the first one is 1 |
@@ -33,6 +34,16 @@ Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf.cla
 | [`set_info`](#set-info) | The information dictionary of the file - an empty value leaves an entry as it was; PDF/UA needs the title |
 | [`scale`](#scale) | Points per unit of the document: 1 for pt, 2.835 for mm |
 | [`render`](#render) | The file. |
+
+### assemble
+
+*Static method.* Assemble visual pages in the indicated order, reusing repeated pages per source. The selection is one-based. Empty requests all pages. No interactive objects are copied.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `sources` | importing | `ty_sources` |  |  |
+| `stamp` | importing | `string` | optional |  |
+| `result` | returning | `xstring` |  |  |
 
 ### create
 

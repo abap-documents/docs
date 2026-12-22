@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_demo.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx_demo.clas.abap)
+Class of [abap-docx](/abap-docx/) at `0a147f9` - source: [zabapdoc_cl_adoc_docx_demo.clas.abap](https://github.com/abap-documents/abap-docx/blob/0a147f95bb7c4468ca35c6973e1c6a4fc3d31950/src/zabapdoc_cl_adoc_docx_demo.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - a sample: a delivery note&lt;/p&gt; The library tried without a file: template( ) builds a template with the classes themselves, data( ) gives made-up data for it, document( ) fills the one with the other. Save the bytes of either as a .docx and open them in Word or LibreOffice. DATA(lv_template) = zabapdoc_cl_adoc_docx_demo=&gt;template( ). DATA(lv_docx) = zabapdoc_cl_adoc_docx_demo=&gt;document( ).
 

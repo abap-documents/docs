@@ -25,3 +25,11 @@ For one format, install just its library. For a multi-format order use the [rele
 [Integration tests](https://github.com/abap-documents/integration-tests) track combined syntax, package collisions and sample output. Compare timings on the same runner. Transpiled timings cannot predict SAP performance. No SAP activation, printer compatibility or formal invoice conformance is claimed.
 
 [Report an issue or discuss a use case](https://github.com/abap-documents/.github/discussions) with anonymized sample data and exact versions.
+
+## Upgrade a project
+
+Keep a project export and the previous tag set together. Install the [matched revisions](./releases) in dependency order. Existing render calls still work. Pass the normalized invoice to `packing_slip` for a price-free PDF or the render result to `print_set` for both pages. Compare totals, quantities, units and page text against your saved fixture before switching destinations. To roll back, restore the previous tags together and reconcile any pending delivery IDs before replay.
+
+Studio can keep selected editor fields alongside project revisions. Use **Return snapshot to Studio**, save the revision and reopen it in the same browser. File uploads stay in their editor. Regenerate invoice XML from the order. For shared review deploy the [optional team service](https://github.com/abap-documents/app-document-studio/tree/main/team) behind authenticated HTTPS. A second user approves a specific revision.
+
+For delivery, the [optional worker](https://github.com/abap-documents/abap-output/tree/main/worker) persists requests in SQLite. Configure destinations and access before starting it. Resolve ambiguous delivery outcomes with the receiver before retrying.

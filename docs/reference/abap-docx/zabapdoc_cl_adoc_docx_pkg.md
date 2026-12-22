@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx_pkg.clas.abap)
+Class of [abap-docx](/abap-docx/) at `0a147f9` - source: [zabapdoc_cl_adoc_docx_pkg.clas.abap](https://github.com/abap-documents/abap-docx/blob/0a147f95bb7c4468ca35c6973e1c6a4fc3d31950/src/zabapdoc_cl_adoc_docx_pkg.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - the package: ZIP, parts, relationships&lt;/p&gt; A package of the Open Packaging Conventions (ECMA-376 Part 2): the ZIP, the parts in it, their content types and their relationships. It knows nothing about Word - a library for another Office format can take it. A part is named as in the ZIP, without a leading slash (word/document.xml); names are compared without regard to case, as the conventions compare them. The relationships of the package itself are those of the part with the empty name. The XML of [Content_Types].xml and of a relationships part is changed where a change needs it and kept as it came in everywhere else; a part that was not changed goes into render( ) byte for byte as load( ) found it. The class also holds the small scanner of XML tags the DOCX classes share: xml_tags( ) finds the tags of a text with their offsets, so that a caller changes a document where it has to and leaves the rest untouched.
 
@@ -12,6 +12,7 @@ Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_
 
 | Method | |
 | --- | --- |
+| [`prune_media`](#prune-media) | Opt in after filling. |
 | [`load`](#load) | Opens a package. |
 | [`parts`](#parts) | The parts of the package in the order of the ZIP, [Content_Types].xml not among them. |
 | [`has`](#has) | True when the package has the part. |
@@ -29,6 +30,14 @@ Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_
 | [`xml_nodes`](#xml-nodes) | The tags of an XML text with their place in the tree: for every tag the index of its counterpart (match) and of the element it stands in (parent). |
 | [`xml_prefix`](#xml-prefix) | The prefix the root element binds to a namespace, with its colon. |
 | [`xml_attr`](#xml-attr) | The value of an attribute of a tag, its references resolved. |
+
+### prune_media
+
+*Instance method.* Opt in after filling. Keep images reached from any package or part relationship.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `string_table` |  |  |
 
 ### load
 

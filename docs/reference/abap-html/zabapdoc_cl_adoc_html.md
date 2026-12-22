@@ -4,12 +4,14 @@
 
 ::: v-pre
 
-Class of [abap-html](/abap-html/) at `2e10187` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/2e10187999674c974e8904814159e3a6d1c6a146/src/zabapdoc_cl_adoc_html.clas.abap)
+Class of [abap-html](/abap-html/) at `663a327` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/663a327b21f555124bf38478764d2662568485fa/src/zabapdoc_cl_adoc_html.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`text_lines`](#text-lines) | Add resolved plain text or one paragraph per line. |
+| [`chart`](#chart) | Embed a generated SVG as base64 for browser reports. |
 | [`report`](#report) | A self-contained fragment for a report or the HTML body of an email. |
 | [`create`](#create) |  |
 | [`heading`](#heading) |  |
@@ -18,6 +20,25 @@ Class of [abap-html](/abap-html/) at `2e10187` - source: [zabapdoc_cl_adoc_html.
 | [`button`](#button) |  |
 | [`image`](#image) |  |
 | [`render`](#render) |  |
+
+### text_lines
+
+*Instance method.* Add resolved plain text or one paragraph per line.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | importing | `string` |  |  |
+| `result` | returning | `REF TO zabapdoc_cl_adoc_html` |  |  |
+
+### chart
+
+*Instance method.* Embed a generated SVG as base64 for browser reports. Use CID images for email.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `alt` | importing | `string` |  |  |
+| `base64` | importing | `string` |  |  |
+| `result` | returning | `REF TO zabapdoc_cl_adoc_html` |  |  |
 
 ### report
 

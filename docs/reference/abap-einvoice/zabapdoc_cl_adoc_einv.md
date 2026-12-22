@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `b1ec742` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/b1ec7424f8645513ccf466810c497937ca870951/src/zabapdoc_cl_adoc_einv.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `2882975` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/288297592800784e25571c2d1a8ca217858141eb/src/zabapdoc_cl_adoc_einv.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - write, read and validate&lt;/p&gt; The facade of the e-invoice classes and the types of the model: the invoice of EN 16931 as ABAP data. Every field is named after what it is; its ABAP Doc names the business term (BT-n) or business group (BG-n) it holds, so that a rule and a mapping can be traced. AGENTS.md lists every business term with its field.
 
@@ -12,11 +12,23 @@ Class of [abap-einvoice](/abap-einvoice/) at `b1ec742` - source: [zabapdoc_cl_ad
 
 | Method | |
 | --- | --- |
+| [`compare`](#compare) | Compare two invoices by business line ID. |
 | [`write`](#write) | The invoice as XML |
 | [`calculate`](#calculate) | The amounts of an invoice from its quantities, prices, allowances and charges: the line net amounts (BT-131), the VAT breakdown (BG-23) and the document totals (BT-106 to BT-110, BT-112, BT-115). |
 | [`read`](#read) | The invoice of an XML document; the syntax is told by the root element: CrossIndustryInvoice is CII, Invoice or CreditNote is UBL |
 | [`validate`](#validate) | What is wrong with an e-invoice: the XML is read (CII or UBL), then the rules the profile asks for are checked - see validate_invoice( ). |
 | [`validate_invoice`](#validate-invoice) | What is wrong with an invoice as data: the rules the profile asks for. |
+
+### compare
+
+*Static method.* Compare two invoices by business line ID. Local checks, not profile rule identifiers.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `expected` | importing | `ty_s_invoice` |  |  |
+| `actual` | importing | `ty_s_invoice` |  |  |
+| `language` | importing | `string` | `` `EN` `` |  |
+| `result` | returning | `ty_t_finding` |  |  |
 
 ### write
 
