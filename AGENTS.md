@@ -121,11 +121,9 @@ Where a task left a choice open, this is what was taken.
   (`@abaplint/transpiler-cli` and `@abaplint/runtime` 2.14.41). A newer abaplint refuses a
   line of abap-pdf at its pin (`zabapdoc_cl_adoc_pdf_xdp`, a comparison of `abs( )` with the
   literal `'0.01'`), and the transpiler runs abaplint's syntax check on all it transpiles.
-- **The daily update of the pins changes the pins and the reference, never a page**
-  (`scripts/update-pins.mjs`, `update-pins.yml`): what a library changed has to be read and the
-  pages corrected by whoever reviews the pull request, which lists the moved libraries with a
-  link that compares the commits. The pull request is opened with the workflow's token, so the
-  check workflow does not start on it by itself; the reviewer runs `npm run check`.
+- The daily pin update regenerates the reference and sample index. It runs the checks and
+  prepares a review branch. Open the comparison link in the run summary to review the
+  upstream changes, correct prose and submit the pull request.
 - **The samples are not in the reference**: they are examples, not a library to call. Their
   classes are still known to `check:examples` and `check:api-names`.
 - **The samples page is generated from the README of samples**, section "The samples": per

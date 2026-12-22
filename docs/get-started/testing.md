@@ -58,3 +58,65 @@ Every example on this site that is a whole class or a method body is linted by a
 against the libraries at the commits this site describes: it parses, and every class, method,
 parameter and type it names exists. The pictures of results are made by running the example
 under the transpiler.
+
+## SAP compatibility matrix
+
+These cells track direct system evidence. A blank test history says nothing about whether an installation will succeed. Record the library, exact commit and SAP_BASIS support package with each result. A result for one library applies only to that library.
+
+| Target | Branch | Import and activation | ABAP Unit | File opened | Runtime and memory |
+| --- | --- | --- | --- | --- | --- |
+| ABAP Cloud | main | Unverified | Unverified | Unverified | Unverified |
+| S/4HANA 2023 | main | Unverified | Unverified | Unverified | Unverified |
+| S/4HANA 2020 | main | Unverified | Unverified | Unverified | Unverified |
+| Standard 7.50 | main | Unverified | Unverified | Unverified | Unverified |
+| Standard 7.02 | 702 | Unverified | Unverified | Unverified | Unverified |
+
+### Run an installation test
+
+1. Install one library in an empty test package. Record the revision and any activation messages before making changes.
+2. Run ABAP Unit for the package. Record tests run, skipped and failed.
+3. Run the matching method body below in a local test class. The examples use 7.50 syntax. On 7.02 use the installed test classes from the generated branch.
+4. Save the returned file through the application's normal download path. Check a representative file in an independent viewer and record the viewer version.
+5. Repeat with a second session and a background run where available. Record elapsed time, memory, output size and any differences. Use the same input for each comparison.
+
+#### PDF
+
+```abap
+DATA(lo_note) = NEW zabapdoc_cl_adoc_pdf_demo( ).
+lo_note->vbeln = `80004711`.
+DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_note ).
+ASSERT xstrlen( lv_pdf ) > 0.
+```
+
+#### Word
+
+```abap
+DATA(lv_docx) = zabapdoc_cl_adoc_docx_demo=>document( ).
+ASSERT xstrlen( lv_docx ) > 0.
+```
+
+Check page breaks, the last item and the footer in Word for Windows, Word for Mac and LibreOffice. Record a separate result for each version, including any document repair prompt.
+
+#### E-invoice
+
+```abap
+DATA(lv_xml) = zabapdoc_cl_adoc_einv=>write(
+    invoice = zabapdoc_cl_adoc_einv_demo=>invoice( )
+    profile = zabapdoc_cl_adoc_einv=>profiles-xrechnung ).
+ASSERT xstrlen( lv_xml ) > 0.
+```
+
+#### Label
+
+```abap
+DATA(lo_label) = zabapdoc_cl_adoc_label_demo=>label( ).
+DATA(lv_zpl) = lo_label->render( ).
+ASSERT lv_zpl CS `^XA` AND lv_zpl CS `^XZ`.
+```
+
+#### Chart
+
+```abap
+DATA(lv_svg) = zabapdoc_cl_adoc_chart_demo=>chart( zabapdoc_cl_adoc_chart=>type-donut ).
+ASSERT lv_svg CS `<svg`.
+```
