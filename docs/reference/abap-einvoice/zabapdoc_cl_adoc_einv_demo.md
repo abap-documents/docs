@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `b1ec742` - source: [zabapdoc_cl_adoc_einv_demo.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/b1ec7424f8645513ccf466810c497937ca870951/src/zabapdoc_cl_adoc_einv_demo.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `8d5f955` - source: [zabapdoc_cl_adoc_einv_demo.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/8d5f9558a381cf601a88dcc8733a0f4a401def79/src/zabapdoc_cl_adoc_einv_demo.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - a sample invoice&lt;/p&gt; A sample invoice to try the classes with - see invoice( )
 

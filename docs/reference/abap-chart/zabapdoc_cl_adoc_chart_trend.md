@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_trend.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_trend.clas.abap)
+Class of [abap-chart](/abap-chart/) at `3531e52` - source: [zabapdoc_cl_adoc_chart_trend.clas.abap](https://github.com/abap-documents/abap-chart/blob/3531e529f6742a1d894c6ad9f6565269aecc8028/src/zabapdoc_cl_adoc_chart_trend.clas.abap)
 
 A date series with independently scaled columns and line.
 

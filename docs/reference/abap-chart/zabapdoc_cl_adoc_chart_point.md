@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_point.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_point.clas.abap)
+Class of [abap-chart](/abap-chart/) at `3531e52` - source: [zabapdoc_cl_adoc_chart_point.clas.abap](https://github.com/abap-documents/abap-chart/blob/3531e529f6742a1d894c6ad9f6565269aecc8028/src/zabapdoc_cl_adoc_chart_point.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - scatter chart&lt;/p&gt; Points by two values: the category component is a number too - the position along the bottom (x) - and each series gives a point per row at its value (y). Two value axes, neither forced to include zero; the markers differ by series as in a line chart, so that the series stay apart in greyscale. Called by zabapdoc_cl_adoc_chart=&gt;draw( ) for the type scatter.
 

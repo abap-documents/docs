@@ -41,7 +41,7 @@ At `e4b9187` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `b1ec742` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/b1ec7424f8645513ccf466810c497937ca870951).
+At `8d5f955` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/8d5f9558a381cf601a88dcc8733a0f4a401def79).
 
 | Class | |
 | --- | --- |
@@ -57,7 +57,7 @@ At `b1ec742` of [abap-documents/abap-einvoice](https://github.com/abap-documents
 
 ## abap-docx
 
-At `3aae39b` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff).
+At `6813948` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/6813948e2051dcefb9c0873291912280f9da9371).
 
 | Class | |
 | --- | --- |
@@ -72,7 +72,7 @@ At `3aae39b` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `d714137` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/d714137f1e27e22dac378ecf352c50c429d4284b).
+At `a22376e` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/a22376e385583a120bd48c4e82f8418d00efd640).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `d714137` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `e635606` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/e635606e3e493f63810d200a80b1438b027c3655).
+At `3531e52` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/3531e529f6742a1d894c6ad9f6565269aecc8028).
 
 | Class | |
 | --- | --- |
