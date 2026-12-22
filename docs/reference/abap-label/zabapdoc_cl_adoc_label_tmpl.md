@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_label_tmpl.clas.abap](https://github.com/abap-documents/abap-label/blob/6a03e9c12d204f6ce3d0cf3aa9ea84d053c6bf97/src/zabapdoc_cl_adoc_label_tmpl.clas.abap)
+Class of [abap-label](/abap-label/) at `d714137` - source: [zabapdoc_cl_adoc_label_tmpl.clas.abap](https://github.com/abap-documents/abap-label/blob/d714137f1e27e22dac378ecf352c50c429d4284b/src/zabapdoc_cl_adoc_label_tmpl.clas.abap)
 
 ## Methods
 
@@ -17,7 +17,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### fill
 
-*Static method.* The template filled with values. Raises for a placeholder without a value, for a brace that opens no placeholder and for data a barcode cannot hold
+*Static method.* The template filled with values. Raises for a placeholder without a value, for a brace that opens or closes no placeholder and for data a barcode cannot hold
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

@@ -4,15 +4,16 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105/src/zabapdoc_cl_adoc_docx.clas.abap)
+Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
+&lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template and fill_with_log( ) tells besides what was not replaced, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
 
 ## Methods
 
 | Method | |
 | --- | --- |
 | [`fill`](#fill) | Fills a template: every placeholder {NAME} gets the value of the component NAME of the data - see zabapdoc_cl_adoc_docx_tpl. |
+| [`fill_strict`](#fill-strict) | Fills a template and refuses unresolved placeholders in the rendered content. |
 | [`fill_with_log`](#fill-with-log) | Fills a template and tells what was not replaced. |
 | [`create`](#create) | A new document without a template - see zabapdoc_cl_adoc_docx_doc. |
 | [`read`](#read) | Opens a document for reading - see zabapdoc_cl_adoc_docx_reader. |
@@ -28,7 +29,15 @@ Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx.
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `xstring` |  | the filled document |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of WordprocessingML.
+### fill_strict
+
+*Static method.* Fills a template and refuses unresolved placeholders in the rendered content.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `!template TYPE xstring` | importing |  |  |  |
+| `!data TYPE any` | importing |  |  |  |
+| `result` | returning | `xstring` |  |  |
 
 ### fill_with_log
 
@@ -39,8 +48,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of Wordproces
 | `!template TYPE xstring` | importing |  |  |  |
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_tpl` |  | document( ) is the filled document, missing( ) the placeholders that stay |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of WordprocessingML.
 
 ### create
 
@@ -57,9 +64,7 @@ Raises `zabapdoc_cx_adoc_docx_error` - the template is no document of Wordproces
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `val` | importing | `xstring` |  | the DOCX |
-| `result` | returning | `REF TO zabapdoc_cl_adoc_docx_reader` |  | the reader: paragraphs( ), text( ) |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package, or it has no main document.
+| `result` | returning | `REF TO zabapdoc_cl_adoc_docx_reader` |  | the reader: paragraphs( ), text( ), tables( ), placeholders( ), properties( ) |
 
 ### set_properties
 
@@ -70,8 +75,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package, or it has no ma
 | `!docx TYPE xstring` | importing |  |  |  |
 | `!properties TYPE zabapdoc_cl_adoc_docx_reader=>ty_s_properties` | importing |  |  |  |
 | `result` | returning | `xstring` |  | the DOCX with the properties |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no package.
 
 :::
 

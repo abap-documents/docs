@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/e4b918752381bdd4ea283829914822ae45dd4fc0/src/zabapdoc_cl_adoc_pdf.clas.abap)
 
 ## Methods
 
@@ -30,7 +30,7 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf.cla
 | [`attach_invoice`](#attach-invoice) | An e-invoice: the document becomes PDF/A-3b with the invoice XML (CII) attached, and the metadata say what it is - ZUGFeRD 2 / Factur-X 1.0. |
 | [`import_page`](#import-page) | A page of an existing PDF file - a letterhead - to be drawn with zabapdoc_cl_adoc_pdf_page=&gt;place or =&gt;background, on as many pages as needed; the file holds it once |
 | [`set_password`](#set-password) | Encrypt the file (AES-128): a password to open it - empty for none - and one for the owner, who is not bound by the permissions |
-| [`set_info`](#set-info) |  |
+| [`set_info`](#set-info) | The information dictionary of the file - an empty value leaves an entry as it was; PDF/UA needs the title |
 | [`scale`](#scale) | Points per unit of the document: 1 for pt, 2.835 for mm |
 | [`render`](#render) | The file. |
 
@@ -238,7 +238,7 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf.cla
 
 ### set_info
 
-*Instance method.*
+*Instance method.* The information dictionary of the file - an empty value leaves an entry as it was; PDF/UA needs the title
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

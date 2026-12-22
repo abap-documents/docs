@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `9d30ea5` - source: [zabapdoc_cl_adoc_einv_ubl.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/9d30ea5479af1ed99db19cbc3c91aabb148b39f4/src/zabapdoc_cl_adoc_einv_ubl.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `b1ec742` - source: [zabapdoc_cl_adoc_einv_ubl.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/b1ec7424f8645513ccf466810c497937ca870951/src/zabapdoc_cl_adoc_einv_ubl.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;einvoice - OASIS UBL&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as OASIS UBL 2.1, the second syntax EN 16931 binds: write( ) makes an Invoice or a CreditNote of the model.
+&lt;p class="shorttext synchronized"&gt;einvoice - OASIS UBL&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as OASIS UBL 2.1, the second syntax EN 16931 binds: write( ) makes an Invoice or a CreditNote of the model, read( ) the model of either.
 
 ## Methods
 

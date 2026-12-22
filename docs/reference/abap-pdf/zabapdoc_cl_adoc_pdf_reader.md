@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/f759d2a5da5d991dc06522f063ae2de7c6318c90/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `e4b9187` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/e4b918752381bdd4ea283829914822ae45dd4fc0/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
 
 ## Methods
 
@@ -139,8 +139,6 @@ Class of [abap-pdf](/abap-pdf/) at `f759d2a` - source: [zabapdoc_cl_adoc_pdf_rea
 | --- | --- | --- | --- | --- |
 | `content` | importing | `xstring` |  | the bytes of the PDF file |
 | `result` | returning | `ty_t_attachment` |  |  |
-
-Raises `zabapdoc_cx_adoc_pdf_error`.
 
 :::
 

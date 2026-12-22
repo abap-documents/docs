@@ -1,9 +1,6 @@
 name: update-pins
 
-# Once a day: moves the pins of .github/upstream.json to the newest commit of
-# each library's main, regenerates the reference and opens (or updates) one
-# pull request when something changed. The pages are not changed - whoever
-# reviews the pull request reads what moved and corrects them.
+# Prepare a review branch. Organization policy disables bot-created pull requests.
 
 on:
   schedule:
@@ -24,7 +21,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,13 +33,24 @@ jobs:
       - run: node scripts/update-pins.mjs "$RUNNER_TEMP/pins.md"
       - run: npm run deps
       - run: npm run generate:reference
-      - uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-        with:
-          branch: update-pins
-          delete-branch: true
-          commit-message: Move the pins to the newest commit of each library
-          title: Move the pins to the newest commit of each library
-          body-path: ${{ runner.temp }}/pins.md
-          add-paths: |
-            .github/upstream.json
-            docs/reference/**
+      - run: npm run generate:samples
+      - run: npm run check
+      - name: Prepare review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git add .github/upstream.json docs/reference docs/samples/index.md
+          if git diff --cached --quiet; then
+            echo "All pins are current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="pins/$(git write-tree)"
+          if ! git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh library pins, reference and sample links"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          cat "$RUNNER_TEMP/pins.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Review and open pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"

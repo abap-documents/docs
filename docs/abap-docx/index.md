@@ -151,3 +151,15 @@ abap-docx is installed with abapGit like every library of the family - see [Inst
 The unit tests run under a transpiler to JavaScript, not on an SAP system - see [Testing](/get-started/testing).
 Every document the unit tests write is also checked in a workflow of the library: validated against the XML schemas of ECMA-376, read back with python-docx, and converted to PDF by LibreOffice.
 A green run proves that the file is valid for those schemas and holds the text it should - not how it looks on a page.
+
+## Check an order before sending it
+
+Download a [Word template](https://github.com/abap-documents/templates/tree/main/word). In Word, edit the heading and introductory text. Keep the two markers around the repeating item row. Save a copy as DOCX.
+
+```abap
+DATA(lv_document) = zabapdoc_cl_adoc_docx=>fill_strict(
+    template = zabapdoc_cl_adoc_docx_demo=>template( )
+    data = zabapdoc_cl_adoc_docx_demo=>data( ) ).
+```
+
+This example uses the built-in delivery note. For a downloaded template use its matching structure from the template README. An unresolved placeholder raises an exception. Use `fill_with_log( )` and inspect `missing( )` for a list. Test both a single item and a long table, with and without a note. Open the output and check the header, totals and final page.

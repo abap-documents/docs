@@ -132,3 +132,31 @@ Buttons are left out without a note - they are for a screen.
 ## How it was checked
 
 The unit tests hold templates written after what the form builder writes. Outside them the library converted published templates - SAP's samples of the Forms Service by Adobe, a form of the abapGit test repositories and a table over several pages - and compared the result rendered by poppler with the print of Adobe Document Services in that documentation: the same places, without the symbols of the icon font. None of those templates is in the library. Look at every converted form before you use it, and print it with your data.
+
+## Move a production form in stages
+
+Start with a frozen set of fictional inputs. Save a reference PDF and the input values for an empty order, one item, a full page, a page plus one row and a long order. Include long names, non-ASCII text, zero values and a missing optional address. Record page size, fonts, language and printer settings.
+
+### Adobe Forms
+
+1. Export the XDP and keep a copy of the interface and context. Run the conversion above and retain the notes for that exact layout.
+2. For each binding, compare its source field, format and repetition scope with the target data structure. Check renamed context nodes and nested items individually.
+3. Move script calculations into the data provider. Map visibility and breaks explicitly. Verify each affected field with a case where it appears and one where it disappears.
+4. Check font coverage, measured widths and every following page against the original. Rebuild flowing tables with the [table API](./tables) when fixed positions would overlap.
+
+### Smart Forms
+
+Rebuild the form from its interface and windows. There is no direct Smart Forms importer. Preserve the existing data selection in a separate adapter so both renderers can use the same test data.
+
+| Source | Target | Verification |
+| --- | --- | --- |
+| Main window | [Flowing text and tables](./tables) | Last row before a break and first row after it |
+| Secondary windows | [Headers and footers](./headers-footers) | First, following and final pages |
+| Text modules and styles | [Paragraphs and fonts](./texts) | Line breaks, language and currency formatting |
+| Conditions and program lines | Typed data provider and explicit conditions | Empty, zero and negative values |
+| Graphics and barcodes | [Images](./images-fonts) and [codes](./barcodes) | Size in millimeters and decoded value |
+| Output configuration | Calling application | Destination, number of copies and archive path |
+
+### Switch over
+
+Compare page count, extracted text, totals and barcode contents before comparing rasterized pages at the same resolution. Review every material difference with the form owner. During a pilot keep the old renderer selectable and send only one output to the recipient. Revert the selection if totals, page breaks, scans or routing differ from the approved result.

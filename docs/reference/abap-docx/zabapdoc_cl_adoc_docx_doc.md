@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_doc.clas.abap](https://github.com/abap-documents/abap-docx/blob/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105/src/zabapdoc_cl_adoc_docx_doc.clas.abap)
+Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_doc.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx_doc.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - create a document&lt;/p&gt; A new document, built without a template: render( ) returns it as DOCX. The document has the page size A4 with margins of 2.5 cm, and the styles Normal, Title, heading 1 to heading 3, List Paragraph and the table style Table Grid - all defined in the document itself, with the font Arial, for which every system that shows a document has a substitute. No font is embedded. The styles are known by their ids (cs_style); a document made here can be the template of fill( ): its text may hold placeholders. A text may carry the markup the forms of abap-pdf write: &amp;lt;b&amp;gt;, &amp;lt;i&amp;gt; and &amp;lt;u&amp;gt; with their ends for bold, italic and underlined, nested as needed, and &amp;lt;br&amp;gt; or &amp;lt;br/&amp;gt; for a line break - so does a line feed. Any other &amp;lt; is text. table( ) writes an internal table of flat rows, one column per component, its values in the user's format by their type - a date, a time and a number as fill( ) shows them with the formats date, time and number. A number is aligned right, any other value left. Widths are millimetres. list( ) writes a bulleted or a numbered list; every numbered list starts at 1. The definitions of the lists go into the numbering part, which the document has only when it has a list. image( ) puts a PNG or a JPEG into a paragraph of its own, in the size given in millimetres; without a size the image has its size in pixels at 96 dpi, with one of the two the other keeps the proportion. header( ) and footer( ) set the text of every page's header and footer; {PAGE} in it is the field of the page number, {PAGES} that of the number of pages (ECMA-376 Part 1, 17.16.5.44 and 17.16.5.42) - fields Word and LibreOffice show with the numbers of the page they are on. The methods that add content return the document, so that calls can follow each other: lo_doc-&gt;heading( `A` )-&gt;paragraph( `B` ).
 
@@ -32,8 +32,6 @@ Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_
 | `!alignment TYPE clike` | importing |  | optional |  |
 | `!style TYPE clike` | importing |  | optional |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_doc` |  | the document |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
 
 ### heading
 
@@ -65,8 +63,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
 | `!alignments TYPE string_table` | importing |  | optional |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_doc` |  | the document |
 
-Raises `zabapdoc_cx_adoc_docx_error` - an alignment is none of left, center, right.
-
 ### list
 
 *Instance method.* Adds a list: a paragraph per text, with a bullet or a number.
@@ -88,8 +84,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - an alignment is none of left, center, rig
 | `!height TYPE ty_mm` | importing |  | optional |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_doc` |  | the document |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no PNG and no JPEG, or their size cannot be read.
-
 ### header
 
 *Instance method.* Sets the header of every page.
@@ -99,8 +93,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the bytes are no PNG and no JPEG, or thei
 | `!text TYPE clike` | importing |  |  |  |
 | `!alignment TYPE clike` | importing |  | optional |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_doc` |  | the document |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
 
 ### footer
 
@@ -112,8 +104,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
 | `!alignment TYPE clike` | importing |  | optional |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_docx_doc` |  | the document |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
-
 ### render
 
 *Instance method.* The document as DOCX.
@@ -121,8 +111,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the alignment is none of cs_alignment.
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `result` | returning | `xstring` |  | the bytes of the package |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the ZIP cannot be written.
 
 :::
 

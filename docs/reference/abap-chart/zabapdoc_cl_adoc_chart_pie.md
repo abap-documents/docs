@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
+Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - pie chart&lt;/p&gt; A pie: the first series, a slice per category, clockwise from the top, each in the colour of its category's place in the palette and parted from the next by a white line. The percentage stands in a slice where it fits; the legend names every category with its percentage, so that no share is lost when a slice is too narrow for its text. Zero values are left out, negative values raise - a pie cannot show them. A donut is the same with a hole - its size by the configuration (hole, per cent of the radius) - and the total in the middle. Called by zabapdoc_cl_adoc_chart=&gt;draw( ) for the types pie and donut.
 
@@ -12,15 +12,15 @@ Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cl_adoc_cha
 
 | Method | |
 | --- | --- |
-| [`draw`](#draw) | Draws the pie chart of the data |
+| [`draw`](#draw) | Draws the pie or donut chart of the data |
 | [`slices`](#slices) | The slices of the values: a slice per value above zero |
 | [`path`](#path) | The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines. |
 | [`point`](#point) | The point at a share of the circle from the top, clockwise |
-| [`percent`](#percent) | A percentage as text: 42 %, below one &lt;1 % |
+| [`percent`](#percent) | A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 % |
 
 ### draw
 
-*Static method.* Draws the pie chart of the data
+*Static method.* Draws the pie or donut chart of the data
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cl_adoc_cha
 
 ### percent
 
-*Static method.* A percentage as text: 42 %, below one &lt;1 %
+*Static method.* A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 %
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

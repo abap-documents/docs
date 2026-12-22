@@ -22,6 +22,7 @@ program.
    | abap-einvoice | `https://github.com/abap-documents/abap-einvoice` |
    | abap-docx | `https://github.com/abap-documents/abap-docx` |
    | abap-label | `https://github.com/abap-documents/abap-label` |
+   | abap-html | `https://github.com/abap-documents/abap-html` |
    | abap-chart | `https://github.com/abap-documents/abap-chart` |
 
 3. Choose the package of step 1 and the branch for your system: `main` on ABAP Cloud and on
@@ -48,3 +49,10 @@ Two libraries can work together, and then both are installed:
 Pull again: abapGit shows which objects differ from the branch and brings the package to its
 state. Before you pull into a system whose code calls a library, read what changed since your
 last pull - the commits of the branch on GitHub.
+
+## Excel workbooks
+
+To read and generate XLSX files, use [abap2xlsx](https://github.com/abap2xlsx/abap2xlsx).
+This independent project has its own release requirements and
+[abapGit installation guide](https://abap2xlsx.github.io/abap2xlsx/abapGit-installation).
+After installation, try the [Excel demos](https://github.com/abap2xlsx/demos).

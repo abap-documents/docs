@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_demo.clas.abap](https://github.com/abap-documents/abap-docx/blob/f2a6ba1675c0f96e5c1c78b2a81264a0e580f105/src/zabapdoc_cl_adoc_docx_demo.clas.abap)
+Class of [abap-docx](/abap-docx/) at `3aae39b` - source: [zabapdoc_cl_adoc_docx_demo.clas.abap](https://github.com/abap-documents/abap-docx/blob/3aae39b6b9fbde52b5ffceb0ce6dedfe6195c9ff/src/zabapdoc_cl_adoc_docx_demo.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - a sample: a delivery note&lt;/p&gt; The library tried without a file: template( ) builds a template with the classes themselves, data( ) gives made-up data for it, document( ) fills the one with the other. Save the bytes of either as a .docx and open them in Word or LibreOffice. DATA(lv_template) = zabapdoc_cl_adoc_docx_demo=&gt;template( ). DATA(lv_docx) = zabapdoc_cl_adoc_docx_demo=&gt;document( ).
 
@@ -24,8 +24,6 @@ Class of [abap-docx](/abap-docx/) at `f2a6ba1` - source: [zabapdoc_cl_adoc_docx_
 | --- | --- | --- | --- | --- |
 | `result` | returning | `xstring` |  | the DOCX of the template |
 
-Raises `zabapdoc_cx_adoc_docx_error` - the document cannot be written.
-
 ### data
 
 *Static method.* Made-up data for the template.
@@ -41,8 +39,6 @@ Raises `zabapdoc_cx_adoc_docx_error` - the document cannot be written.
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `result` | returning | `xstring` |  | the DOCX of the delivery note |
-
-Raises `zabapdoc_cx_adoc_docx_error` - the document cannot be written.
 
 :::
 

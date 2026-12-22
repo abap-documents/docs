@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/6a03e9c12d204f6ce3d0cf3aa9ea84d053c6bf97/src/zabapdoc_cl_adoc_label.clas.abap)
+Class of [abap-label](/abap-label/) at `d714137` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/d714137f1e27e22dac378ecf352c50c429d4284b/src/zabapdoc_cl_adoc_label.clas.abap)
 
 ## Methods
 
@@ -26,7 +26,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 | [`copies`](#copies) | The number of labels the printer prints of this one. |
 | [`is_template`](#is-template) | Whether this is a template, made by template( ) |
 | [`get`](#get) | The model of the label |
-| [`render`](#render) | The label in the printer language, one command per line |
+| [`render`](#render) | The label in the printer language: a line for each command of the frame and for each field |
 
 ### create
 
@@ -108,7 +108,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### box
 
-*Instance method.* A box: a frame of a thickness, filled when the thickness reaches half of its shorter side; its corners rounded from 0 (none) to 8 (as round as the shorter side allows). Raises for a size that is not positive and for a rounding outside of 0 to 8
+*Instance method.* A box: a frame of a thickness, filled when the thickness reaches half of its shorter side; its corners rounded from 0 (none) to 8 (as round as the shorter side allows). Raises for a position left of or above the label, a size that is not positive, a rounding outside of 0 to 8, a negative thickness and an unknown colour
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### line
 
-*Instance method.* A line from one point to another. A horizontal line lies below its points, a vertical one right of them; any other is drawn as a diagonal in the box of both points
+*Instance method.* A line from one point to another. A horizontal line lies below its points, a vertical one right of them; any other is drawn as a diagonal in the box of both points. Raises for a point left of or above the label, a negative thickness and an unknown colour
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### ellipse
 
-*Instance method.* An ellipse in the box of a width and a height - a circle when both are the same: a ring of a thickness inside the box, filled when the thickness reaches half of the shorter side. Raises for a size of less than 3 or more than 4095 dots
+*Instance method.* An ellipse in the box of a width and a height - a circle when both are the same: a ring of a thickness inside the box, filled when the thickness reaches half of the shorter side. Raises for a position left of or above the label, a size of less than 3 or more than 4095 dots, a negative thickness and an unknown colour
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### image
 
-*Instance method.* A monochrome bitmap, one character per dot of the printer: its rows from the top, `1` black, `0` white. Raises unless all rows are of the same length and hold 0 and 1 only
+*Instance method.* A monochrome bitmap, one character per dot of the printer: its rows from the top, `1` black, `0` white. Raises for a position left of or above the label and unless there is at least one row, all rows of the same length, not empty, holding 0 and 1 only
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Class of [abap-label](/abap-label/) at `6a03e9c` - source: [zabapdoc_cl_adoc_lab
 
 ### render
 
-*Instance method.* The label in the printer language, one command per line
+*Instance method.* The label in the printer language: a line for each command of the frame and for each field
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

@@ -4,9 +4,9 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `d5be9ad` - source: [zabapdoc_cl_adoc_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/d5be9adb6e0bbcf9b661a6dca7845198cd71bdb3/src/zabapdoc_cl_adoc_chart_axis.clas.abap)
+Class of [abap-chart](/abap-chart/) at `e635606` - source: [zabapdoc_cl_adoc_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/e635606e3e493f63810d200a80b1438b027c3655/src/zabapdoc_cl_adoc_chart_axis.clas.abap)
 
-&lt;p class="shorttext synchronized"&gt;chart - axes&lt;/p&gt; An axis of a chart: a value axis with its ticks, grid lines and the line at zero, or a category axis with a label per category. It says how much room its labels take beside the plot, and it places them so that they never overlap and never turn: - a value axis takes fewer ticks until its labels fit; - a category axis along the bottom writes a label on one line, else wraps it at blanks into two, else shortens it with ..., and when even that leaves too little room shows only every n-th label; - a category axis on the left gives a label at most max_room, on one or two lines, and thins out the labels when a band is lower than a line. The layout asks fit( length ) and room( ) - twice, as the room of one axis changes the length of the other - then place( box ) with the plot; a chart takes position( ) or bands( ) from it.
+&lt;p class="shorttext synchronized"&gt;chart - axes&lt;/p&gt; An axis of a chart: a value axis with its ticks, grid lines and the line at zero, or a category axis with a label per category. It says how much room its labels take beside the plot, and it places them so that they never overlap and never turn: - a value axis takes fewer ticks until its labels fit; - a category axis along the bottom writes a label on one line, else wraps it at blanks into two, else shortens it with ..., and when even that leaves too little room shows only every n-th label; - a category axis on the left gives a label at most max_room, on one or two lines, and thins out the labels when a band is lower than a line. The layout asks fit( length ) and room( ) - three times, as the room of one axis changes the length of the other, and once more with the final plot - then place( box ) with the plot; a chart takes position( ) or bands( ) from it.
 
 ## Methods
 

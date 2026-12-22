@@ -20,6 +20,7 @@ export default defineConfig({
           { text: 'abap-einvoice', link: '/abap-einvoice/' },
           { text: 'abap-docx', link: '/abap-docx/' },
           { text: 'abap-label', link: '/abap-label/' },
+          { text: 'abap-html', link: '/abap-html/' },
           { text: 'abap-chart', link: '/abap-chart/' },
         ],
       },

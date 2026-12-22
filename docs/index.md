@@ -10,6 +10,9 @@ hero:
       text: Get started
       link: /get-started/
     - theme: alt
+      text: Playground
+      link: https://abap-documents.github.io/playground/
+    - theme: alt
       text: Reference
       link: /reference/
 
@@ -26,6 +29,9 @@ features:
   - title: abap-label
     details: Labels for label printers - text, barcodes, images and templates, built in millimeters and previewed as SVG.
     link: /abap-label/
+  - title: abap-html
+    details: HTML reports and email bodies with inline styles.
+    link: /abap-html/
   - title: abap-chart
     details: Bar, line, area, pie, donut and scatter charts as SVG, for the browser and for PDF.
     link: /abap-chart/
