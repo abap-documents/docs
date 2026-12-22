@@ -25,8 +25,11 @@ Studio saves favorites, recent tools and explicitly saved versions in browser st
 
 - The [label grid](https://abap-documents.github.io/app-label-editor/tools.html) positions anchors. Match dimensions and resolution in the editor and paste the rows before checking SVG or downloading ZPL.
 - The [invoice comparison](https://abap-documents.github.io/app-einvoice-viewer/tools.html) uses the printed amount you type and the amount due read from the extracted XML. Review PDF includes all findings, even when the table is filtered.
-- Chart trends accept YYYYMMDD, volume and rate separated by semicolons. Leave a missing measurement blank. For Excel workflows use CSV or [abap2xlsx](https://github.com/abap2xlsx/abap2xlsx).
+- Open a [Word business template](https://github.com/abap-documents/templates/tree/main/word) and supply one item per line. Each row contains material, description, quantity and EUR amount separated by semicolons. The example uses a sample address, date and document number.
+- Chart trends accept YYYYMMDD, volume and rate separated by semicolons. Leave a missing measurement blank. Use PDF preview to inspect the vector output. Excel ABAP downloads code for the chart data. Run it with [abap2xlsx](https://github.com/abap2xlsx/abap2xlsx) installed separately.
 
 ## Compatibility
 
-The apps target Standard ABAP 7.50 syntax. Checks run on transpiled ABAP and in Chromium. The library downports do not cover the apps. Browser storage, the layout grid and PDF comparison belong to the hosted tools. SAP runtime, device output and formal invoice compliance require separate verification.
+Each app checks the source on `main` as Standard ABAP 7.50 and ABAP Cloud. A separate workflow generates and lints a copy for 7.02. On older systems use the app's `702` branch with compatible versions of abap2UI5, the controls and the libraries. For fixed installations, select the matching release and `-702` tag in abapGit. The app README lists the required repositories.
+
+Unit tests exercise transpiled ABAP. Chromium checks the browser examples. Browser storage, the layout grid and PDF comparison belong to the hosted tools. SAP activation, device output and formal invoice compliance require separate verification.
