@@ -22,6 +22,7 @@ program.
    | abap-einvoice | `https://github.com/abap-documents/abap-einvoice` |
    | abap-docx | `https://github.com/abap-documents/abap-docx` |
    | abap-label | `https://github.com/abap-documents/abap-label` |
+   | abap-textblocks | `https://github.com/abap-documents/abap-textblocks` |
    | abap-html | `https://github.com/abap-documents/abap-html` |
    | abap-chart | `https://github.com/abap-documents/abap-chart` |
 

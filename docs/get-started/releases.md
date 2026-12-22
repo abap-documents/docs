@@ -20,6 +20,9 @@ Choose a tag in abapGit to keep the same source between systems. For a 7.02 inst
 | abap-chart | [v0.5.0](https://github.com/abap-documents/abap-chart/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-chart/tree/v0.5.0-702) |
 | abap-einvoice | [v0.5.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.5.0-702) |
 | abap-html | [v0.1.0](https://github.com/abap-documents/abap-html/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-html/tree/v0.1.0-702) |
+| abap-textblocks | [v0.1.0](https://github.com/abap-documents/abap-textblocks/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.1.0-702) |
+
+The [document apps](./apps) follow a separate release cycle and use the abap2UI5 framework.
 
 ## What differs between them
 

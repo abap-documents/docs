@@ -10,6 +10,9 @@ hero:
       text: Get started
       link: /get-started/
     - theme: alt
+      text: Document Studio
+      link: https://abap-documents.github.io/app-document-studio/
+    - theme: alt
       text: Playground
       link: https://abap-documents.github.io/playground/
     - theme: alt
@@ -17,6 +20,12 @@ hero:
       link: /reference/
 
 features:
+  - title: Document apps
+    details: Choose a browser tool and find its installation instructions.
+    link: /get-started/apps
+  - title: abap-textblocks
+    details: Reuse the same paragraphs in several output formats.
+    link: /abap-textblocks/
   - title: abap-pdf
     details: PDF forms as ABAP classes - texts, tables over several pages, barcodes, PDF/A and ZUGFeRD files.
     link: /abap-pdf/

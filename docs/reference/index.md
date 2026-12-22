@@ -120,6 +120,15 @@ At `f4c97b0` of [abap-documents/abap-html](https://github.com/abap-documents/aba
 | --- | --- |
 | [`zabapdoc_cl_adoc_html`](./abap-html/zabapdoc_cl_adoc_html) |  |
 
+## abap-textblocks
+
+At `43a30f3` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/43a30f3342732d7ffa3daca19a400de9453dea1a).
+
+| Class | |
+| --- | --- |
+| [`zabapdoc_cl_adoc_textblocks`](./abap-textblocks/zabapdoc_cl_adoc_textblocks) | Reusable paragraphs. |
+| [`zabapdoc_cx_adoc_textblocks`](./abap-textblocks/zabapdoc_cx_adoc_textblocks) |  |
+
 :::
 
 <!-- generated:end -->

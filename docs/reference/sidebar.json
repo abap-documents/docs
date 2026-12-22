@@ -314,5 +314,19 @@
         "link": "/reference/abap-html/zabapdoc_cl_adoc_html"
       }
     ]
+  },
+  {
+    "text": "abap-textblocks",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_textblocks",
+        "link": "/reference/abap-textblocks/zabapdoc_cl_adoc_textblocks"
+      },
+      {
+        "text": "zabapdoc_cx_adoc_textblocks",
+        "link": "/reference/abap-textblocks/zabapdoc_cx_adoc_textblocks"
+      }
+    ]
   }
 ]
