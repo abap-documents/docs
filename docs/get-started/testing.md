@@ -127,3 +127,15 @@ ASSERT lv_svg CS `<svg`.
 DATA(lv_body) = zabapdoc_cl_adoc_html=>report( `A & B` ).
 ASSERT lv_body CS `A &amp; B`.
 ```
+
+#### Text blocks
+
+```abap
+DATA(lo_message) = zabapdoc_cl_adoc_textblocks=>create( ).
+lo_message->add( `Hello &NAME&` )->set( name = `NAME` value = `A & B` ).
+ASSERT lo_message->to_html( ) CS `A &amp; B`.
+```
+
+#### Document tools
+
+Use [Document apps](./apps) for dependencies and sample workflows. Check activation and launch on your target platform separately. For production labels record the printer, firmware, resolution and the barcode readings alongside a physical sample.
