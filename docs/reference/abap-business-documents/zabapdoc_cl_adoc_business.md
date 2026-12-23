@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `439d5f1` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/439d5f12dace025e6cb13b611b52b5b7a6d5f622/src/zabapdoc_cl_adoc_business.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `00e0954` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/00e0954f3e4256b75f339a48f44a6b723cd96d07/src/zabapdoc_cl_adoc_business.clas.abap)
 
 ## Methods
 
