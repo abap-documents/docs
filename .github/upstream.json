@@ -48,7 +48,7 @@
     {
       "name": "abap-output",
       "repository": "https://github.com/abap-documents/abap-output",
-      "commit": "15b6fe0edfad870b6554c29d6e5d271f55190985"
+      "commit": "ae873d8c9242edc03c20d7208e9bfcecf5e39510"
     },
     {
       "name": "abap-branding",

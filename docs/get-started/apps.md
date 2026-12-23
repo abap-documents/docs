@@ -5,6 +5,7 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 | Browser app | Task | Repository |
 | --- | --- | --- |
 | [Document Studio](https://abap-documents.github.io/app-document-studio/) | Open tools, star templates and compare German and English text. | [Install](https://github.com/abap-documents/app-document-studio) |
+| [Document Compare](https://abap-documents.github.io/app-document-compare/) | Compare local PDF, Word, HTML and text files. | [Source](https://github.com/abap-documents/app-document-compare) |
 | [PDF form editor](https://abap-documents.github.io/app-pdf-form-editor/) | Design PDF forms in the browser. | [Install](https://github.com/abap-documents/app-pdf-form-editor) |
 | [Word templates](https://abap-documents.github.io/app-docx-template-editor/) | Inspect fields, generate ABAP types and fill a delivery note. | [Install](https://github.com/abap-documents/app-docx-template-editor) |
 | [E-invoice viewer](https://abap-documents.github.io/app-einvoice-viewer/) | Extract XML and review validation findings. | [Install](https://github.com/abap-documents/app-einvoice-viewer) |
@@ -20,7 +21,7 @@ Change the buyer, order ID and item rows. Select a message and save a revision b
 
 The browser demo keeps fictional bank details and tax IDs. Edit the dates, currency and individual VAT rates in the project. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
 
-See [installation and data flow](./business) or [Schnellstart auf Deutsch](./de).
+See [installation and data flow](./business) or [Quick start in German](./de).
 
 ## Try a complete workflow
 

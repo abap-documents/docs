@@ -1,4 +1,4 @@
-# Schnellstart auf Deutsch
+# Quick start in German
 
 ## Einen Auftrag ausprobieren
 
