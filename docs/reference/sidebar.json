@@ -388,5 +388,35 @@
         "link": "/reference/abap-document-checks/zabapdoc_cl_adoc_checks"
       }
     ]
+  },
+  {
+    "text": "abap-document-flow",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_flow",
+        "link": "/reference/abap-document-flow/zabapdoc_cl_adoc_flow"
+      }
+    ]
+  },
+  {
+    "text": "abap-document-archive",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_archive",
+        "link": "/reference/abap-document-archive/zabapdoc_cl_adoc_archive"
+      }
+    ]
+  },
+  {
+    "text": "abap-layout",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "zabapdoc_cl_adoc_layout",
+        "link": "/reference/abap-layout/zabapdoc_cl_adoc_layout"
+      }
+    ]
   }
 ]

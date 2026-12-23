@@ -73,3 +73,21 @@ Use `reference` for the previous document in a chain. Starting with abap-busines
 Keep the agreed net price when splitting a shipment. For ten units at 20.00 with a unit discount of 1.00 and a volume discount of 5%, the agreed unit price is 18.05. Five units at 19% tax cost 107.40. Reconcile the last payment with the order total when rounding differs.
 
 Use [Document Compare](https://abap-documents.github.io/app-document-compare/) for a local review. Archive the original package and record approval of that exact revision. See the [archive example](https://github.com/abap-documents/abap-document-archive) for a local simulation.
+
+## Allocate two deliveries
+
+1. Open [Document flow](https://abap-documents.github.io/app-document-studio/flow.html) and choose New sample. Both deliveries have five unbilled units.
+2. Select Invoice and enter a new ID. Enter five for each delivery and choose Record. The invoice covers ten units and the outstanding amount is 214.80 EUR.
+3. Choose Payment receipt, use another ID and enter 10.00. The remaining balance is 204.80 EUR. Export the ledger before clearing local data.
+
+To import from Studio, use distinct line names and locked unit prices. Create deliveries before invoicing. Choose Save and review flow once. Further postings belong to that local stream. Changes in Studio do not overwrite recorded events. Export the stream separately from the project ZIP.
+
+## Choose a layout
+
+Keep existing ABAP form classes and Adobe imports in the fixed PDF editor. Use Dynamic layout for repeating tables and content that flows across pages. For a table, bind a JSON array and list the row keys separated by vertical bars. Save a layout JSON file to reuse the design. Export the resolved blocks as ABAP for the layout library. Inspect the PDF and Word files separately because page breaks can differ.
+
+## Review and queue a file
+
+Generate a Studio ZIP and choose Archive generated ZIP. Open Archive on the same origin. Check the revision and checksum before approval. Queue output, open Output Manager and simulate failure, retry, send and receipt. No message leaves the browser. The browser database is shared by applications on that origin. Use fictional data only.
+
+For comparison, select a profile and review the extracted text. The PDF overlay highlights pixel differences at preview resolution. Use a currency code with grouped amounts and check unusual separators manually. Text extraction does not establish invoice compliance.
