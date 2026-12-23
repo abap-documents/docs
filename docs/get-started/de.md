@@ -44,3 +44,19 @@ Exportiere vor dem Wechsel das Projekt und notiere alle Tags. Stelle bei Problem
 3. Speichere das Angebot als Version. Wechsle zur Auftragsbestätigung. Lade das ZIP mit Etikett herunter. Der Lieferschein zeigt nur Mengen und Artikel. Für das XML wähle Rechnung oder Gutschrift.
 4. Importiere die Datei order.json aus dem ZIP, um weiterzuarbeiten. Vergleiche die Versionen und stelle einzelne Felder oder gespeicherte Editorstände wieder her.
 5. Die [deutschen Vorlagenpakete](https://github.com/abap-documents/templates/tree/main/packs) enthalten 25 Beispiele aus acht Bereichen. Für den lokalen Ausgabetest verwendet der [Vorschau-Worker](https://github.com/abap-documents/abap-output/blob/main/worker/preview.py) nur ein neues Verzeichnis. Er sendet keine E-Mail.
+
+## Vom Angebot zur Mahnung
+
+1. Öffne das [Angebot](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready) und wechsle auf Deutsch. Verwende ausschließlich Testdaten. Der Renderer ergänzt Beispieldaten einschließlich der Bankverbindung.
+2. Gib Einzelpreise vor Rabatt ein. Die sechste Spalte enthält den Rabatt je Einheit in Belegwährung. Der Kopfrabatt gilt für die Steuergruppe der ersten Zeile. Für Teilmengen musst du ihn vorher aufteilen.
+3. Erzeuge das Angebot und prüfe das Datum. Bei einem Angebot gilt das Fälligkeitsfeld als Gültigkeitsende. Wähle eine Auftragsbestätigung als Folgebeleg und vergib eine neue Nummer. Die lokale Historie bewahrt den Vorgänger.
+4. Übernimm für eine Teillieferung beispielsweise den Anteil 1/2. Prüfe Restmengen selbst. Das Studio führt keinen Lagerbestand. Aus einer Lieferung kannst du eine Rechnung oder eine Retoure erstellen.
+5. Prüfe vor dem Erstellen der Rechnung die Fälligkeit, den Verwendungszweck und den Bezug zur Bestellung. Übernimm für eine Zahlungserinnerung nur tatsächlich offene Beträge. Bei einer Mahnung kannst du die Stufe als Formularhinweis eintragen.
+6. Wähle nach Rückkehr aus einem Editor den gewünschten Anhang. Der Inhalt erscheint als Text im HTML-Dokument und in einer eigenen Datei. Die Druckformulare im ZIP enthalten deutsche und englische Fassungen. Das zusätzliche Word-Anschreiben verwendet die Briefvorlage.
+7. Entpacke die Ausgabe. Wähle die zu prüfenden Dateien unter „Exportierte Kopien vergleichen“. Das Studio vergleicht die gewählten Dateien mit der aktuellen Erzeugung. Speichere das Ergebnis als JSON oder über den Druckdialog als PDF. Eine neue Erzeugung ersetzt die Vergleichsdaten.
+
+### Freigabe und Upgrade
+
+Eine private Installation kann den Bearbeitungsstand zur Prüfung vorlegen. Erst eine zweite Rolle kann die Revision freigeben. Änderungen erfordern eine neue Prüfung. Das Manifest enthält für den passenden Projektstand die Revision und die Prüfsummen. Eine lokale ZIP-Datei ist kein verbindlicher Freigabenachweis.
+
+Exportiere vor einem Upgrade die Projektdatei und öffne sie anschließend erneut. Vergleiche Beträge, Referenzen und Vorlagen. Prüfe bei alten Angeboten insbesondere die neu ausgewiesene Gültigkeit. Nutze für alle Pakete denselben Stand der [Versionsmatrix](https://github.com/abap-documents/integration-tests/blob/main/releases.json). Für Standard 7.02 gehören die passenden Tags mit dem Zusatz `-702` zusammen.

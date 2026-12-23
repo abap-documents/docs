@@ -4,18 +4,30 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `f688768` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/f688768bd11477ca07a3d82f5c92974bed4bd2dc/src/zabapdoc_cl_adoc_business.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `0a1064d` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/0a1064d437c2edd00fe48b71890da745a35d6812/src/zabapdoc_cl_adoc_business.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`successor`](#successor) | Derive a successor without mutating its predecessor. |
 | [`packing_slip`](#packing-slip) | Create a packing slip without prices, reusing the calculated invoice lines. |
 | [`print_set`](#print-set) | Assemble a printable bundle of summary and packing slip. |
 | [`from_invoice`](#from-invoice) |  |
 | [`compose`](#compose) |  |
 | [`verify`](#verify) |  |
 | [`render`](#render) |  |
+
+### successor
+
+*Static method.* Derive a successor without mutating its predecessor. Empty result means invalid transition.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `source` | importing | `ty_document` |  |  |
+| `kind` | importing | `string` |  |  |
+| `number` | importing | `string` |  |  |
+| `result` | returning | `ty_document` |  |  |
 
 ### packing_slip
 
