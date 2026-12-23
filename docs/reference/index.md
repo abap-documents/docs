@@ -147,7 +147,7 @@ At `e79a6e1` of [abap-documents/abap-sap-integration](https://github.com/abap-do
 
 ## abap-output
 
-At `15b6fe0` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/15b6fe0edfad870b6554c29d6e5d271f55190985).
+At `ae873d8` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/ae873d8c9242edc03c20d7208e9bfcecf5e39510).
 
 | Class | |
 | --- | --- |
