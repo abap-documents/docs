@@ -12,6 +12,7 @@ export default defineConfig({
   srcExclude: ['public/**'],
   themeConfig: {
     nav: [
+      { text: 'Deutsch', link: 'https://abap-documents.github.io/docs/deutsch/inhalt.html' },
       { text: 'Get started', link: '/get-started/' },
       {
         text: 'Libraries',

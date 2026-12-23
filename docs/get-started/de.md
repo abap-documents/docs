@@ -60,3 +60,15 @@ Exportiere vor dem Wechsel das Projekt und notiere alle Tags. Stelle bei Problem
 Eine private Installation kann den Bearbeitungsstand zur Prüfung vorlegen. Erst eine zweite Rolle kann die Revision freigeben. Änderungen erfordern eine neue Prüfung. Das Manifest enthält für den passenden Projektstand die Revision und die Prüfsummen. Eine lokale ZIP-Datei ist kein verbindlicher Freigabenachweis.
 
 Exportiere vor einem Upgrade die Projektdatei und öffne sie anschließend erneut. Vergleiche Beträge, Referenzen und Vorlagen. Prüfe bei alten Angeboten insbesondere die neu ausgewiesene Gültigkeit. Nutze für alle Pakete denselben Stand der [Versionsmatrix](https://github.com/abap-documents/integration-tests/blob/main/releases.json). Für Standard 7.02 gehören die passenden Tags mit dem Zusatz `-702` zusammen.
+
+## Restmengen, Staffelpreise und Zahlungen
+
+Eine Staffel wie `0=0,10=5,25=8` gewährt ab zehn Einheiten fünf Prozent und ab 25 Einheiten acht Prozent. Das Studio zieht zuerst den festen Stückrabatt ab, berechnet dann den Staffelpreis und rundet den Stückpreis auf Cent. Bei Teillieferungen gilt die Staffel der jeweils angezeigten Menge. Prüfe bei vereinbarten Auftragspreisen den Stückpreis vor dem Aufteilen.
+
+Trage bei einer Teillieferung eine neue Nummer ein und wähle „Restlieferung anlegen“. Das Studio prüft Artikel, Einheit und die noch verfügbare Menge innerhalb des aktuellen Belegpfads. Bei parallel bearbeiteten Projekten muss das führende System die gebuchten Lieferungen zusammenführen.
+
+Erfasse Zahlungen und verrechnete Gutschriften als positive Beträge in Belegwährung. Bei einem Guthaben stoppt die Ausgabe. Ein vollständig ausgeglichener Beleg kann keine Mahnung erzeugen. Das XML enthält die Summe der beiden Verrechnungen im Feld für bereits gezahlte Beträge. Prüfe vor dem Einsatz, ob dies zur vorgesehenen Rechnungsart passt.
+
+## Layout und Originale
+
+Eine feste Druckansicht wird zusätzlich als PDF, Word-Datei und HTML ausgegeben. Alle drei enthalten dieselben Seitenbilder. Die separat erzeugten Textdokumente bleiben durchsuchbar. Für das genaue Ergebnis eines Editors exportiere die Datei dort und wähle sie anschließend im Projekt unter „Editor-Originale“ aus. Die Dateien stehen unverändert im Ordner originals des ZIP-Archivs. Prüfe diese Dateien vor dem Öffnen. Sie sind nicht Teil einer Teamfreigabe.
