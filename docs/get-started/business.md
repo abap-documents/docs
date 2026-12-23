@@ -59,3 +59,9 @@ DATA(issues) = zabapdoc_cl_adoc_business=>verify( files ).
 ```
 
 Use the [template catalog](https://github.com/abap-documents/abap-templates) to resolve approved plain text for the company, date and language. The [checks library](https://github.com/abap-documents/abap-document-checks) compares normalized values. Extract those values independently when testing another document. The check on the example above reads back invoice XML.
+
+## Continue a document
+
+Use the successor method to derive an order from a quotation. Pass a new number and check for an initial result before continuing. The reference identifies the predecessor. Review inherited dates and payment data. The [German walkthrough](./de.md) follows the chain through a partial delivery and payment demand.
+
+In Studio, the sixth field is a discount per unit. The ABAP example uses the resulting net price. A selected editor snapshot adds a text appendix. Compare extracted files against the current generation before closing the project. Changing the project invalidates that comparison.
