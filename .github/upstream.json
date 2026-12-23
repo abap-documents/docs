@@ -66,6 +66,21 @@
       "commit": "ced5481b46a9731a12dd48877d2369c6f252870b"
     },
     {
+      "name": "abap-document-flow",
+      "repository": "https://github.com/abap-documents/abap-document-flow",
+      "commit": "eaf078a8b0544f8b6d555922000d4658b8d5ce16"
+    },
+    {
+      "name": "abap-document-archive",
+      "repository": "https://github.com/abap-documents/abap-document-archive",
+      "commit": "c263812746dd9b472fcfc4b7d214cc509058fa9d"
+    },
+    {
+      "name": "abap-layout",
+      "repository": "https://github.com/abap-documents/abap-layout",
+      "commit": "b03e3aba797fc9f8088b480bd4adcd8f3c869ac9"
+    },
+    {
       "name": "samples",
       "repository": "https://github.com/abap-documents/samples",
       "commit": "a50d6459d07cf23a1edf13a25d621d6236b320f2"
