@@ -38,7 +38,7 @@
     {
       "name": "abap-business-documents",
       "repository": "https://github.com/abap-documents/abap-business-documents",
-      "commit": "0a1064d437c2edd00fe48b71890da745a35d6812"
+      "commit": "439d5f12dace025e6cb13b611b52b5b7a6d5f622"
     },
     {
       "name": "abap-sap-integration",

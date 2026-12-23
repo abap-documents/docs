@@ -61,3 +61,7 @@ are decided before a change is merged:
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## German reading edition
+
+The German navigation opens a static snapshot under docs/public/deutsch. The edition uses local machine translation of the rendered guides and API pages with the Argos Translate English to German model 1.3. Code blocks and signatures are copied from the original pages. The language is unreviewed. Check the original linked above each article for authoritative technical detail. Update the translation snapshot after changes to the English sources.

@@ -131,7 +131,7 @@ At `b21214f` of [abap-documents/abap-textblocks](https://github.com/abap-documen
 
 ## abap-business-documents
 
-At `0a1064d` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/0a1064d437c2edd00fe48b71890da745a35d6812).
+At `439d5f1` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/439d5f12dace025e6cb13b611b52b5b7a6d5f622).
 
 | Class | |
 | --- | --- |

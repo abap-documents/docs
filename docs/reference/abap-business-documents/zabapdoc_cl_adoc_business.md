@@ -4,12 +4,15 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `0a1064d` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/0a1064d437c2edd00fe48b71890da745a35d6812/src/zabapdoc_cl_adoc_business.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `439d5f1` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/439d5f12dace025e6cb13b611b52b5b7a6d5f622/src/zabapdoc_cl_adoc_business.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
+| [`price_for`](#price-for) | The highest qualifying volume tier applies to every unit before the percentage reduction. |
+| [`remaining`](#remaining) | Subtract posted shipments from the original quantities. |
+| [`settle`](#settle) | Apply receipts and credits without converting excess payment to a negative receivable. |
 | [`successor`](#successor) | Derive a successor without mutating its predecessor. |
 | [`packing_slip`](#packing-slip) | Create a packing slip without prices, reusing the calculated invoice lines. |
 | [`print_set`](#print-set) | Assemble a printable bundle of summary and packing slip. |
@@ -17,6 +20,38 @@ Class of [abap-business-documents](/abap-business-documents/) at `0a1064d` - sou
 | [`compose`](#compose) |  |
 | [`verify`](#verify) |  |
 | [`render`](#render) |  |
+
+### price_for
+
+*Static method.* The highest qualifying volume tier applies to every unit before the percentage reduction.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `quantity` | importing | `zabapdoc_cl_adoc_einv=>ty_quantity` |  |  |
+| `tiers` | importing | `ty_tiers` |  |  |
+| `discount` | importing | `zabapdoc_cl_adoc_einv=>ty_percent` | `0` |  |
+| `price` | returning | `zabapdoc_cl_adoc_einv=>ty_price` |  |  |
+
+### remaining
+
+*Static method.* Subtract posted shipments from the original quantities. Invalid input returns an initial document.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `source` | importing | `ty_document` |  |  |
+| `shipped` | importing | `zabapdoc_cl_adoc_einv=>ty_t_line` |  |  |
+| `result` | returning | `ty_document` |  |  |
+
+### settle
+
+*Static method.* Apply receipts and credits without converting excess payment to a negative receivable.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `total` | importing | `zabapdoc_cl_adoc_einv=>ty_amount` |  |  |
+| `paid` | importing | `zabapdoc_cl_adoc_einv=>ty_amount` |  |  |
+| `credited` | importing | `zabapdoc_cl_adoc_einv=>ty_amount` | `0` |  |
+| `balance` | returning | `ty_balance` |  |  |
 
 ### successor
 
