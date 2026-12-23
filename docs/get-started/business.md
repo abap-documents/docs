@@ -65,3 +65,11 @@ Use the [template catalog](https://github.com/abap-documents/abap-templates) to 
 Use the successor method to derive an order from a quotation. Pass a new number and check for an initial result before continuing. The reference identifies the predecessor. Review inherited dates and payment data. The [German walkthrough](./de.md) follows the chain through a partial delivery and payment demand.
 
 In Studio, the sixth field is a discount per unit. The ABAP example uses the resulting net price. A selected editor snapshot adds a text appendix. Compare extracted files against the current generation before closing the project. Changing the project invalidates that comparison.
+
+## Migrate order references
+
+Use `reference` for the previous document in a chain. Starting with abap-business-documents 0.6, put the customer's purchase order in `buyer_order`. Use `sales_order` for your order confirmation and `shipment` for a dispatch advice. Record previous invoices in `preceding`. Check the generated invoice XML before delivery.
+
+Keep the agreed net price when splitting a shipment. For ten units at 20.00 with a unit discount of 1.00 and a volume discount of 5%, the agreed unit price is 18.05. Five units at 19% tax cost 107.40. Reconcile the last payment with the order total when rounding differs.
+
+Use [Document Compare](https://abap-documents.github.io/app-document-compare/) for a local review. Archive the original package and record approval of that exact revision. See the [archive example](https://github.com/abap-documents/abap-document-archive) for a local simulation.
