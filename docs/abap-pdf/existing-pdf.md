@@ -21,7 +21,7 @@ lo_head_page->set_text_color( `1F5FA8` ).
 lo_head_page->text( x = 190 y = 30 val = `ACME GmbH` align = `R` ).
 lo_head_page->set_font( font = lo_head->font( `Helvetica` )
                         size = 7 ).
-lo_head_page->text( x = 105 y = 287 val = `ACME GmbH - Musterstraße 1 - 12345 Musterstadt - VAT ID DE123456789` align = `C` ).
+lo_head_page->text( x = 105 y = 287 val = `ACME GmbH - Sample Street 1 - 12345 Sample City - VAT ID DE123456789` align = `C` ).
 DATA(lv_letterhead) = lo_head->render( ).
 
 " the form, printed on it
@@ -29,7 +29,7 @@ DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-margin_top = 50.
 ls_form-background = lv_letterhead.
 ls_form-t_element = VALUE #(
-  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = |Example AG\nBeispielweg 2\n54321 Beispielstadt| )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = |Example AG\nExample Lane 2\n54321 Beispielstadt| )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-spacer h = 15 )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Order confirmation 4711` )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Thank you for your order. We deliver in week 3.` ) ).

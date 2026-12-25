@@ -1,6 +1,6 @@
 Delivery note DN-4711
 Example AG
-Musterstraße 1
+Sample Street 1
 12345 Example Town
 Check the seal
 Sign the receipt

@@ -54,7 +54,7 @@ A form with `pdfua` needs:
 | Field | Why |
 | --- | --- |
 | `title` | A viewer shows it instead of the file name |
-| `language` | What a screen reader reads the texts in: `en`, `de-DE` |
+| `language` | What a screen reader reads the texts in: `en`, `fr-FR` |
 | `fallback_font` | Every font is embedded, as in [PDF/A](./pdfa-attachments): every text is written in this TrueType font - the [built-in font](./images-fonts#the-built-in-font) or a file of your own |
 
 Without a title or a language `build( )` raises `zabapdoc_cx_adoc_pdf_error` (`PDF/UA: the form needs a title and a language`), without a fallback font too. `pdfua` and `pdfa` may be set together.
@@ -120,7 +120,7 @@ ENDCLASS.
 | Method | Does |
 | --- | --- |
 | `set_pdfua( )` of the document | Switches the structure on; raises once a page has content |
-| `set_language( val )` | The language of the document, BCP 47: `en`, `de-DE` |
+| `set_language( val )` | The language of the document, BCP 47: `en`, `fr-FR` |
 | `set_info( title )` | The title - required |
 | `text( val tag )`, `rich_text( val tag )` of the layout | A paragraph `P`, or a heading `H1` ... `H6` |
 | `tag_begin( tag id alt )`, `tag_end( )` of the page | What is drawn between them is content of a new element - `P`, `H1`, `Figure` with `alt` - or of one there is |

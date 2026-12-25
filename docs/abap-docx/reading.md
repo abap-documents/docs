@@ -14,7 +14,7 @@ DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
                 style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
-  )->paragraph( `Musterstraße 1<br>12345 Example Town`
+  )->paragraph( `Sample Street 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
             titles = VALUE #( ( `Material` ) )
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).
@@ -27,7 +27,7 @@ DATA(lv_text) = zabapdoc_cl_adoc_docx=>read( lv_docx )->text( ).
 ```text
 Delivery note DN-4711
 Example AG
-Musterstraße 1
+Sample Street 1
 12345 Example Town
 Check the seal
 Sign the receipt
@@ -59,7 +59,7 @@ DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
                 style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
-  )->paragraph( `Musterstraße 1<br>12345 Example Town`
+  )->paragraph( `Sample Street 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
             titles = VALUE #( ( `Material` ) )
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).
@@ -78,7 +78,7 @@ ENDLOOP.
 ```text
 Title: Delivery note DN-4711
 heading 1: Example AG
-Normal: Musterstraße 1 / 12345 Example Town
+Normal: Sample Street 1 / 12345 Example Town
 List Paragraph: Check the seal
 List Paragraph: Sign the receipt
 ```
@@ -111,7 +111,7 @@ DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->paragraph( text  = `Delivery note DN-4711`
                 style = zabapdoc_cl_adoc_docx_doc=>cs_style-title
   )->heading( `Example AG`
-  )->paragraph( `Musterstraße 1<br>12345 Example Town`
+  )->paragraph( `Sample Street 1<br>12345 Example Town`
   )->table( data   = VALUE string_table( ( `A-100 Bracket` ) ( `B-200 Cable` ) )
             titles = VALUE #( ( `Material` ) )
   )->list( VALUE #( ( `Check the seal` ) ( `Sign the receipt` ) ) )->render( ).

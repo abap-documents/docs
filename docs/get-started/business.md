@@ -65,7 +65,7 @@ Use the [template catalog](../abap-templates/) of abap-textblocks to resolve app
 
 ## Continue a document
 
-Use the successor method to derive an order from a quotation. Pass a new number and check for an initial result before continuing. The reference identifies the predecessor. Review inherited dates and payment data. The [German walkthrough](./de.md) follows the chain through a partial delivery and payment demand.
+Use the successor method to derive an order from a quotation. Pass a new number and check for an initial result before continuing. The reference identifies the predecessor. Review inherited dates and payment data. [Tier prices, remaining deliveries and payments](./apps#tier-prices-remaining-deliveries-and-payments) follows the chain through a partial delivery and a payment demand.
 
 In Studio, the sixth field is a discount per unit. The ABAP example uses the resulting net price. A selected editor snapshot adds a text appendix. Compare extracted files against the current generation before closing the project. Changing the project invalidates that comparison.
 

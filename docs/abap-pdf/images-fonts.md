@@ -139,19 +139,19 @@ lo_page->set_font( font = lo_bold
                    size = 16 ).
 lo_page->text( x   = 20
                y   = 25
-               val = `Rechnung 90004711 - ACME GmbH` ).
+               val = `Invoice 90004711 - ACME GmbH` ).
 lo_page->set_font( font = lo_regular
                    size = 11 ).
 lo_page->text( x   = 20
                y   = 35
-               val = `Grüße aus München: 1.234,56 € – „fällig“ in 14 Tagen` ).
+               val = `Crème brûlée à Málaga: 1 234,56 € – “señor” – Ålesund, Õ, þ` ).
 lo_page->text( x   = 20
                y   = 42
                val = `Zażółć gęślą jaźń • Příliš žluťoučký kůň • Árvíztűrő • Ţară şi țară` ).
 DATA(lv_pdf) = lo_pdf->render( ).
 ```
 
-![A heading "Rechnung 90004711 - ACME GmbH" in bold, a German line with umlauts, ß, the euro sign and German quotes, and a line of Polish, Czech, Hungarian and Romanian letters with bullets between them](./img/built-in-font.png)
+![A heading "Invoice 90004711 - ACME GmbH" in bold, a line with accented letters of Western Europe, the euro sign, a dash and curly quotes, and a line of Polish, Czech, Hungarian and Romanian letters with bullets between them](./img/built-in-font.png)
 
 ### The characters it has
 

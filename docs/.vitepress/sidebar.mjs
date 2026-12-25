@@ -17,7 +17,6 @@ export const sidebar = [
       { text: 'Reusable text blocks', link: '/abap-textblocks/' },
       { text: 'Template selection', link: '/abap-templates/' },
       { text: 'Installation and data flow', link: '/get-started/business' },
-      { text: 'Quick start in German', link: '/get-started/de' },
       { text: 'Order documents', link: '/abap-business-documents/' },
       { text: 'Brand profiles', link: '/abap-branding/' },
       { text: 'Document checks', link: '/abap-document-checks/' },

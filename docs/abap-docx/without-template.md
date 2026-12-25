@@ -11,7 +11,7 @@ Each method adds to the end of it and returns the document, so calls can be chai
 ```abap
 DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
   )->heading( `Delivery note DN-4711`
-  )->paragraph( `Delivered to <b>Example AG</b>, Musterstraße 1` )->render( ).
+  )->paragraph( `Delivered to <b>Example AG</b>, Sample Street 1` )->render( ).
 
 " the body of the main document, without the page settings behind it
 DATA(lv_body) = substring_before( val = substring_after( val = zabapdoc_cl_adoc_docx_pkg=>load( lv_docx
@@ -23,7 +23,7 @@ DATA(lv_body) = substring_before( val = substring_after( val = zabapdoc_cl_adoc_
 `lv_body` is then a paragraph of the style `Heading1` and a paragraph of three runs, the middle one bold:
 
 ```xml
-<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t xml:space="preserve">Delivery note DN-4711</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Delivered to </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Example AG</w:t></w:r><w:r><w:t xml:space="preserve">, Musterstraße 1</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t xml:space="preserve">Delivery note DN-4711</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Delivered to </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Example AG</w:t></w:r><w:r><w:t xml:space="preserve">, Sample Street 1</w:t></w:r></w:p>
 ```
 
 Save the bytes as a `.docx` file, or send them as the attachment of a mail.
@@ -168,7 +168,7 @@ In it, `{PAGE}` is the number of the page and `{PAGES}` the number of pages:
 <!-- picture: img/created-footer.xml from lv_footer -->
 ```abap
 DATA(lv_docx) = zabapdoc_cl_adoc_docx=>create(
-  )->header( text      = `ACME GmbH - Musterstraße 1 - 12345 Example Town`
+  )->header( text      = `ACME GmbH - Sample Street 1 - 12345 Example Town`
              alignment = zabapdoc_cl_adoc_docx_doc=>cs_alignment-right
   )->footer( text      = `Page {PAGE} of {PAGES}`
              alignment = zabapdoc_cl_adoc_docx_doc=>cs_alignment-center

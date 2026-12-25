@@ -1,5 +1,5 @@
 Title: Delivery note DN-4711
 heading 1: Example AG
-Normal: Musterstraße 1 / 12345 Example Town
+Normal: Sample Street 1 / 12345 Example Town
 List Paragraph: Check the seal
 List Paragraph: Sign the receipt
