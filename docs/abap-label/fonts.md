@@ -34,7 +34,7 @@ lo_label->text_block( x           = 46
                       max_lines   = 3
                       height      = 4
                       align       = zabapdoc_cl_adoc_label=>cs_align-center
-                      text        = |Example AG\nMusterstraße 1\n12345 Example City| ).
+                      text        = |Example AG\nSample Street 1\n12345 Example City| ).
 
 DATA(lv_zpl) = lo_label->render( ).
 DATA(lv_svg) = lo_label->preview( ).
@@ -98,7 +98,7 @@ The fonts of the example come out so in the program:
 - `justified` stretches every line but the last one of the text to the full width; the last line is left aligned.
 - A block takes the room of `max_lines` lines, the height of the characters plus the `spacing` each.
 - The program gets a field block (`^FB`) behind the font: `^FO368,32^A0N,24,24^FB400,4,0,J,0^FD...^FS` is the first block of the example - 400 dots wide, 4 lines, no spacing, justified.
-- A line feed and a backslash have a meaning of their own in the field data of a block: the library writes them as the escapes of the block, in hexadecimal form. The second block of the example becomes `^FH\^FDExample AG\5C&Musterstraße 1\5C&12345 Example City^FS`. Whether every printer turns the hexadecimal values into the escapes before it reads the block is an open question of the library, to be checked on a printer.
+- A line feed and a backslash have a meaning of their own in the field data of a block: the library writes them as the escapes of the block, in hexadecimal form. The second block of the example becomes `^FH\^FDExample AG\5C&Sample Street 1\5C&12345 Example City^FS`. Whether every printer turns the hexadecimal values into the escapes before it reads the block is an open question of the library, to be checked on a printer.
 - A hanging indent is not supported.
 
 The preview wraps the text with widths of characters that are an approximation, so its lines may break at other words than the printer's - see [The preview](./preview#what-it-does-not-show-exactly).

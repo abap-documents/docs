@@ -61,8 +61,8 @@ Fill the attributes and print:
 DATA(lo_form) = NEW zcl_order_confirmation( ).
 lo_form->vbeln = `4500012345`.
 lo_form->address = VALUE #( name   = `ACME GmbH`
-                            street = `Musterstraße 1`
-                            city   = `12345 Musterstadt` ).
+                            street = `Sample Street 1`
+                            city   = `12345 Sample City` ).
 
 DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( lo_form ).
 ```

@@ -4,7 +4,7 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 
 | Browser app | Task | Repository |
 | --- | --- | --- |
-| [Document Studio](https://abap-documents.github.io/app-document-studio/) | Open tools, star templates and compare German and English text. | [Install](https://github.com/abap-documents/app-document-studio) |
+| [Document Studio](https://abap-documents.github.io/app-document-studio/) | Open tools, star templates and compare two language versions. | [Install](https://github.com/abap-documents/app-document-studio) |
 | [Document flow](https://abap-documents.github.io/app-document-studio/flow.html) | Review allocations and post simulated payments. | [Source](https://github.com/abap-documents/app-document-studio) |
 | [Document archive](https://abap-documents.github.io/app-document-archive/) | Review and approve a local revision. | [Source](https://github.com/abap-documents/app-document-archive) |
 | [Output manager](https://abap-documents.github.io/app-output-manager/) | Retry and confirm simulated deliveries. | [Source](https://github.com/abap-documents/app-output-manager) |
@@ -25,7 +25,7 @@ Change the buyer, order ID and item rows. Select a message and save a revision b
 
 The browser demo keeps fictional bank details and tax IDs. Edit the dates, currency and individual VAT rates in the project. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
 
-See [installation and data flow](./business) or [Quick start in German](./de).
+See [installation and data flow](./business).
 
 ## Try a complete workflow
 
@@ -34,6 +34,20 @@ See [installation and data flow](./business) or [Quick start in German](./de).
 3. For Word, use Delivery example and paste the resolved text into the optional note. The sample supplies the repeated items. A replacement image requires a picture with alternative text `{LOGO}` in a compatible delivery template.
 
 Studio saves favorites, recent tools and explicitly saved versions in browser storage shared by the Pages origin. Export individual versions as JSON before clearing storage. Review labels and validity dates are for planning. They do not enforce permissions or control publication.
+
+## Tier prices, remaining deliveries and payments
+
+Under **Pricing and settlement**, a tier list such as `0=0,10=5,25=8` grants five percent from ten units and eight percent from 25 units. Studio first subtracts the fixed unit discount, then applies the tier and rounds the unit price to cents. In a partial delivery the tier of the quantity shown applies, so check the unit price before you split an order with an agreed price.
+
+For a partial delivery, enter a new number and choose **Create remaining delivery**. Studio checks item, unit and the quantity still available within the current document path. When projects are edited in parallel, the leading system has to bring the posted deliveries together.
+
+Enter payments and settled credit notes as positive amounts in the document currency. A credit balance stops the output, and a document that is settled in full cannot produce a dunning notice. The XML carries the sum of both in the field for amounts already paid; check that this fits the kind of invoice you issue.
+
+## Fixed print view and editor originals
+
+A fixed print view is also written as PDF, Word file and HTML, all three with the same page images; the text documents that are generated separately stay searchable. To keep the exact result of an editor, export the file there and select it in the project under **Original editor exports (kept in this ZIP only)**. The files are placed unchanged in the folder `originals` of the ZIP archive. Check them before opening; they are not part of a team approval.
+
+Unpack the output and choose the files under **Compare exported copies** to compare them with the current generation. A new generation replaces the comparison data.
 
 ## Output checks
 

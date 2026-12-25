@@ -47,11 +47,11 @@ CLASS zcl_offer IMPLEMENTATION.
              `<MARGIN_RIGHT>20</MARGIN_RIGHT><MARGIN_BOTTOM>20</MARGIN_BOTTOM>` &&
              `<HEADER_AREA><LEFT>Example AG&#10;Offer {VBELN}</LEFT>` &&
              `<RIGHT>Page {page} of {pages}</RIGHT></HEADER_AREA>` &&
-             `<FOOTER_AREA><LEFT>Example AG · Musterstraße 1 · 12345 Musterstadt</LEFT>` &&
+             `<FOOTER_AREA><LEFT>Example AG · Sample Street 1 · 12345 Sample City</LEFT>` &&
              `<RIGHT>VAT id DE123456789</RIGHT><SIZE>7</SIZE></FOOTER_AREA>` &&
              `<FIRST_PAGE>X</FIRST_PAGE>` &&
              `<HEADER_FIRST><CENTER>EXAMPLE AG</CENTER><SIZE>20</SIZE></HEADER_FIRST>` &&
-             `<FOOTER_FIRST><LEFT>Example AG · Musterstraße 1 · 12345 Musterstadt</LEFT>` &&
+             `<FOOTER_FIRST><LEFT>Example AG · Sample Street 1 · 12345 Sample City</LEFT>` &&
              `<RIGHT>VAT id DE123456789</RIGHT><SIZE>7</SIZE></FOOTER_FIRST>` &&
              `<T_ELEMENT>` &&
              `<item><TYPE>TEXT</TYPE><TEXT>Offer {VBELN}</TEXT><FONT>Helvetica-Bold</FONT>` &&

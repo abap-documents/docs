@@ -14,9 +14,9 @@ DATA(ls_invoice) = VALUE zabapdoc_cl_adoc_einv=>ty_s_invoice(
   currency   = `EUR`
   seller     = VALUE #( name    = `ACME GmbH`
                         vat_id  = `DE123456789`
-                        address = VALUE #( line1 = `Musterstraße 1` city = `Berlin` post_code = `10115` country = `DE` ) )
+                        address = VALUE #( line1 = `Sample Street 1` city = `Berlin` post_code = `10115` country = `DE` ) )
   buyer      = VALUE #( name    = `Example AG`
-                        address = VALUE #( line1 = `Beispielweg 2` city = `Hamburg` post_code = `20095` country = `DE` ) )
+                        address = VALUE #( line1 = `Example Lane 2` city = `Hamburg` post_code = `20095` country = `DE` ) )
   t_line     = VALUE #( ( id = `1` name = `Service hours` quantity = 8 unit = `HUR` net_price = `95.00`
                           vat_category = `S` vat_rate = 19 ) ) ).
 

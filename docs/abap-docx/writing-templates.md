@@ -35,7 +35,7 @@ TYPES:
 DATA(lv_template) = zcl_sample_template=>build(
      `<w:p><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Dear {</w:t></w:r>`
   && `<w:proofErr w:type="spellStart"/>`
-  && `<w:r><w:rPr><w:b/><w:lang w:val="de-DE"/></w:rPr><w:t>NA</w:t></w:r>`
+  && `<w:r><w:rPr><w:b/><w:lang w:val="en-GB"/></w:rPr><w:t>NA</w:t></w:r>`
   && `<w:proofErr w:type="spellEnd"/>`
   && `<w:r><w:rPr><w:b/><w:noProof/></w:rPr><w:t>ME},</w:t></w:r></w:p>` ).
 

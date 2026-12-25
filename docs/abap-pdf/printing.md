@@ -33,7 +33,7 @@ ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text
 
 DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render(
                  val  = ls_form
-                 data = VALUE ty_s_letter( name = `ACME GmbH` city = `Musterstadt` ) ).
+                 data = VALUE ty_s_letter( name = `ACME GmbH` city = `Sample City` ) ).
 ```
 
 The text of a form class reads into such a structure with `parse( )`, and `stringify( )` writes it again - see [A form is a class](./form-class#the-text-of-a-form).
@@ -92,14 +92,14 @@ CLASS zcl_packing_list IMPLEMENTATION.
              `<item><NAME>MENGE</NAME><TITLE>Quantity</TITLE><WIDTH>25</WIDTH><ALIGN>R</ALIGN></item>` &&
              `</T_COLUMN><OPTIONS><T_SUM><item>MENGE</item></T_SUM></OPTIONS></item></T_ELEMENT>` &&
              `<T_TRANSLATION>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Packing list</TEXT><TRANSLATION>Packliste</TRANSLATION></item>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Packing list {VBELN}</TEXT>` &&
-             `<TRANSLATION>Packliste {VBELN}</TRANSLATION></item>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Page {page} of {pages}</TEXT>` &&
-             `<TRANSLATION>Seite {page} von {pages}</TRANSLATION></item>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Description</TEXT><TRANSLATION>Bezeichnung</TRANSLATION></item>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Quantity</TEXT><TRANSLATION>Menge</TRANSLATION></item>` &&
-             `<item><LANGUAGE>de</LANGUAGE><TEXT>Total</TEXT><TRANSLATION>Summe</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Packing list</TEXT><TRANSLATION>Liste de colisage</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Packing list {VBELN}</TEXT>` &&
+             `<TRANSLATION>Liste de colisage {VBELN}</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Page {page} of {pages}</TEXT>` &&
+             `<TRANSLATION>Page {page} sur {pages}</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Description</TEXT><TRANSLATION>Désignation</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Quantity</TEXT><TRANSLATION>Quantité</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Total</TEXT><TRANSLATION>Somme</TRANSLATION></item>` &&
              `</T_TRANSLATION></form>`.
 
   ENDMETHOD.
@@ -107,7 +107,7 @@ CLASS zcl_packing_list IMPLEMENTATION.
 ENDCLASS.
 ```
 
-<!-- picture: img/packing-list-de.png from lv_pdf crop dpi 72 -->
+<!-- picture: img/packing-list-fr.png from lv_pdf crop dpi 72 -->
 ```abap
 DATA(lo_form) = NEW zcl_packing_list( ).
 lo_form->vbeln = `80004711`.
@@ -115,17 +115,17 @@ lo_form->t_items = VALUE #( ( matnr = `M-01` arktx = `Pump` menge = 2 )
                             ( matnr = `M-02` arktx = `Hose` menge = 5 ) ).
 
 DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>print( data     = lo_form
-                                                  language = `de` ).
+                                                  language = `fr` ).
 ```
 
-![The packing list in German: the headline "Packliste 80004711", the column titles Material, Bezeichnung and Menge, the total row "Summe" with 7 and the footer "Seite 1 von 1"](./img/packing-list-de.png)
+![The packing list in French: the headline "Liste de colisage 80004711", the column titles Material, Désignation and Quantité, the total row "Somme" with 7 and the footer "Page 1 sur 1"](./img/packing-list-fr.png)
 
 Printed without `language`, or in a language the form has no rows for, the form is printed as it is written.
 
 ### How a text is found
 
 - A text is looked up as it stands in the form, exactly - `Packing list {VBELN}` is not `Packing list`. A text without a row stays as it is.
-- The language is not case-sensitive. A text asked for in `de-AT` that has no row in `de-AT` is taken from `de` - never the other way round.
+- The language is not case-sensitive. A text asked for in `fr-CA` that has no row in `fr-CA` is taken from `fr` - never the other way round.
 - The form's `LANGUAGE` is set to the one asked for, so it is also the language of the file.
 
 What is translated: the title, the header and the footer and the parts of their areas, the text of an element (not of a barcode - that is what it encodes), its `ALT`, the titles of the columns and the texts of the sums. A table prints four texts without being told - `Total`, `Subtotal`, `Carried forward` and `Brought forward` - and they are translated like the others, as `Total` above.

@@ -46,12 +46,12 @@ DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
     name               = `ACME GmbH`
     vat_id             = `DE123456789`
     electronic_address = VALUE #( id = `invoice@acme.example` scheme = `EM` )
-    address            = VALUE #( line1 = `Musterstraße 1` city = `Berlin` post_code = `10115` country = `DE` )
+    address            = VALUE #( line1 = `Sample Street 1` city = `Berlin` post_code = `10115` country = `DE` )
     contact            = VALUE #( name = `Accounts receivable` phone = `+49 30 1234567` email = `ar@acme.example` ) )
   buyer           = VALUE #(
     name               = `Example AG`
     electronic_address = VALUE #( id = `invoices@example.example` scheme = `EM` )
-    address            = VALUE #( line1 = `Beispielweg 2` city = `Hamburg` post_code = `20095` country = `DE` ) )
+    address            = VALUE #( line1 = `Example Lane 2` city = `Hamburg` post_code = `20095` country = `DE` ) )
   delivery        = VALUE #( date = `20270110` )
   payment         = VALUE #( means_code = `58`
                              t_account  = VALUE #( ( id = `DE21123456780000012345` ) )

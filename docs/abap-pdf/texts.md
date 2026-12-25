@@ -146,7 +146,7 @@ After a colon a placeholder says how its value is shown - in the date, time and 
 | `{MENGE:quantity:MEINS}` | The quantity with the decimals of the unit in the component `MEINS`, and the unit behind it |
 | `{MENGE:quantity:PC}` | The same with the unit as it is written |
 
-A placeholder with a format the library does not know - or a date that is none - stays as it is written. The format is the user's, not the language's: a form printed in German by a user with an English date format writes English dates.
+A placeholder with a format the library does not know - or a date that is none - stays as it is written. The format is the user's, not the language's: a form printed in French by a user with an English date format writes English dates.
 
 `amount` and `quantity` read the decimals of the currency or the unit from the system (tables TCURX and T006, or their CDS views on ABAP Cloud); an amount is converted from the two decimals it is kept with to those of its currency. They need that system: they do not run in the transpiled runtime, which is why the example above prints the amount with `number:2`.
 

@@ -104,7 +104,7 @@ ls_form-t_element = VALUE #( ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text te
 DATA(lo_pdf) = zabapdoc_cl_adoc_pdf_form=>build( ls_form ).
 lo_pdf->set_signature( signer   = NEW zcl_pdf_signer( )
                        reason   = `Approved`
-                       location = `Musterstadt` ).
+                       location = `Sample City` ).
 DATA(lv_pdf) = lo_pdf->render( ).
 ```
 
