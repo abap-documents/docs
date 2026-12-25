@@ -320,6 +320,10 @@
     "collapsed": true,
     "items": [
       {
+        "text": "zabapdoc_cl_adoc_templates",
+        "link": "/reference/abap-textblocks/zabapdoc_cl_adoc_templates"
+      },
+      {
         "text": "zabapdoc_cl_adoc_textblocks",
         "link": "/reference/abap-textblocks/zabapdoc_cl_adoc_textblocks"
       },
@@ -334,8 +338,24 @@
     "collapsed": true,
     "items": [
       {
+        "text": "zabapdoc_cl_adoc_brand",
+        "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_brand"
+      },
+      {
         "text": "zabapdoc_cl_adoc_business",
         "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_business"
+      },
+      {
+        "text": "zabapdoc_cl_adoc_checks",
+        "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_checks"
+      },
+      {
+        "text": "zabapdoc_cl_adoc_flow",
+        "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_flow"
+      },
+      {
+        "text": "zabapdoc_cl_adoc_layout",
+        "link": "/reference/abap-business-documents/zabapdoc_cl_adoc_layout"
       }
     ]
   },
@@ -354,68 +374,12 @@
     "collapsed": true,
     "items": [
       {
+        "text": "zabapdoc_cl_adoc_archive",
+        "link": "/reference/abap-output/zabapdoc_cl_adoc_archive"
+      },
+      {
         "text": "zabapdoc_cl_adoc_output",
         "link": "/reference/abap-output/zabapdoc_cl_adoc_output"
-      }
-    ]
-  },
-  {
-    "text": "abap-branding",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_brand",
-        "link": "/reference/abap-branding/zabapdoc_cl_adoc_brand"
-      }
-    ]
-  },
-  {
-    "text": "abap-templates",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_templates",
-        "link": "/reference/abap-templates/zabapdoc_cl_adoc_templates"
-      }
-    ]
-  },
-  {
-    "text": "abap-document-checks",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_checks",
-        "link": "/reference/abap-document-checks/zabapdoc_cl_adoc_checks"
-      }
-    ]
-  },
-  {
-    "text": "abap-document-flow",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_flow",
-        "link": "/reference/abap-document-flow/zabapdoc_cl_adoc_flow"
-      }
-    ]
-  },
-  {
-    "text": "abap-document-archive",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_archive",
-        "link": "/reference/abap-document-archive/zabapdoc_cl_adoc_archive"
-      }
-    ]
-  },
-  {
-    "text": "abap-layout",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "zabapdoc_cl_adoc_layout",
-        "link": "/reference/abap-layout/zabapdoc_cl_adoc_layout"
       }
     ]
   }

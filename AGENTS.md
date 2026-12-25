@@ -124,6 +124,11 @@ Where a task left a choice open, this is what was taken.
 - The daily pin update regenerates the reference and sample index. It runs the checks and
   prepares a review branch. Open the comparison link in the run summary to review the
   upstream changes, correct prose and submit the pull request.
+- **A chapter keeps its address when its class moves to another library.** The pages
+  `abap-branding/`, `abap-document-checks/`, `abap-document-flow/` and `abap-layout/` describe
+  classes of abap-business-documents, `abap-templates/` a class of abap-textblocks and
+  `abap-document-archive/` a class of abap-output: the folder is the address of the page, not a
+  pinned library. The reference follows the library (`/reference/<library>/<class>`).
 - **The samples are not in the reference**: they are examples, not a library to call. Their
   classes are still known to `check:examples` and `check:api-names`.
 - **The samples page is generated from the README of samples**, section "The samples": per

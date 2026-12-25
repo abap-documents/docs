@@ -122,20 +122,25 @@ At `663a327` of [abap-documents/abap-html](https://github.com/abap-documents/aba
 
 ## abap-textblocks
 
-At `b21214f` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/b21214f7f1883cb5d566e731c11920d4d45cf47f).
+At `ab22988` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/ab22988da6dede2ca211b35e16b54fff8fe1db47).
 
 | Class | |
 | --- | --- |
+| [`zabapdoc_cl_adoc_templates`](./abap-textblocks/zabapdoc_cl_adoc_templates) |  |
 | [`zabapdoc_cl_adoc_textblocks`](./abap-textblocks/zabapdoc_cl_adoc_textblocks) | Reusable paragraphs. |
 | [`zabapdoc_cx_adoc_textblocks`](./abap-textblocks/zabapdoc_cx_adoc_textblocks) |  |
 
 ## abap-business-documents
 
-At `00e0954` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/00e0954f3e4256b75f339a48f44a6b723cd96d07).
+At `ee826a0` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/ee826a0530e7b33aaffd1594aa6278013dc8ff7a).
 
 | Class | |
 | --- | --- |
+| [`zabapdoc_cl_adoc_brand`](./abap-business-documents/zabapdoc_cl_adoc_brand) |  |
 | [`zabapdoc_cl_adoc_business`](./abap-business-documents/zabapdoc_cl_adoc_business) |  |
+| [`zabapdoc_cl_adoc_checks`](./abap-business-documents/zabapdoc_cl_adoc_checks) |  |
+| [`zabapdoc_cl_adoc_flow`](./abap-business-documents/zabapdoc_cl_adoc_flow) |  |
+| [`zabapdoc_cl_adoc_layout`](./abap-business-documents/zabapdoc_cl_adoc_layout) |  |
 
 ## abap-sap-integration
 
@@ -147,59 +152,12 @@ At `e79a6e1` of [abap-documents/abap-sap-integration](https://github.com/abap-do
 
 ## abap-output
 
-At `ae873d8` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/ae873d8c9242edc03c20d7208e9bfcecf5e39510).
+At `0915b6e` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/0915b6e87622c747e7400fdab637416af4a8d266).
 
 | Class | |
 | --- | --- |
+| [`zabapdoc_cl_adoc_archive`](./abap-output/zabapdoc_cl_adoc_archive) |  |
 | [`zabapdoc_cl_adoc_output`](./abap-output/zabapdoc_cl_adoc_output) |  |
-
-## abap-branding
-
-At `6175709` of [abap-documents/abap-branding](https://github.com/abap-documents/abap-branding/tree/617570973288b424a739604b3a5f65171efdbadb).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_brand`](./abap-branding/zabapdoc_cl_adoc_brand) |  |
-
-## abap-templates
-
-At `35ec146` of [abap-documents/abap-templates](https://github.com/abap-documents/abap-templates/tree/35ec1467134ffc57ee0d9d4c09a257cc3a3b38b4).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_templates`](./abap-templates/zabapdoc_cl_adoc_templates) |  |
-
-## abap-document-checks
-
-At `ced5481` of [abap-documents/abap-document-checks](https://github.com/abap-documents/abap-document-checks/tree/ced5481b46a9731a12dd48877d2369c6f252870b).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_checks`](./abap-document-checks/zabapdoc_cl_adoc_checks) |  |
-
-## abap-document-flow
-
-At `eaf078a` of [abap-documents/abap-document-flow](https://github.com/abap-documents/abap-document-flow/tree/eaf078a8b0544f8b6d555922000d4658b8d5ce16).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_flow`](./abap-document-flow/zabapdoc_cl_adoc_flow) |  |
-
-## abap-document-archive
-
-At `c263812` of [abap-documents/abap-document-archive](https://github.com/abap-documents/abap-document-archive/tree/c263812746dd9b472fcfc4b7d214cc509058fa9d).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_archive`](./abap-document-archive/zabapdoc_cl_adoc_archive) |  |
-
-## abap-layout
-
-At `b03e3ab` of [abap-documents/abap-layout](https://github.com/abap-documents/abap-layout/tree/b03e3aba797fc9f8088b480bd4adcd8f3c869ac9).
-
-| Class | |
-| --- | --- |
-| [`zabapdoc_cl_adoc_layout`](./abap-layout/zabapdoc_cl_adoc_layout) |  |
 
 :::
 

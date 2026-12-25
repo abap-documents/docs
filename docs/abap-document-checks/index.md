@@ -16,4 +16,6 @@ DATA(issues) = zabapdoc_cl_adoc_checks=>compare(
 
 The discrepancy produces a TOTALS error. The byte limit defaults to 10 MiB. A zero byte count means unknown size and produces a warning. Extract values independently for each document. Use separate checks for price-free documents.
 
-[API](../reference/abap-document-checks/zabapdoc_cl_adoc_checks) · [Installation](../get-started/business)
+`zabapdoc_cl_adoc_checks` is part of [abap-business-documents](../abap-business-documents/) and is installed with it. On `main` the class moved there unchanged from the repository abap-document-checks, so calling code stays as it is. Uninstall a separate abap-document-checks package before you pull abap-business-documents, so that the class belongs to one package only. No release tag holds the class there yet - see [Merged libraries](../get-started/releases#merged-libraries).
+
+[API](../reference/abap-business-documents/zabapdoc_cl_adoc_checks) · [Installation](../get-started/business)

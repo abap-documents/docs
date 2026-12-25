@@ -5,10 +5,10 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 | Browser app | Task | Repository |
 | --- | --- | --- |
 | [Document Studio](https://abap-documents.github.io/app-document-studio/) | Open tools, star templates and compare German and English text. | [Install](https://github.com/abap-documents/app-document-studio) |
-| [Document flow](https://abap-documents.github.io/app-document-studio/flow.html) | Review allocations and post simulated payments. | [Model](https://github.com/abap-documents/abap-document-flow) |
+| [Document flow](https://abap-documents.github.io/app-document-studio/flow.html) | Review allocations and post simulated payments. | [Source](https://github.com/abap-documents/app-document-studio) |
 | [Document archive](https://abap-documents.github.io/app-document-archive/) | Review and approve a local revision. | [Source](https://github.com/abap-documents/app-document-archive) |
 | [Output manager](https://abap-documents.github.io/app-output-manager/) | Retry and confirm simulated deliveries. | [Source](https://github.com/abap-documents/app-output-manager) |
-| [Dynamic layout](https://abap-documents.github.io/app-pdf-form-editor/dynamic.html) | Bind a table and export PDF, Word and HTML. | [Model](https://github.com/abap-documents/abap-layout) |
+| [Dynamic layout](https://abap-documents.github.io/app-pdf-form-editor/dynamic.html) | Bind a table and export PDF, Word and HTML. | [Renderer](https://github.com/abap-documents/abap-layout) |
 | [Document Compare](https://abap-documents.github.io/app-document-compare/) | Compare local PDF, Word, HTML and text files. | [Source](https://github.com/abap-documents/app-document-compare) |
 | [PDF form editor](https://abap-documents.github.io/app-pdf-form-editor/) | Design PDF forms in the browser. | [Install](https://github.com/abap-documents/app-pdf-form-editor) |
 | [Word templates](https://abap-documents.github.io/app-docx-template-editor/) | Inspect fields, generate ABAP types and fill a delivery note. | [Install](https://github.com/abap-documents/app-docx-template-editor) |

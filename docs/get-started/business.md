@@ -4,11 +4,14 @@ For one format, install just its library. For a multi-format order use the [rele
 
 ## Install in order
 
-1. Install abap-einvoice, abap-pdf, abap-docx, abap-html, abap-label, abap-chart, abap-branding, abap-templates and abap-document-checks with abapGit. Give each its own package and use the same release family throughout.
-2. Install [abap-business-documents](https://github.com/abap-documents/abap-business-documents). Call `zabapdoc_cl_adoc_business=>render` with the invoice structure. Start with `zabapdoc_cl_adoc_einv_demo=>invoice` for synthetic examples. The renderer recalculates line amounts and totals. It returns XML, a summary PDF, a Word confirmation, HTML, ZPL and an SVG chart. A summary PDF does not contain invoice XML.
+1. Install abap-einvoice, abap-pdf, abap-docx, abap-html, abap-label and abap-chart with abapGit. Give each its own package and use the same release family throughout.
+2. Install [abap-business-documents](https://github.com/abap-documents/abap-business-documents). Call `zabapdoc_cl_adoc_business=>render` with the invoice structure. Start with `zabapdoc_cl_adoc_einv_demo=>invoice` for synthetic examples. The renderer recalculates line amounts and totals. It returns XML, a summary PDF, a Word confirmation, HTML, ZPL and an SVG chart. A summary PDF does not contain invoice XML. The package also holds the [brand profiles](../abap-branding/), the [document checks](../abap-document-checks/), the [allocation check](../abap-document-flow/) and the [layout check](../abap-layout/).
 3. For an SAP source, optionally install [abap-sap-integration](https://github.com/abap-documents/abap-sap-integration). Supply authorized rows and a header. Convert price units and currencies upstream. Reject duplicate item numbers and reconcile tax totals with the source before rendering.
-4. For delivery, optionally install [abap-output](https://github.com/abap-documents/abap-output). Implement the destination in your environment. Keep durable request IDs, access checks and transaction control there. Queue state is in memory. An accepted job still needs delivery confirmation.
-5. For [apps](./apps) follow each README for abap2UI5 dependencies. Browser tools need no SAP installation.
+4. For delivery, optionally install [abap-output](https://github.com/abap-documents/abap-output). Implement the destination in your environment. Keep durable request IDs, access checks and transaction control there. Queue state is in memory. An accepted job still needs delivery confirmation. The package also holds the [state check of the archive](../abap-document-archive/).
+5. For approved texts, optionally install [abap-textblocks](https://github.com/abap-documents/abap-textblocks). It needs no other library and holds the [template selection](../abap-templates/).
+6. For [apps](./apps) follow each README for abap2UI5 dependencies. Browser tools need no SAP installation.
+
+This is the order on `main` and `702`. There abap-branding, abap-document-checks, abap-document-flow, abap-layout, abap-templates and abap-document-archive are no longer installed: their classes are part of the packages above. Uninstall their packages before you pull, so that each class belongs to one package only. The release tags are older and still need them - see [Merged libraries](./releases#merged-libraries).
 
 ## Troubleshooting
 
@@ -58,7 +61,7 @@ DATA(files) = zabapdoc_cl_adoc_business=>compose(
 DATA(issues) = zabapdoc_cl_adoc_business=>verify( files ).
 ```
 
-Use the [template catalog](https://github.com/abap-documents/abap-templates) to resolve approved plain text for the company, date and language. The [checks library](https://github.com/abap-documents/abap-document-checks) compares normalized values. Extract those values independently when testing another document. The check on the example above reads back invoice XML.
+Use the [template catalog](../abap-templates/) of abap-textblocks to resolve approved plain text for the company, date and language. The [document checks](../abap-document-checks/) of abap-business-documents compare normalized values. Extract those values independently when testing another document. The check on the example above reads back invoice XML.
 
 ## Continue a document
 
@@ -72,7 +75,7 @@ Use `reference` for the previous document in a chain. Starting with abap-busines
 
 Keep the agreed net price when splitting a shipment. For ten units at 20.00 with a unit discount of 1.00 and a volume discount of 5%, the agreed unit price is 18.05. Five units at 19% tax cost 107.40. Reconcile the last payment with the order total when rounding differs.
 
-Use [Document Compare](https://abap-documents.github.io/app-document-compare/) for a local review. Archive the original package and record approval of that exact revision. See the [archive example](https://github.com/abap-documents/abap-document-archive) for a local simulation.
+Use [Document Compare](https://abap-documents.github.io/app-document-compare/) for a local review. Archive the original package and record approval of that exact revision. See the [archive example](https://github.com/abap-documents/abap-output/blob/main/worker/archive.py) of abap-output for a local simulation.
 
 ## Allocate two deliveries
 
@@ -84,7 +87,7 @@ To import from Studio, use distinct line names and locked unit prices. Create de
 
 ## Choose a layout
 
-Keep existing ABAP form classes and Adobe imports in the fixed PDF editor. Use Dynamic layout for repeating tables and content that flows across pages. For a table, bind a JSON array and list the row keys separated by vertical bars. Save a layout JSON file to reuse the design. Export the resolved blocks as ABAP for the layout library. Inspect the PDF and Word files separately because page breaks can differ.
+Keep existing ABAP form classes and Adobe imports in the fixed PDF editor. Use Dynamic layout for repeating tables and content that flows across pages. For a table, bind a JSON array and list the row keys separated by vertical bars. Save a layout JSON file to reuse the design. Export the resolved blocks as ABAP for the [layout check](../abap-layout/) of abap-business-documents. Inspect the PDF and Word files separately because page breaks can differ.
 
 ## Review and queue a file
 

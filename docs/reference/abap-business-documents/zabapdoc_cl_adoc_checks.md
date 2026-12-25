@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-document-checks](/abap-document-checks/) at `ced5481` - source: [zabapdoc_cl_adoc_checks.clas.abap](https://github.com/abap-documents/abap-document-checks/blob/ced5481b46a9731a12dd48877d2369c6f252870b/src/zabapdoc_cl_adoc_checks.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `ee826a0` - source: [zabapdoc_cl_adoc_checks.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/ee826a0530e7b33aaffd1594aa6278013dc8ff7a/src/zabapdoc_cl_adoc_checks.clas.abap)
 
 ## Methods
 

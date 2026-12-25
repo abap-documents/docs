@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-document-flow](/abap-document-flow/) at `eaf078a` - source: [zabapdoc_cl_adoc_flow.clas.abap](https://github.com/abap-documents/abap-document-flow/blob/eaf078a8b0544f8b6d555922000d4658b8d5ce16/src/zabapdoc_cl_adoc_flow.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `ee826a0` - source: [zabapdoc_cl_adoc_flow.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/ee826a0530e7b33aaffd1594aa6278013dc8ff7a/src/zabapdoc_cl_adoc_flow.clas.abap)
 
 ## Methods
 

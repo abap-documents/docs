@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-layout](/abap-layout/) at `b03e3ab` - source: [zabapdoc_cl_adoc_layout.clas.abap](https://github.com/abap-documents/abap-layout/blob/b03e3aba797fc9f8088b480bd4adcd8f3c869ac9/src/zabapdoc_cl_adoc_layout.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `ee826a0` - source: [zabapdoc_cl_adoc_layout.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/ee826a0530e7b33aaffd1594aa6278013dc8ff7a/src/zabapdoc_cl_adoc_layout.clas.abap)
 
 ## Methods
 
