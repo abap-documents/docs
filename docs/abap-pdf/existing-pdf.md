@@ -29,7 +29,7 @@ DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>new_form( ).
 ls_form-margin_top = 50.
 ls_form-background = lv_letterhead.
 ls_form-t_element = VALUE #(
-  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = |Example AG\nExample Lane 2\n54321 Beispielstadt| )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = |Example AG\nExample Lane 2\n54321 Example City| )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-spacer h = 15 )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Order confirmation 4711` )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `Thank you for your order. We deliver in week 3.` ) ).
