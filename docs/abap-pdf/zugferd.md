@@ -85,10 +85,10 @@ DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( VALUE #(
   currency   = `EUR`
   seller     = VALUE #( name    = `ACME GmbH`
                         vat_id  = `DE123456789`
-                        address = VALUE #( line1 = `Musterstraße 1` city = `Musterstadt`
+                        address = VALUE #( line1 = `Sample Street 1` city = `Sample City`
                                            post_code = `12345` country = `DE` ) )
   buyer      = VALUE #( name    = `Example AG`
-                        address = VALUE #( line1 = `Beispielweg 2` city = `Beispielstadt`
+                        address = VALUE #( line1 = `Example Lane 2` city = `Beispielstadt`
                                            post_code = `54321` country = `DE` ) )
   payment    = VALUE #( means_code = `58` )
   t_line     = VALUE #( ( id = `1` name = `Pump` quantity = 12 unit = `C62`

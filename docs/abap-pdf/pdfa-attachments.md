@@ -14,7 +14,7 @@ ls_form-pdfa = abap_true.
 ls_form-fallback_font = zabapdoc_cl_adoc_pdf_font_emb=>regular( ).
 ls_form-t_element = VALUE #(
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text size = 14 text = `Delivery note 80004711` )
-  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `ACME GmbH, Musterstraße 1, 12345 Musterstadt` )
+  ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-text text = `ACME GmbH, Sample Street 1, 12345 Sample City` )
   ( type = zabapdoc_cl_adoc_pdf_form=>cs_type-barcode text = `(00)34012345000000001` size = 8 ) ).
 DATA(lv_pdf) = zabapdoc_cl_adoc_pdf_form=>render( ls_form ).
 ```

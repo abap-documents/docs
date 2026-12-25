@@ -30,7 +30,7 @@ DATA(lv_template) = zcl_sample_template=>build(
 DATA(ls_order) = VALUE ty_s_order( number   = `4711`
                                    date     = `20261216`
                                    customer = VALUE #( name = `ACME GmbH` )
-                                   address  = |Musterstraße 1\n12345 Example Town|
+                                   address  = |Sample Street 1\n12345 Example Town|
                                    netwr    = `1234.50`
                                    waers    = `EUR` ).
 
@@ -89,7 +89,7 @@ ENDCLASS.
 Run under the transpiler of the unit tests, the main document of the result is:
 
 ```xml
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t xml:space="preserve">Order 4711 of 12/16/2026</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">ACME GmbH</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Musterstraße 1</w:t><w:br/><w:t xml:space="preserve">12345 Example Town</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Total: 1234.50 EUR</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t xml:space="preserve">Order 4711 of 12/16/2026</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">ACME GmbH</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Sample Street 1</w:t><w:br/><w:t xml:space="preserve">12345 Example Town</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Total: 1234.50 EUR</w:t></w:r></w:p><w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>
 ```
 
 The date and the amount are in the format of the user who runs the code; under the transpiler that is `12/16/2026` and `1234.50`.

@@ -14,7 +14,7 @@ lo_label->box( x = 1 y = 1 width = 78 height = 48 thickness = '0.5' ).
 lo_label->box( x = 62 y = 4 width = 14 height = 6 thickness = 3 ).
 lo_label->text( x = 4 y = 4 height = 6 text = `Example AG` ).
 
-lo_label->text( x = 4 y = 14 height = 4 text = `Musterstraße 1` ).
+lo_label->text( x = 4 y = 14 height = 4 text = `Sample Street 1` ).
 lo_label->text( x = 4 y = 20 height = 4 width = 3 text = `12345 Example City` ).
 
 " a horizontal, a vertical and a diagonal line
@@ -217,7 +217,7 @@ Every check is made when an element is added, so `render( )` and `preview( )` do
 ^FO8,8^GB624,384,4,B,0^FS
 ^FO496,32^GB112,48,24,B,0^FS
 ^FO32,32^A0N,48,48^FDExample AG^FS
-^FO32,112^A0N,32,32^FDMusterstraße 1^FS
+^FO32,112^A0N,32,32^FDSample Street 1^FS
 ^FO32,160^A0N,32,24^FD12345 Example City^FS
 ^FO8,216^GB624,2,2,B,0^FS
 ^FO400,216^GB2,176,2,B,0^FS

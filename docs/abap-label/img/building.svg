@@ -3,7 +3,7 @@
 <rect x="10" y="10" width="620" height="380" fill="none" stroke="#000" stroke-width="4"/>
 <rect x="496" y="32" width="112" height="48" fill="#000"/>
 <text transform="translate(32,32)" y="38.4" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="48" xml:space="preserve">Example AG</text>
-<text transform="translate(32,112)" y="25.6" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve">Musterstraße 1</text>
+<text transform="translate(32,112)" y="25.6" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve">Sample Street 1</text>
 <text transform="translate(32,160) scale(0.75,1)" y="25.6" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-weight="bold" font-size="32" xml:space="preserve">12345 Example City</text>
 <rect x="8" y="216" width="624" height="2" fill="#000"/>
 <rect x="400" y="216" width="2" height="176" fill="#000"/>
