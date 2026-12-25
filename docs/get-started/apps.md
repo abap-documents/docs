@@ -15,13 +15,12 @@ Use a sample document in the hosted tools. For an SAP installation, follow the d
 | [E-invoice viewer](https://abap-documents.github.io/app-einvoice-viewer/) | Extract XML and review validation findings. | [Install](https://github.com/abap-documents/app-einvoice-viewer) |
 | [Label editor](https://abap-documents.github.io/app-label-editor/) | Position text and barcodes and export ZPL. | [Install](https://github.com/abap-documents/app-label-editor) |
 | [Chart editor](https://abap-documents.github.io/app-chart-editor/) | Build charts and dated trends from CSV. | [Install](https://github.com/abap-documents/app-chart-editor) |
-| [Text blocks](https://abap-documents.github.io/app-textblock-editor/) | Reuse paragraphs in PDF, Word and HTML. | [Install](https://github.com/abap-documents/app-textblock-editor) |
-| [HTML editor](https://abap-documents.github.io/app-html-editor/) | Preview a report or email body and export its source. | [Install](https://github.com/abap-documents/app-html-editor) |
+| [Text blocks](https://abap-documents.github.io/app-textblock-editor/) | Reuse paragraphs in PDF, Word and HTML, or [frame one as an email body](https://abap-documents.github.io/app-textblock-editor/?frame=1) and export its source. | [Install](https://github.com/abap-documents/app-textblock-editor) |
 
 ## Start with one order
 
 [Open an order project](https://abap-documents.github.io/app-document-studio/projects.html?template=quotation-ready).
-Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the HTML and text editors. Return a snapshot to keep selected editor fields with the order.
+Change the buyer, order ID and item rows. Select a message and save a revision before opening an editor. The six downloads share the same order. The correspondence preview is a separate editable starting point for the text block editor, which HTML opens with its email frame. Return a snapshot to keep selected editor fields with the order.
 
 The browser demo keeps fictional bank details and tax IDs. Edit the dates, currency and individual VAT rates in the project. Use synthetic data only. Project revisions persist locally until removed. Transfers use the same tab and expire for import after one minute. Export JSON before moving to another browser.
 
@@ -30,7 +29,7 @@ See [installation and data flow](./business).
 ## Try a complete workflow
 
 1. Open Studio and edit a translation. Keep the same placeholders on both sides. Save a draft, submit it for review and approve the unchanged version.
-2. Export a language as TXT and open it in the text block or HTML editor. Enter a value for each field. Choose Preview and inspect the output before downloading.
+2. Export a language as TXT and open it in the text block editor; tick Email frame there for an HTML message. Enter a value for each field. Choose Preview and inspect the output before downloading.
 3. For Word, use Delivery example and paste the resolved text into the optional note. The sample supplies the repeated items. A replacement image requires a picture with alternative text `{LOGO}` in a compatible delivery template.
 
 Studio saves favorites, recent tools and explicitly saved versions in browser storage shared by the Pages origin. Export individual versions as JSON before clearing storage. Review labels and validity dates are for planning. They do not enforce permissions or control publication.
