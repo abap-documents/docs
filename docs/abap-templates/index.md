@@ -15,4 +15,8 @@ DATA(bound) = zabapdoc_cl_adoc_templates=>bind(
 
 The English entry provides the fallback. Check the selection and the binding error before using the result. Binding returns plain text. Escape values for the target format. Keep each catalog limited to the authorized tenant.
 
-[API](../reference/abap-templates/zabapdoc_cl_adoc_templates) · [Installation](../get-started/business)
+`zabapdoc_cl_adoc_templates` is part of [abap-textblocks](../abap-textblocks/) and is installed with it; abap-textblocks needs no other library. On `main` the class moved there unchanged from the repository abap-templates, so calling code stays as it is. Uninstall a separate abap-templates package before you pull abap-textblocks, so that the class belongs to one package only. No release tag holds the class there yet - see [Merged libraries](../get-started/releases#merged-libraries).
+
+A document template marks a value as <code v-pre>{{NAME}}</code>. A text block of the same package marks it as `&NAME&`.
+
+[API](../reference/abap-textblocks/zabapdoc_cl_adoc_templates) · [Installation](../abap-textblocks/)

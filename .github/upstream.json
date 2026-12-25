@@ -33,12 +33,12 @@
     {
       "name": "abap-textblocks",
       "repository": "https://github.com/abap-documents/abap-textblocks",
-      "commit": "b21214f7f1883cb5d566e731c11920d4d45cf47f"
+      "commit": "ab22988da6dede2ca211b35e16b54fff8fe1db47"
     },
     {
       "name": "abap-business-documents",
       "repository": "https://github.com/abap-documents/abap-business-documents",
-      "commit": "00e0954f3e4256b75f339a48f44a6b723cd96d07"
+      "commit": "ee826a0530e7b33aaffd1594aa6278013dc8ff7a"
     },
     {
       "name": "abap-sap-integration",
@@ -48,37 +48,7 @@
     {
       "name": "abap-output",
       "repository": "https://github.com/abap-documents/abap-output",
-      "commit": "ae873d8c9242edc03c20d7208e9bfcecf5e39510"
-    },
-    {
-      "name": "abap-branding",
-      "repository": "https://github.com/abap-documents/abap-branding",
-      "commit": "617570973288b424a739604b3a5f65171efdbadb"
-    },
-    {
-      "name": "abap-templates",
-      "repository": "https://github.com/abap-documents/abap-templates",
-      "commit": "35ec1467134ffc57ee0d9d4c09a257cc3a3b38b4"
-    },
-    {
-      "name": "abap-document-checks",
-      "repository": "https://github.com/abap-documents/abap-document-checks",
-      "commit": "ced5481b46a9731a12dd48877d2369c6f252870b"
-    },
-    {
-      "name": "abap-document-flow",
-      "repository": "https://github.com/abap-documents/abap-document-flow",
-      "commit": "eaf078a8b0544f8b6d555922000d4658b8d5ce16"
-    },
-    {
-      "name": "abap-document-archive",
-      "repository": "https://github.com/abap-documents/abap-document-archive",
-      "commit": "c263812746dd9b472fcfc4b7d214cc509058fa9d"
-    },
-    {
-      "name": "abap-layout",
-      "repository": "https://github.com/abap-documents/abap-layout",
-      "commit": "b03e3aba797fc9f8088b480bd4adcd8f3c869ac9"
+      "commit": "0915b6e87622c747e7400fdab637416af4a8d266"
     },
     {
       "name": "samples",

@@ -35,8 +35,9 @@ objects live under `/src/`.
 
 ## No library needs another one
 
-Every library installs alone. Whatever a library needs from the system goes through a context
-class of its own, which is part of its repository, so no other repository has to be pulled first.
+Every library of the table above installs alone. Whatever a library needs from the system goes
+through a context class of its own, which is part of its repository, so no other repository has
+to be pulled first.
 
 Two libraries can work together, and then both are installed:
 
@@ -44,6 +45,9 @@ Two libraries can work together, and then both are installed:
   [ZUGFeRD files](/abap-pdf/zugferd);
 - a chart of abap-chart is an SVG picture that abap-pdf can draw - see
   [A chart in a PDF](/abap-chart/chart-in-pdf).
+
+abap-business-documents is built on six of these libraries and is pulled after them - see
+[Installation and data flow](./business).
 
 ## Update
 

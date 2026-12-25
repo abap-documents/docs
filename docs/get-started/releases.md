@@ -21,15 +21,37 @@ Choose a tag in abapGit to keep the same source between systems. For a 7.02 inst
 | abap-einvoice | [v0.6.0](https://github.com/abap-documents/abap-einvoice/releases/tag/v0.6.0) | [v0.6.0-702](https://github.com/abap-documents/abap-einvoice/tree/v0.6.0-702) |
 | abap-html | [v0.3.0](https://github.com/abap-documents/abap-html/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-html/tree/v0.3.0-702) |
 | abap-textblocks | [v0.3.0](https://github.com/abap-documents/abap-textblocks/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-textblocks/tree/v0.3.0-702) |
-| abap-branding | [v0.1.0](https://github.com/abap-documents/abap-branding/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-branding/tree/v0.1.0-702) |
-| abap-templates | [v0.1.0](https://github.com/abap-documents/abap-templates/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-templates/tree/v0.1.0-702) |
-| abap-document-checks | [v0.1.0](https://github.com/abap-documents/abap-document-checks/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0-702) |
+| abap-branding - [merged](#merged-libraries) | [v0.1.0](https://github.com/abap-documents/abap-branding/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-branding/tree/v0.1.0-702) |
+| abap-templates - [merged](#merged-libraries) | [v0.1.0](https://github.com/abap-documents/abap-templates/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-templates/tree/v0.1.0-702) |
+| abap-document-checks - [merged](#merged-libraries) | [v0.1.0](https://github.com/abap-documents/abap-document-checks/releases/tag/v0.1.0) | [v0.1.0-702](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0-702) |
 | abap-business-documents | [v0.5.0](https://github.com/abap-documents/abap-business-documents/releases/tag/v0.5.0) | [v0.5.0-702](https://github.com/abap-documents/abap-business-documents/tree/v0.5.0-702) |
 | abap-sap-integration | [v0.2.1](https://github.com/abap-documents/abap-sap-integration/releases/tag/v0.2.1) | [v0.2.1-702](https://github.com/abap-documents/abap-sap-integration/tree/v0.2.1-702) |
 | samples | [v0.2.0](https://github.com/abap-documents/samples/releases/tag/v0.2.0) | [v0.2.0-702](https://github.com/abap-documents/samples/tree/v0.2.0-702) |
 | abap-output | [v0.3.0](https://github.com/abap-documents/abap-output/releases/tag/v0.3.0) | [v0.3.0-702](https://github.com/abap-documents/abap-output/tree/v0.3.0-702) |
 
 The [document apps](./apps) follow a separate release cycle and use the abap2UI5 framework.
+
+## Merged libraries
+
+On `main` and `702`, the classes of six small libraries are part of three bigger ones. They moved unchanged, so calling code stays as it is.
+
+| Class | Its own repository, with its tag | Now part of |
+| --- | --- | --- |
+| `zabapdoc_cl_adoc_brand` | abap-branding, [v0.1.0](https://github.com/abap-documents/abap-branding/tree/v0.1.0) | abap-business-documents |
+| `zabapdoc_cl_adoc_checks` | abap-document-checks, [v0.1.0](https://github.com/abap-documents/abap-document-checks/tree/v0.1.0) | abap-business-documents |
+| `zabapdoc_cl_adoc_flow` | abap-document-flow, [v0.1.0](https://github.com/abap-documents/abap-document-flow/tree/v0.1.0) | abap-business-documents |
+| `zabapdoc_cl_adoc_layout` | abap-layout, [v0.2.0](https://github.com/abap-documents/abap-layout/tree/v0.2.0) | abap-business-documents |
+| `zabapdoc_cl_adoc_templates` | abap-templates, [v0.1.0](https://github.com/abap-documents/abap-templates/tree/v0.1.0) | abap-textblocks |
+| `zabapdoc_cl_adoc_archive` | abap-document-archive, [v0.1.0](https://github.com/abap-documents/abap-document-archive/tree/v0.1.0) | abap-output |
+
+No tag of abap-business-documents, abap-textblocks or abap-output holds these classes yet: every tag in the tables of this page is older than the merge. The changelogs of the three libraries name the release that brings them - 0.7.0 of abap-business-documents, 0.4.0 of abap-textblocks and 0.5.0 of abap-output - and none of these is tagged. So there are two installations that fit together:
+
+- **From tags.** Pull the three libraries at their tags and every small library you use from its own repository at its tag, with `-702` on an older system. At its tags from 0.3 on, abap-business-documents needs abap-branding, abap-templates and abap-document-checks pulled first.
+- **From `main` or `702`.** Pull the three libraries only. Uninstall the packages of the small libraries first, so that each class belongs to one package only. abap-business-documents no longer needs abap-templates there.
+
+Do not mix the two. The chapters and the reference of this site describe `main`.
+
+The Python archive example moved with its class: it is `worker/archive.py` of abap-output. The JavaScript renderer `layout.mjs` and its fonts are in the repository abap-layout - see [Document layouts](../abap-layout/).
 
 ## What differs between them
 
