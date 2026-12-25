@@ -11,6 +11,11 @@ export function readPins() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, '.github', 'upstream.json'), 'utf8')).libraries;
 }
 
+// The repository whose releases.json names the released tag of every library.
+export function readManifestPin() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, '.github', 'upstream.json'), 'utf8')).manifest;
+}
+
 // What the scripts need beside the libraries, pinned the same way.
 export function readTools() {
   return JSON.parse(fs.readFileSync(path.join(ROOT, '.github', 'upstream.json'), 'utf8')).tools ?? [];

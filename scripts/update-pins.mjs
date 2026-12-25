@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// update-pins - moves the pin of every library in .github/upstream.json to
-// the newest commit of its main and writes what moved, as the text of a
+// update-pins - moves the pin of every library in .github/upstream.json, and
+// of the release manifest, to the newest commit of its main and writes what moved, as the text of a
 // pull request, to the file given (or prints it). The tools stay as they
 // are. The workflow update-pins.yml runs it once a day.
 //
@@ -14,7 +14,7 @@ import { ROOT } from './lib/pins.mjs';
 const file = path.join(ROOT, '.github', 'upstream.json');
 const upstream = JSON.parse(fs.readFileSync(file, 'utf8'));
 const moved = [];
-for (const pin of upstream.libraries) {
+for (const pin of [...upstream.libraries, upstream.manifest]) {
   const out = execFileSync('git', ['ls-remote', pin.repository, 'refs/heads/main'], { encoding: 'utf8' }).trim();
   const head = out.split(/\s+/)[0];
   if (!/^[0-9a-f]{40}$/.test(head)) throw new Error(`update-pins: no main in ${pin.repository}`);
