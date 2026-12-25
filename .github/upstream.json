@@ -56,6 +56,12 @@
       "commit": "a50d6459d07cf23a1edf13a25d621d6236b320f2"
     }
   ],
+  "manifest": {
+    "name": "integration-tests",
+    "repository": "https://github.com/abap-documents/integration-tests",
+    "commit": "710f92be69cedcff8d7dace62bf651aff5eded03",
+    "for": "releases.json, the released tag of every library, for the table of get-started/releases"
+  },
   "tools": [
     {
       "name": "open-abap-core",

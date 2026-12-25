@@ -34,6 +34,7 @@ jobs:
       - run: npm run deps
       - run: npm run generate:reference
       - run: npm run generate:samples
+      - run: npm run generate:releases
       - run: npm run check
       - name: Prepare review branch
         env:

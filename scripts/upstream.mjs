@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Checks out every library of .github/upstream.json at its pinned commit
+// Checks out every library of .github/upstream.json, and the release manifest,
+// at its pinned commit
 // under .deps/<name>. A library that is at its pin already is left alone,
 // so a second run does nothing.
 //
@@ -10,12 +11,12 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readPins, readTools } from './lib/pins.mjs';
+import { ROOT, readPins, readManifestPin, readTools } from './lib/pins.mjs';
 
 const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 const wanted = process.argv.slice(2);
-const all = [...readPins(), ...(wanted.length > 0 ? readTools() : [])];
+const all = [...readPins(), readManifestPin(), ...(wanted.length > 0 ? readTools() : [])];
 const pins = all.filter((pin) => wanted.length === 0 || wanted.includes(pin.name));
 if (wanted.length > 0 && pins.length !== wanted.length) {
   console.error(`upstream: unknown library in ${wanted.join(', ')}`);
