@@ -64,4 +64,8 @@ MIT - see [LICENSE](LICENSE).
 
 ## German reading edition
 
-The German navigation opens a static snapshot under docs/public/deutsch. The edition uses local machine translation of the rendered guides and API pages with the Argos Translate English to German model 1.3. Code blocks and signatures are copied from the original pages. The language is unreviewed. Check the original linked above each article for authoritative technical detail. Update the translation snapshot after changes to the English sources.
+The German navigation opens a static snapshot of the guides under docs/public/deutsch. Most pages are a local machine translation of the rendered guides with the Argos Translate English to German model 1.3, and their language is unreviewed; the pages of the merged libraries and of get-started were rewritten by hand. Code blocks and signatures are copied from the original pages. Check the original linked above each article for authoritative technical detail.
+
+The reference has no German copy: it is generated from the classes at their pins, so a copy would be out of date with every moved pin. The German pages link to the English reference.
+
+`node scripts/translations.mjs` fails when an English guide or its German page changed: review both, then run it with `--record`.
