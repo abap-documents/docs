@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `5285dd8` - source: [zabapdoc_cl_adoc_einv_rule.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/5285dd8814431da17eb4bc7e6afd4c840d8b6b3d/src/zabapdoc_cl_adoc_einv_rule.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `7a7e9f7` - source: [zabapdoc_cl_adoc_einv_rule.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/7a7e9f77cb7de1fb05c9c5b2bef984bfc271e27f/src/zabapdoc_cl_adoc_einv_rule.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - the business rules of EN 16931&lt;/p&gt; The business rules of EN 16931, checked on the model - so they hold for CII and UBL alike. One method per rule, named after it; its ABAP Doc says in one sentence what the rule demands. Code and texts are this repository's own: the rules are written from the standard, the Schematron of CEN is not translated. Rules on the presence of an amount, a quantity, a price or a rate, and on the decimals of an amount, hold by the types of the model - a number of the model is never missing and an amount has 2 decimals. AGENTS.md lists them.
 

@@ -3,12 +3,12 @@
     {
       "name": "abap-pdf",
       "repository": "https://github.com/abap-documents/abap-pdf",
-      "commit": "3e91ecfbf7395b7835b0e93eed42912b9de1423d"
+      "commit": "102bad8a63d760636ab20a647b05bebbac5d7a75"
     },
     {
       "name": "abap-einvoice",
       "repository": "https://github.com/abap-documents/abap-einvoice",
-      "commit": "5285dd8814431da17eb4bc7e6afd4c840d8b6b3d"
+      "commit": "7a7e9f77cb7de1fb05c9c5b2bef984bfc271e27f"
     },
     {
       "name": "abap-docx",
@@ -33,33 +33,33 @@
     {
       "name": "abap-textblocks",
       "repository": "https://github.com/abap-documents/abap-textblocks",
-      "commit": "a31a0de0d792ff0b8afef10b25dd9d2537fd3c93"
+      "commit": "c70535939f23c1bd128e09764b5142746ce2b8fe"
     },
     {
       "name": "abap-business-documents",
       "repository": "https://github.com/abap-documents/abap-business-documents",
-      "commit": "7a618ace1f98b8d403f7037e68d4f251d3ec7dfc"
+      "commit": "e193a54891c73791f62e4762e05d0add972de5e9"
     },
     {
       "name": "abap-sap-integration",
       "repository": "https://github.com/abap-documents/abap-sap-integration",
-      "commit": "a6280dacd73af1077b2c8e4ea46cd8d8727ec4ea"
+      "commit": "436e7149e94f0e736dbd2ed3b210460e8ac27f4a"
     },
     {
       "name": "abap-output",
       "repository": "https://github.com/abap-documents/abap-output",
-      "commit": "26b98e0216b51abfe77db85b56e0478f6eae1db9"
+      "commit": "e16fd60906f3e7833690884dce6ed930cfe99a6c"
     },
     {
       "name": "samples",
       "repository": "https://github.com/abap-documents/samples",
-      "commit": "7284ea7901a2c0b7071c36c6f15c017003d3a95e"
+      "commit": "1daaaed78c843c2e5573146c70199af7444c9287"
     }
   ],
   "manifest": {
     "name": "integration-tests",
     "repository": "https://github.com/abap-documents/integration-tests",
-    "commit": "6d11ba471fcad62c943232a750bb779216bbc7d2",
+    "commit": "72acaca958cb4824b47dac2b2c511b87d7d0573e",
     "for": "releases.json, the released tag of every library, for the table of get-started/releases"
   },
   "tools": [

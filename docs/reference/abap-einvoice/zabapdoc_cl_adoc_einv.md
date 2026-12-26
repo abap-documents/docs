@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `5285dd8` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/5285dd8814431da17eb4bc7e6afd4c840d8b6b3d/src/zabapdoc_cl_adoc_einv.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `7a7e9f7` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/7a7e9f77cb7de1fb05c9c5b2bef984bfc271e27f/src/zabapdoc_cl_adoc_einv.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - write, read and validate&lt;/p&gt; The facade of the e-invoice classes and the types of the model: the invoice of EN 16931 as ABAP data. Every field is named after what it is; its ABAP Doc names the business term (BT-n) or business group (BG-n) it holds, so that a rule and a mapping can be traced. AGENTS.md lists every business term with its field.
 

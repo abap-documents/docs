@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/3e91ecfbf7395b7835b0e93eed42912b9de1423d/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
 
 ## Methods
 
@@ -34,11 +34,14 @@ Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_lay
 | [`page`](#page) | The page the cursor is on, for drawing at a fixed position; the first call creates the first page |
 | [`indent`](#indent) | Move the left margin - a list, a quotation: what follows starts further to the right, until it is moved back |
 | [`margin_left`](#margin-left) | The left margin, as set_margins( ) and indent( ) left it |
+| [`width`](#width) | The room between the left and the right margin on the page the cursor is on, as set_margins( ) and indent( ) left it |
+| [`height`](#height) | The room between the top and the bottom margin on that page |
 | [`y`](#y) | The cursor: where the next line starts, from the top of the page |
 | [`set_y`](#set-y) | Move the cursor |
 | [`set_font_styles`](#set-font-styles) | The fonts of the cuts that markup asks for (&amp;lt;b&amp;gt;, &amp;lt;i&amp;gt;, both); a cut that is not set is the current font - of a standard font its cut |
 | [`rich_text`](#rich-text) | A text with markup, wrapped at the right margin like text( ): &amp;lt;b&amp;gt;bold&amp;lt;/b&amp;gt;, &amp;lt;i&amp;gt;italic&amp;lt;/i&amp;gt;, &amp;lt;u&amp;gt;underlined&amp;lt;/u&amp;gt;, &amp;lt;color=CC0000&amp;gt;red&amp;lt;/color&amp;gt;, nested as they are opened; a `&lt;` that opens none of them is a `&lt;` |
 | [`wrap_markup`](#wrap-markup) | The lines a text with markup breaks into at a width; every line is a text with markup of its own, for markup_line( ) |
+| [`markup_lines`](#markup-lines) | The lines a text with markup has by its line feeds, each a text with markup of its own: a tag that is open where a line ends is open in the next one again |
 | [`markup_line`](#markup-line) | One line of a text with markup on a page, in the current font and size |
 | [`wrap`](#wrap) | The lines a text breaks into at a width, in the current font. |
 
@@ -274,6 +277,22 @@ Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_lay
 | --- | --- | --- | --- | --- |
 | `result` | returning | `f` |  |  |
 
+### width
+
+*Instance method.* The room between the left and the right margin on the page the cursor is on, as set_margins( ) and indent( ) left it
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `f` |  |  |
+
+### height
+
+*Instance method.* The room between the top and the bottom margin on that page
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `f` |  |  |
+
 ### y
 
 *Instance method.* The cursor: where the next line starts, from the top of the page
@@ -321,6 +340,15 @@ Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_lay
 | --- | --- | --- | --- | --- |
 | `val` | importing | `clike` |  | the text, without line feeds |
 | `width` | importing | `numeric` |  | the width of a line |
+| `result` | returning | `string_table` |  |  |
+
+### markup_lines
+
+*Static method.* The lines a text with markup has by its line feeds, each a text with markup of its own: a tag that is open where a line ends is open in the next one again
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `clike` |  | the text |
 | `result` | returning | `string_table` |  |  |
 
 ### markup_line

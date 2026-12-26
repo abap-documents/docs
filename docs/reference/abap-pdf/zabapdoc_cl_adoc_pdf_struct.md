@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_struct.clas.abap](https://github.com/abap-documents/abap-pdf/blob/3e91ecfbf7395b7835b0e93eed42912b9de1423d/src/zabapdoc_cl_adoc_pdf_struct.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_struct.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_struct.clas.abap)
 
 ## Methods
 
@@ -15,6 +15,7 @@ Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_str
 | [`add`](#add) | A new element |
 | [`open`](#open) | Open an element: what is added from now on belongs to it, until close( ) |
 | [`close`](#close) | Close the open element: the one that was open before is again |
+| [`last_element`](#last-element) | How many elements there are: the number of the last one |
 | [`current`](#current) | The open element - the Document when none was opened |
 | [`tag`](#tag) | The structure type of an element |
 | [`content`](#content) | Marked content of a page is content of an element - what zabapdoc_cl_adoc_pdf_page=&gt;tag_begin calls |
@@ -61,6 +62,14 @@ Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_str
 ### close
 
 *Instance method.* Close the open element: the one that was open before is again
+
+### last_element
+
+*Instance method.* How many elements there are: the number of the last one
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `i` |  |  |
 
 ### current
 

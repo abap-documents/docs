@@ -93,7 +93,7 @@ An amount of the model has 2 decimals, so reading would round a third decimal aw
 
 ## Round trip
 
-What `write( )` writes in the profiles `EN 16931` and `XRECHNUNG`, `read( )` returns as the same data - the unit tests show it for every sample invoice of the library and for an invoice with every field of the model filled, in both syntaxes. A few values differ by design: `BT-24` is the one of the profile written, an empty `BT-23` comes back filled with `XRECHNUNG`, CII holds only the first preceding invoice (`BG-3`), and `BT-111` comes back only when the VAT accounting currency differs from the invoice currency.
+What `write( )` writes in the profiles `EN 16931` and `XRECHNUNG`, `read( )` returns as the same data - the unit tests show it for every sample invoice of the library and for an invoice with every field of the model filled, in both syntaxes. A few values differ by design: `BT-24` is the one of the profile written, an empty `BT-23` comes back filled with `XRECHNUNG`, CII holds only the first preceding invoice (`BG-3`) in these two profiles, and `BT-111` comes back only when the VAT accounting currency differs from the invoice currency.
 
 `EXTENDED` writes the same content with its own `BT-24`; for its sample file the unit tests read back the number, the name of the seller and the amount due, and find lines. A file of `MINIMUM`, `BASIC WL` or `BASIC` holds less than the invoice it was written from (see [Creating](./creating#the-profiles-of-zugferd)), so `read( )` returns less: a file of `MINIMUM` comes back with number, parties, currency and the four totals it holds, but without lines. What is not in the file is not in `skipped( )` either - that list names only what the file holds and the model has no place for.
 
