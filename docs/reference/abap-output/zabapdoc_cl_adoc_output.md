@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-output](/abap-output/) at `26b98e0` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/26b98e0216b51abfe77db85b56e0478f6eae1db9/src/zabapdoc_cl_adoc_output.clas.abap)
+Class of [abap-output](/abap-output/) at `e16fd60` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/e16fd60906f3e7833690884dce6ed930cfe99a6c/src/zabapdoc_cl_adoc_output.clas.abap)
 
 ## Methods
 
