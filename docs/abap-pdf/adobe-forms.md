@@ -35,13 +35,16 @@ DATA(lv_xdp) =
   && `</subform>`
   && `<subform name="DATA" layout="row"><occur min="0" max="-1"/>`
   && `<bind match="dataRef" ref="$.T_ITEMS.DATA[*]"/>`
-  && `<field name="POSNR" h="7mm"><ui><textEdit/></ui><border><edge/></border><bind match="dataRef" ref="$.POSNR"/></field>`
-  && `<field name="ARKTX" h="7mm"><ui><textEdit/></ui><border><edge/></border><bind match="dataRef" ref="$.ARKTX"/></field>`
+  && `<field name="POSNR" h="7mm"><ui><textEdit/></ui><border><edge/></border>`
+  && `<bind match="dataRef" ref="$.POSNR"/></field>`
+  && `<field name="ARKTX" h="7mm"><ui><textEdit/></ui><border><edge/></border>`
+  && `<bind match="dataRef" ref="$.ARKTX"/></field>`
   && `<field name="LFIMG" h="7mm"><ui><textEdit/></ui><border><edge/></border><para hAlign="right"/>`
   && `<bind match="dataRef" ref="$.LFIMG"/></field>`
   && `</subform></subform>`
   && `<field name="Total" w="80mm" h="8mm"><ui><textEdit/></ui><bind match="none"/>`
-  && `<event activity="initialize"><script contentType="application/x-javascript">this.rawValue = 42;</script></event></field>`
+  && `<event activity="initialize">`
+  && `<script contentType="application/x-javascript">this.rawValue = 42;</script></event></field>`
   && `</subform></subform></template></xdp:xdp>`.
 
 DATA(ls_result) = zabapdoc_cl_adoc_pdf_xdp=>convert( lv_xdp ).
@@ -95,7 +98,7 @@ The bindings became placeholders - `{HEAD-NAME1}`, `{HEAD-ERDAT:date}` - and the
 | Subforms positioned, flowing from the top down or across, rows, tables | Laid out **once**, with the sizes the template gives |
 | `draw` and `field`: texts, formatted texts, captions | Texts; a formatted text as [markup](./texts#markup), with the fields it embeds as placeholders |
 | A binding (`$.HEAD.CITY`, `$record.HEAD.CITY`) | A placeholder `{HEAD-CITY}`; a field without a binding is its name |
-| A date, a time, a number field | `:date`, `:time`, `:number:2` - in the format of the user |
+| A date, a time, a number field | `:date`, `:time`, `:number` - with decimals (`:number:2`) when the template says how many - in the format of the user |
 | A row or subform that repeats (`occur max="-1"`, `[*]`) | A `TABLE` - columns from its fields, titles from the row above, widths from `columnWidths` - or a `REPEAT` block |
 | Rectangles, lines, borders, fillings | `RECT` and `LINE` elements; dashed and dotted strokes as `dash` |
 | PNG, JPEG and SVG images embedded in base64, image fields | `IMAGE` elements - see [Images and fonts](./images-fonts) |
@@ -103,7 +106,7 @@ The bindings became placeholders - `{HEAD-NAME1}`, `{HEAD-ERDAT:date}` - and the
 | A check box | A rectangle and an `X` that is printed when the bound component is filled |
 | `breakBefore` / `breakAfter` to a page; a child that crosses the end of the content area | A `PAGE_BREAK` |
 | A rotation, `presence="hidden"` | `angle`, `hidden` |
-| Helvetica, Arial, Myriad - Times New Roman - Courier New, monospaced fonts | Helvetica - Times - Courier; any other font Helvetica, with a note |
+| Helvetica, Arial, Myriad, Verdana, Calibri - Times New Roman, Georgia, Cambria - Courier New, monospaced fonts | Helvetica - Times - Courier; a font the conversion does not know Helvetica, with a note |
 
 **A box is not the height of an element.** In a form a text with a height grows and pushes what stands below, so only an object the template lets grow gets a height; a fixed box keeps its place and has none.
 

@@ -18,17 +18,17 @@
     {
       "name": "abap-label",
       "repository": "https://github.com/abap-documents/abap-label",
-      "commit": "6855cd3dfc9d8baba155f93512794f634ba82a15"
+      "commit": "5ca7b0f6efddc81fcf325de7ffa106d42961e37e"
     },
     {
       "name": "abap-chart",
       "repository": "https://github.com/abap-documents/abap-chart",
-      "commit": "f3b1f233e683c22bc17fab84829a4027d3ad72e8"
+      "commit": "7459554ee44ad5de8c34dcb8f13074efeac3f806"
     },
     {
       "name": "abap-html",
       "repository": "https://github.com/abap-documents/abap-html",
-      "commit": "4f11bbef75eb1bea31e1163774cfc047bb4e33d9"
+      "commit": "57ae322f9dde80739c3b7be2a6b90d4351fb21f0"
     },
     {
       "name": "abap-textblocks",

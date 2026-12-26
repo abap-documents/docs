@@ -73,7 +73,7 @@ A line or an area chart shows a short line with the marker of the series instead
 
 ## Number formats
 
-`format` (type `zabapdoc_cl_adoc_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axes, the total in a donut, the percentages of a pie or a donut (only its decimal separator) and the values in the description.
+`format` (type `zabapdoc_cl_adoc_chart=>ty_s_format`) says how the numbers are written - the ticks of the value axes, the total in a donut and the values in the description. The percentages of a pie or a donut do not use it.
 
 | Component | Meaning | Empty |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ A line or an area chart shows a short line with the marker of the series instead
 | `group` | The separator of thousands: `.`, `,`, a blank, an apostrophe | None |
 | `prefix` | Before the number, after its sign: `$` gives `-$5` | Nothing |
 | `suffix` | After the number: `` ` EUR` ``, `` ` %` `` | Nothing |
-| `fixed` | Always write `decimals` decimals | An axis takes the decimals its step needs (0 for 20, 1 for 0.5); a value in the description at most 2, without trailing zeros |
+| `fixed` | Always write `decimals` decimals | An axis takes the decimals its step needs (0 for 20, 1 for 0.5); the total in a donut and a value in the description at most 2, without trailing zeros; the description takes more where 2 would write the smallest and the largest value alike |
 | `decimals` | The decimals when `fixed` is set, 0 to 9 | 0 |
 
 No setting of the user or the system is read: the separators are the ones you give. Numbers are rounded half away from zero.

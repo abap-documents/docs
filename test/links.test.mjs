@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkLinks } from '../scripts/check-links.mjs';
+import { checkLinks, familyRepositories } from '../scripts/check-links.mjs';
 import { folder } from './helpers.mjs';
 
 const repo = folder({ 'README.md': '# lib\n', 'src/zcl_a.clas.abap': '' });
@@ -27,4 +27,8 @@ test('refuses an anchor that is not on its page', () => {
 
 test('refuses a link to a file that is not in the repository at its pin', () => {
   assert.match(check('<a href="https://github.com/abap-documents/lib/blob/main/src/zcl_b.clas.abap">x</a>').join('\n'), /src\/zcl_b\.clas\.abap is not in abap-documents\/lib/);
+});
+
+test('checks the links into integration-tests, which is pinned beside the libraries', () => {
+  assert.ok(familyRepositories().some((r) => r.repo === 'abap-documents/integration-tests'));
 });

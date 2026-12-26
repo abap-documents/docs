@@ -44,7 +44,7 @@ The [document apps](./apps) follow a separate release cycle and use the abap2UI5
 
 ## Merged libraries
 
-On `main` and `702`, the classes of six small libraries are part of three bigger ones. They moved unchanged, so calling code stays as it is.
+On `main` and `702`, the classes of six small libraries are part of three bigger ones. Calling code stays as it is: five of them moved unchanged, and `zabapdoc_cl_adoc_templates` only got a fix - it now compares the language without regard to case.
 
 | Class | Its own repository, with its tag | Now part of |
 | --- | --- | --- |

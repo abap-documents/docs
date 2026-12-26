@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `6855cd3` - source: [zabapdoc_cl_adoc_label_svg.clas.abap](https://github.com/abap-documents/abap-label/blob/6855cd3dfc9d8baba155f93512794f634ba82a15/src/zabapdoc_cl_adoc_label_svg.clas.abap)
+Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_label_svg.clas.abap](https://github.com/abap-documents/abap-label/blob/5ca7b0f6efddc81fcf325de7ffa106d42961e37e/src/zabapdoc_cl_adoc_label_svg.clas.abap)
 
 ## Methods
 

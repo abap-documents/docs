@@ -42,3 +42,7 @@ test('knows the exception classes of the libraries: a cx_no_check class is no RA
   const code = 'CLASS zcl_docs_raising DEFINITION PUBLIC.\n  PUBLIC SECTION.\n    METHODS run RAISING zabapdoc_cx_adoc_pdf_error.\nENDCLASS.\nCLASS zcl_docs_raising IMPLEMENTATION.\n  METHOD run.\n  ENDMETHOD.\nENDCLASS.';
   assert.match(checkExamples(page(fence(code)), reg).errors.join('\n'), /only subclasses of CX_STATIC_CHECK or CX_DYNAMIC_CHECK/);
 });
+
+test('refuses a statement abaplint calls obsolete', () => {
+  assert.match(checkExamples(page(fence('DATA lv_a TYPE i.\nMOVE 1 TO lv_a.')), reg).errors.join('\n'), /obsolete/i);
+});

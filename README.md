@@ -34,12 +34,12 @@ Nothing is said twice. A README links to its chapter here instead of repeating i
 
 | Chapter | Pages |
 | --- | --- |
-| Get started | Installation with abapGit, the releases (ABAP Cloud, Standard ABAP from 7.50, the branch `702`), how the libraries are tested, license |
+| Get started | Installation with abapGit, the releases (ABAP Cloud, Standard ABAP from 7.50, the branch `702`), how the libraries are tested, the pages of the smaller libraries (HTML reports, text blocks, order documents, output queue, SAP data mapping), the document apps, license |
 | abap-pdf | A form is a class, printing, the editor, texts and tables, images and fonts, barcodes, PDF/A and attachments, ZUGFeRD files, tagged PDF, signatures, languages, password protection, a page of an existing PDF, the start from an Adobe form |
-| abap-einvoice | Creating, reading and validating an invoice, the formats and profiles - written as the library gets them |
-| abap-docx | Filling a template, placeholders, repeats and conditions, images, creating and reading a document - written as the library gets them |
-| abap-label | Building a label, barcodes, the preview - written as the library gets them |
-| abap-chart | The data, the chart types, titles and axes, colors, a chart in a PDF - written as the library gets them |
+| abap-einvoice | Creating, reading and validating an invoice, the formats and profiles |
+| abap-docx | Filling a template, placeholders, repeats and conditions, images, creating and reading a document |
+| abap-label | Building a label, barcodes, the preview |
+| abap-chart | The data, the chart types, titles and axes, colors, a chart in a PDF |
 | Samples | The sample programs, each with what it shows |
 | Reference | The public methods of every library, generated from their source |
 

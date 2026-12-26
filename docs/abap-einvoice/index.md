@@ -29,7 +29,7 @@ For an ABAP developer this means: fill one structure, choose a syntax and a prof
 
 - **Create**: [`write( )`](./creating) makes the XML of an invoice, in CII or UBL, for the profile `EN 16931` or `XRECHNUNG`; in CII also for the profiles of ZUGFeRD, leaving out what a profile has no place for. `calculate( )` fills the line amounts, the VAT breakdown and the totals first, if you want it to.
 - **Read**: [`read( )`](./reading) takes an XML in either syntax and returns the same ABAP structure. What the model has no place for is listed, not lost silently.
-- **Validate**: [`validate( )`](./validating) checks the rules of EN 16931 and, for XRechnung, the rules of XRechnung, and returns one finding per broken rule: its identifier, the business term, the field and a text. For `MINIMUM`, `BASIC WL` and `BASIC` it also warns about each filled field the profile has no place for.
+- **Validate**: [`validate( )`](./validating) checks the rules of EN 16931 and, for XRechnung, the rules of XRechnung, and returns one finding per broken rule and place: its identifier, the business term, the field and a text. For `MINIMUM`, `BASIC WL` and `BASIC` it also warns about each filled field the profile has no place for.
 
 The invoice itself is one deep structure, `zabapdoc_cl_adoc_einv=>ty_s_invoice`: [The invoice as data](./model) lists its fields.
 

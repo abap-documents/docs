@@ -13,8 +13,9 @@ The file `LICENSE` in each repository is the MIT License. It also says that the 
 Some of what is in the classes is the work of others: code a library started from or took
 over from another library of the family, tables and numbers taken from a project or a
 standard - the patterns and blocks of barcodes, the font metrics of the standard PDF fonts,
-the character properties of Unicode, the code lists of EN 16931. Each library lists those
-parts with their notice and their license in `LICENSES-THIRD-PARTY.txt`.
+the character properties of Unicode, the code lists of EN 16931. A library with such parts
+lists them with their notice and their license in `LICENSES-THIRD-PARTY.txt`; one without them,
+such as abap-html or abap-textblocks, has no such file.
 
 - If you copy the classes into a system or a product of your own, take that file along.
 - Nothing in it is loaded at run time: the classes under `src/` are all there is.

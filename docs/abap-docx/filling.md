@@ -133,7 +133,7 @@ A line break in a value - line feed, carriage return, or both - is a line break 
 `fill( )` fills the main document and the parts it refers to as headers, footers, footnotes and endnotes.
 Text boxes and pictures are filled where they stand in one of these parts.
 A placeholder takes the formatting of the text it stands in; when Word stored it in several pieces of different formatting, the formatting of its first piece - see [Writing a template in Word](./writing-templates).
-A part in which nothing was replaced goes into the result byte for byte.
+A part in which nothing was changed goes into the result byte for byte.
 
 ## A name the data has no component for
 
@@ -170,12 +170,12 @@ DATA(lv_missing) = concat_lines_of( table = lo_filled->missing( )
 {UNKNOWN}, {TEXT:date}
 ```
 
-Each placeholder is listed once, as it is written, in the order of the parts and of their text.
+Each placeholder is listed once, as it is written, in the order of the parts; within a part, those inside a repeat or a condition come before those of the text around it.
 `missing( )` is empty when every placeholder got its value.
 
 ## Errors
 
-`fill( )` and `fill_with_log( )` raise `zabapdoc_cx_adoc_docx_error` when the template is no DOCX: no ZIP, no `[Content_Types].xml`, or no main document.
+`fill( )` and `fill_with_log( )` raise `zabapdoc_cx_adoc_docx_error` when the template is no DOCX: no ZIP, no `[Content_Types].xml`, or no main document - and when a tag of a part they fill is not closed.
 The exception inherits from `cx_no_check`, so a method that calls `fill( )` need not declare it:
 
 <!-- picture: img/error.txt from lv_text -->

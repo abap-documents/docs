@@ -207,9 +207,9 @@ Other properties, such as the subject, the keywords or custom properties, are ne
 
 ## Errors
 
-`read( )` raises `zabapdoc_cx_adoc_docx_error` when the bytes are no ZIP, when the package has no main document - also for a DOCX in the Strict form, see [The form of the file](./writing-templates#the-form-of-the-file) - or when a tag of the main document is not closed.
+`read( )` raises `zabapdoc_cx_adoc_docx_error` when the bytes are no ZIP or hold no `[Content_Types].xml`, when the package has no main document - also for a DOCX in the Strict form, see [The form of the file](./writing-templates#the-form-of-the-file) - or when a tag of the main document is not closed.
 The methods of the reader raise it when a tag of another part they read - the styles, a header, the core properties - is not closed.
-`set_properties( )` raises it when the bytes are no ZIP.
+`set_properties( )` raises it when the bytes are no ZIP or hold no `[Content_Types].xml`, or when a tag of the core properties is not closed.
 
 ## What the unit tests cover
 

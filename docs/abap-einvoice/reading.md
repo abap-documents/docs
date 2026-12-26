@@ -54,7 +54,7 @@ ENDCLASS.
 
 `skipped( )` holds one row per entry, in the order of the document:
 
-- **an element the model has no place for**: its path, the local names from the root separated by `/`;
+- **an element the model has no place for**: its path, the local names from the root separated by `/` - for a referenced document or a tax registration of a type the model does not hold, followed by a blank and that type;
 - **a value that could not be read** - a number or a date that is none: its path, a blank, and the text as it was.
 
 For a CII invoice whose delivery names a ship-from party (`ShipFromTradeParty`, which the model has no field for) and whose quantity reads `twelve`, the list is:
@@ -64,7 +64,7 @@ For a CII invoice whose delivery names a ship-from party (`ShipFromTradeParty`, 
 /CrossIndustryInvoice/SupplyChainTradeTransaction/ApplicableHeaderTradeDelivery/ShipFromTradeParty
 ```
 
-The field of a value that could not be read stays initial - here the quantity of the line is 0. An empty list means: everything the document held has a field in the invoice. The UBL reader writes its paths from its root, `/Invoice/...` or `/CreditNote/...`.
+The field of a value that could not be read stays initial - here the quantity of the line is 0. An empty list means: everything the document held has a field in the invoice, except what the table below says is dropped. The UBL reader writes its paths from its root, `/Invoice/...` or `/CreditNote/...`.
 
 Some elements are read in a way the model asks for, rather than skipped:
 
@@ -75,13 +75,13 @@ Some elements are read in a way the model asks for, rather than skipped:
 | CII `AdditionalReferencedDocument` of the header | By its type code: `916` an attachment, `50` the tender reference (`BT-17`), `130` the invoiced object (`BT-18`); any other is skipped |
 | CII `SpecifiedTaxRegistration/ID` | By its scheme: `VA` the VAT identifier, `FC` the tax registration identifier; any other is skipped |
 | CII `SpecifiedProcuringProject/Name` | Read and dropped: the model holds the project identifier (`BT-11`) only |
-| UBL note `#code#text` | Subject code (`BT-21`) and text (`BT-22`) |
+| UBL note `#code#text` | Subject code (`BT-21`) and text (`BT-22`) when the code is one of UNTDID 4451; any other note stays whole in `BT-22` |
 | UBL order identifier `NA` | No purchase order reference (`BT-13`) |
 | UBL `AdditionalDocumentReference` | Without type code or `916` an attachment, `130` `BT-18`, `50` `BT-11`; any other is skipped |
 | UBL `BT-8` codes `3`, `35`, `432` | The codes of CII, `5`, `29`, `72` |
 | UBL network of a payment card | Dropped - the model has no field for it |
 
-Texts are taken as they are; numbers and dates are condensed first.
+Texts and names are taken as they are; white space around a code, an identifier, a number, a date or an indicator is cut off. A value of white space only is no value.
 
 ## Amounts with more than 2 decimals
 
@@ -93,7 +93,7 @@ An amount of the model has 2 decimals, so reading would round a third decimal aw
 
 ## Round trip
 
-What `write( )` writes in the profiles `EN 16931` and `XRECHNUNG`, `read( )` returns as the same data - the unit tests show it for every sample invoice of the library and for an invoice with every field of the model filled, in both syntaxes. A few values differ by design: `BT-24` is the one of the profile written, and `BT-111` comes back only when the VAT accounting currency differs from the invoice currency.
+What `write( )` writes in the profiles `EN 16931` and `XRECHNUNG`, `read( )` returns as the same data - the unit tests show it for every sample invoice of the library and for an invoice with every field of the model filled, in both syntaxes. A few values differ by design: `BT-24` is the one of the profile written, an empty `BT-23` comes back filled with `XRECHNUNG`, CII holds only the first preceding invoice (`BG-3`), and `BT-111` comes back only when the VAT accounting currency differs from the invoice currency.
 
 `EXTENDED` writes the same content with its own `BT-24`; for its sample file the unit tests read back the number, the name of the seller and the amount due, and find lines. A file of `MINIMUM`, `BASIC WL` or `BASIC` holds less than the invoice it was written from (see [Creating](./creating#the-profiles-of-zugferd)), so `read( )` returns less: a file of `MINIMUM` comes back with number, parties, currency and the four totals it holds, but without lines. What is not in the file is not in `skipped( )` either - that list names only what the file holds and the model has no place for.
 
@@ -139,4 +139,4 @@ ENDCLASS.
 - **Two libraries.** `attachments( )` is part of abap-pdf, so both are installed - see [ZUGFeRD files](/abap-pdf/zugferd).
 - **Each attachment** comes with its name, media type, description, the relation PDF/A-3 gives it (`Data`, `Alternative`, ...) and its bytes. The loop above does not rely on the name `factur-x.xml`: it takes the first file `read( )` accepts.
 - **What raises:** `attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter the reader does not know.
-- **How it is checked:** the library's workflow `zugferd_pdf` writes one invoice of each profile as a PDF with abap-pdf, has Mustang validate the file, reads it back with `attachments( )` and `read( )` and compares the invoice with the one that went in.
+- **How it is checked:** the library's workflow `zugferd_pdf` writes one invoice of each profile as a PDF with abap-pdf, has Mustang validate the file, reads it back with `attachments( )` and `read( )` and compares the invoice with the one that went in - for `MINIMUM`, `BASIC WL` and `BASIC`, which hold less, with the one read from the XML before.

@@ -108,7 +108,7 @@ DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
 
 ![Five horizontal bars with the product names on the left; the longest name, of the stretch film, is wrapped into two lines](./img/bars-horizontal.svg)
 
-The labels on the left take at most a third of the width of the chart. A label that does not fit is wrapped at blanks into two lines, and the second line is shortened with `...` where it is still too long. When the bands are lower than a line of text, only every n-th label is shown.
+The labels on the left take at most a third of the width of the chart. A label that does not fit is wrapped at blanks into two lines where its band is high enough for them, and shortened with `...` where it is still too long. When the bands are lower than a line of text, only every n-th label is shown.
 
 `stacked = abap_true` stacks horizontal bars the same way, to the right for positive and to the left for negative values.
 

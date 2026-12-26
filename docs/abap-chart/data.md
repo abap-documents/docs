@@ -84,7 +84,9 @@ DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
 | The rows have no component of the name in `category` | `Chart: the rows have no component ... for the category` |
 | The rows have no component of the name in `field` | `Chart: the rows have no component ... for a series` |
 | A value does not convert to a number | `Chart: the value of ... in row ... is no number: ...` |
+| `type` is empty | `Chart: no type - set type to one of the constants type` |
 | `type` is not one of the six types of `zabapdoc_cl_adoc_chart=>type` | `Chart: the type ... is not built` |
+| A color in `t_series` or `t_color` is not `#RRGGBB` | `Chart: the colour ... of ... is not #RRGGBB` |
 | A pie or a donut has a negative value | `Chart: a pie cannot show the negative value ...` |
 | A category of a scatter chart is no number | `Chart: a scatter chart needs a number as category, not ...` |
 

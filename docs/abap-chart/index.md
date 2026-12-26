@@ -48,7 +48,7 @@ The configuration says three things: which chart (`type`), which component of a 
 | A pie with a hole and the total in it | `zabapdoc_cl_adoc_chart=>type-donut` | [Area, donut and scatter charts](./area-donut-scatter) |
 | Points by two numbers: the category along the bottom, the value up the left | `zabapdoc_cl_adoc_chart=>type-scatter` | [Area, donut and scatter charts](./area-donut-scatter) |
 
-The class [`zabapdoc_cl_adoc_chart`](/reference/abap-chart/zabapdoc_cl_adoc_chart) is the only one a caller needs. Its type `ty_s_config` holds the whole configuration; [The data](./data) says how the table is read, [Titles, axes, legend and number formats](./titles-axes) and [Colors](./colors) say what else it holds.
+The class [`zabapdoc_cl_adoc_chart`](/reference/abap-chart/zabapdoc_cl_adoc_chart) is the only one a caller needs for these types. Its type `ty_s_config` holds the whole configuration; [The data](./data) says how the table is read, [Titles, axes, legend and number formats](./titles-axes) and [Colors](./colors) say what else it holds.
 
 To try the library on a system without data of your own, `zabapdoc_cl_adoc_chart_demo=>chart( )` draws one chart of the type you pass from made-up sample data, and `zabapdoc_cl_adoc_chart_demo=>charts( )` one chart of every type. The configuration of each of them in the [source of the class](https://github.com/abap-documents/abap-chart/blob/0f860d08b478f30dc3fbd88a0d3dfb96c65772cd/src/zabapdoc_cl_adoc_chart_demo.clas.abap) is an example of how such a chart is asked for.
 
@@ -62,7 +62,7 @@ To try the library on a system without data of your own, `zabapdoc_cl_adoc_chart
 
 ## How it is checked
 
-The unit tests of the library compare the SVG of every sample chart with an expected file; a workflow parses every one of them as XML, checks it against the elements and attributes abap-pdf reads, and renders it with one pinned renderer. Texts that leave the picture or overlap each other fail that run. The same workflow then places every sample chart on a PDF page with abap-pdf at a pinned commit, with abap-pdf at the commit this site pins too, and fails when abap-pdf raises or names a part of a chart it leaves out. This runs under the transpiler, not on an SAP system - see [How the libraries are tested](/get-started/testing). The library is installed with abapGit on its own, see [Installation](/get-started/); `main` and the branch `702` are described under [Releases](/get-started/releases).
+The unit tests of the library compare the SVG of every sample chart with an expected file; a workflow parses every one of them as XML, checks it against the elements and attributes abap-pdf reads, and renders it with one pinned renderer. Texts that leave the picture or overlap each other fail that run. The same workflow then places every sample chart on a PDF page with abap-pdf at a pinned commit, and fails when abap-pdf raises or names a part of a chart it leaves out. This runs under the transpiler, not on an SAP system - see [How the libraries are tested](/get-started/testing). The library is installed with abapGit on its own, see [Installation](/get-started/); `main` and the branch `702` are described under [Releases](/get-started/releases).
 
 ## Daily performance report
 

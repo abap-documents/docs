@@ -3,7 +3,7 @@
 <desc>Horizontal bar chart: 5 categories from Pallet truck, manual, 2500 kg to Cable ties, 1 series (Units sold), values from 305 to 1280.</desc>
 <rect x="0" y="0" width="640" height="400" fill="#FFFFFF"/>
 <text x="320" y="23.49" font-size="16" font-weight="bold" text-anchor="middle" fill="#222222">Units sold per product</text>
-<text x="415" y="382.22" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Units</text>
+<text x="414.69" y="382.22" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Units</text>
 <text x="208.73" y="76.39" font-size="12" text-anchor="end" fill="#444444">Pallet truck, manual, 2500 kg</text>
 <text x="208.73" y="138.14" font-size="12" text-anchor="end" fill="#444444">Shelf unit, galvanized steel</text>
 <text x="208.73" y="199.9" font-size="12" text-anchor="end" fill="#444444">Safety gloves</text>

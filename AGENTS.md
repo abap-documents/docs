@@ -94,8 +94,8 @@ Where a task left a choice open, this is what was taken.
   refuse. The home page (`layout: home`) is the one page without a sidebar entry.
 - **Examples are linted with `@abaplint/core` in one process**: the libraries are parsed once,
   the examples of a page are added, checked and removed again, so two pages may use the same
-  class name. The rules are `parser_error`, `check_syntax`, `unknown_types`,
-  `implement_methods` and `method_implemented_twice`; standard classes of SAP are not checked
+  class name. Every rule of abaplint is on with its defaults, except those
+  `scripts/check-examples.mjs` lists with the reason; standard classes of SAP are not checked
   (the error namespace is that of the customer, `Z`, `Y`, local names).
 - **The marker of a fragment** is the HTML comment `<!-- fragment: why -->` on the line right
   above the fence; it does not show on the page.
@@ -118,10 +118,10 @@ Where a task left a choice open, this is what was taken.
   so that the links of the chapters into the reference have a target in every commit.
 - **The checks take a list of pages** (`node scripts/check-examples.mjs docs/abap-pdf/*.md`), to
   check one chapter while another is being written; without one they check every page.
-- **The transpiler of `npm run pictures` is the version four of the five libraries lock**
-  (`@abaplint/transpiler-cli` and `@abaplint/runtime` 2.14.41). A newer abaplint refuses a
-  line of abap-pdf at its pin (`zabapdoc_cl_adoc_pdf_xdp`, a comparison of `abs( )` with the
-  literal `'0.01'`), and the transpiler runs abaplint's syntax check on all it transpiles.
+- **The transpiler of `npm run pictures` is pinned to one version** (`@abaplint/transpiler-cli`
+  and `@abaplint/runtime` 2.15.6, always the same number): a newer one may refuse a line of a
+  library or change a picture, so after raising it, run the script on every page with a picture
+  and compare.
 - The daily pin update regenerates the reference and sample index. It runs the checks and
   prepares a review branch. Open the comparison link in the run summary to review the
   upstream changes, correct prose and submit the pull request.

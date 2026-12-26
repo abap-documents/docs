@@ -44,7 +44,7 @@ Enter payments and settled credit notes as positive amounts in the document curr
 
 ## Fixed print view and editor originals
 
-A fixed print view is also written as PDF, Word file and HTML, all three with the same page images; the text documents that are generated separately stay searchable. To keep the exact result of an editor, export the file there and select it in the project under **Original editor exports (kept in this ZIP only)**. The files are placed unchanged in the folder `originals` of the ZIP archive. Check them before opening; they are not part of a team approval.
+A fixed print view is also written as PDF, Word file and HTML, all three with the same page images; the text documents that are generated separately stay searchable. To keep the exact result of an editor, export the file there and select it in the project under **Original files (included in project ZIP)**. The files are placed unchanged in the folder `originals` of the ZIP archive. Check them before opening; they are not part of a team approval.
 
 Unpack the output and choose the files under **Compare exported copies** to compare them with the current generation. A new generation replaces the comparison data.
 

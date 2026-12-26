@@ -18,7 +18,8 @@ TYPES:
 DATA(lo_template) = zabapdoc_cl_adoc_docx_pkg=>load(
   zabapdoc_cl_adoc_docx=>create( )->paragraph( `Order confirmation`
     )->image( content = CONV xstring( `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
-                                   && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D70000000049454E44AE426082` )
+                                   && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D7`
+                                   && `0000000049454E44AE426082` )
               width   = 40 )->render( ) ).
 lo_template->set_text( name = `word/document.xml`
                        text = replace( val  = lo_template->get_text( `word/document.xml` )
@@ -95,7 +96,8 @@ DATA(lo_template) = zabapdoc_cl_adoc_docx_pkg=>load(
   zabapdoc_cl_adoc_docx=>create( )->paragraph( `{#T_ITEMS}`
     )->paragraph( `{MATNR}`
     )->image( content = CONV xstring( `89504E470D0A1A0A0000000D4948445200000004000000020802000000F0CAEA34`
-                                   && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D70000000049454E44AE426082` )
+                                   && `000000104944415478DA633821A701470CC81C0072CA0871CCEC70D7`
+                                   && `0000000049454E44AE426082` )
               width   = 30
     )->paragraph( `{/T_ITEMS}` )->render( ) ).
 lo_template->set_text( name = `word/document.xml`

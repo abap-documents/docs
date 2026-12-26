@@ -29,8 +29,10 @@ CLASS zcl_einvoice_sample IMPLEMENTATION.
         name               = `ACME GmbH`
         vat_id             = `DE123456789`
         electronic_address = VALUE #( id = `invoice@acme.example` scheme = `EM` )
-        address            = VALUE #( line1 = `Sample Street 1` city = `Berlin` post_code = `10115` country = `DE` )
-        contact            = VALUE #( name = `Accounts receivable` phone = `+49 30 1234567` email = `ar@acme.example` ) )
+        address            = VALUE #( line1 = `Sample Street 1` city = `Berlin`
+                                       post_code = `10115` country = `DE` )
+        contact            = VALUE #( name = `Accounts receivable` phone = `+49 30 1234567`
+                                       email = `ar@acme.example` ) )
       buyer           = VALUE #(
         name               = `Example AG`
         electronic_address = VALUE #( id = `invoices@example.example` scheme = `EM` )
@@ -178,7 +180,7 @@ The XML of `MINIMUM` then reads:
   </rsm:SupplyChainTradeTransaction>
 ```
 
-The delivery has no content in `MINIMUM`; an element without content is written as `<name/>`. `validate( )` reports each path left out as a warning `NOT-IN-PROFILE` - see [Validating](./validating#the-profiles-of-zugferd).
+The delivery has no content in `MINIMUM`; an element without content is written as `<name/>`. `validate_invoice( )` reports each path left out as a warning `NOT-IN-PROFILE` - see [Validating](./validating#the-profiles-of-zugferd).
 
 `EXTENDED` adds fields beyond EN 16931 that the model does not hold; they are not written - see [What is not supported](./not-supported#profiles-and-versions).
 

@@ -21,7 +21,8 @@ lo_head_page->set_text_color( `1F5FA8` ).
 lo_head_page->text( x = 190 y = 30 val = `ACME GmbH` align = `R` ).
 lo_head_page->set_font( font = lo_head->font( `Helvetica` )
                         size = 7 ).
-lo_head_page->text( x = 105 y = 287 val = `ACME GmbH - Sample Street 1 - 12345 Sample City - VAT ID DE123456789` align = `C` ).
+lo_head_page->text( x = 105 y = 287 align = `C`
+                    val = `ACME GmbH - Sample Street 1 - 12345 Sample City - VAT ID DE123456789` ).
 DATA(lv_letterhead) = lo_head->render( ).
 
 " the form, printed on it

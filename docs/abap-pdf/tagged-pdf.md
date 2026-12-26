@@ -127,7 +127,7 @@ ENDCLASS.
 | `link( x y w h url alt )` of the page | A `Link` element; `alt` says where it leads |
 | `structure( )` of the document | The tree itself ([`zabapdoc_cl_adoc_pdf_struct`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_struct)): `open( )` and `close( )` a container such as `Sect` |
 
-Only standard structure types are allowed - there is no role map; `add( )` of the tree raises for another type. On a document that is not tagged every one of these does nothing, so the same code writes a file with and without tags.
+Only standard structure types are allowed - there is no role map; `add( )` of the tree raises for another type. On a document that is not tagged, `tag_begin( )`, `tag_end( )`, a `tag` and the methods of the tree do nothing, so the same code writes a file with and without tags.
 
 `render( )` raises without a title or a language, for a standard font, for a character no font has, and for the fields of a fillable form.
 
@@ -141,7 +141,7 @@ The catalog has the structure tree, `/MarkInfo`, the language and `DisplayDocTit
 
 ## What is not supported
 
-- A language per element: the whole document has one.
+- A language per element of a form, of the layout or of `tag_begin( )`: only `add( )` of the tree takes one, in `lang`.
 - `ActualText` and the bounding box of a figure.
 - Lists outside of an element of the type `HTML` ([`zabapdoc_cl_adoc_pdf_html`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_html)): the layout has no list of its own.
 - Fields of a fillable form in a tagged file.
