@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `220d008` - source: [zabapdoc_cl_adoc_chart_svg.clas.abap](https://github.com/abap-documents/abap-chart/blob/220d0084b8abd822bd37fd32349da533dea42401/src/zabapdoc_cl_adoc_chart_svg.clas.abap)
+Class of [abap-chart](/abap-chart/) at `4bf5fc9` - source: [zabapdoc_cl_adoc_chart_svg.clas.abap](https://github.com/abap-documents/abap-chart/blob/4bf5fc94b3b558191d127557776080e7a32ce202/src/zabapdoc_cl_adoc_chart_svg.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - SVG writer&lt;/p&gt; Writes what is drawn as an SVG file - only the elements and attributes zabapdoc_cl_adoc_pdf_svg of abap-pdf reads, so that a chart can be placed in a PDF as it is (AGENTS.md, "The SVG subset"). DATA(lo_svg) = NEW zabapdoc_cl_adoc_chart_svg( ). zabapdoc_cl_adoc_chart=&gt;draw( data = lt_data config = ls_config canvas = lo_svg ). DATA(lv_svg) = lo_svg-&gt;result( ).
 

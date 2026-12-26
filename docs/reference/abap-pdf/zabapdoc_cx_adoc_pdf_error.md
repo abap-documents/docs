@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cx_adoc_pdf_error.clas.abap](https://github.com/abap-documents/abap-pdf/blob/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf/src/zabapdoc_cx_adoc_pdf_error.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cx_adoc_pdf_error.clas.abap](https://github.com/abap-documents/abap-pdf/blob/3e91ecfbf7395b7835b0e93eed42912b9de1423d/src/zabapdoc_cx_adoc_pdf_error.clas.abap)
 
 Inherits from `cx_no_check`.
 
