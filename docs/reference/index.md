@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `951f3d9` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf).
+At `3e91ecf` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/3e91ecfbf7395b7835b0e93eed42912b9de1423d).
 
 | Class | |
 | --- | --- |
@@ -41,7 +41,7 @@ At `951f3d9` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `596fb7d` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/596fb7d65b3173bc417a566e7bf684d830d42378).
+At `5285dd8` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/5285dd8814431da17eb4bc7e6afd4c840d8b6b3d).
 
 | Class | |
 | --- | --- |
@@ -57,7 +57,7 @@ At `596fb7d` of [abap-documents/abap-einvoice](https://github.com/abap-documents
 
 ## abap-docx
 
-At `bcb54c6` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/bcb54c647f7ae7a64d6ab76d950551b88e91228c).
+At `9fb0061` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/9fb00611c905b375657fa29e17ec20f6143bb24e).
 
 | Class | |
 | --- | --- |
@@ -72,7 +72,7 @@ At `bcb54c6` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `e3987fb` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/e3987fb03274f5dd8ba0fc3224eb3fe5e463d763).
+At `58401f8` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/58401f863e8c5e21f84227b3296f42a7ff56f9e5).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `e3987fb` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `220d008` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/220d0084b8abd822bd37fd32349da533dea42401).
+At `4bf5fc9` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/4bf5fc94b3b558191d127557776080e7a32ce202).
 
 | Class | |
 | --- | --- |
@@ -114,7 +114,7 @@ At `220d008` of [abap-documents/abap-chart](https://github.com/abap-documents/ab
 
 ## abap-html
 
-At `b2e5911` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc).
+At `8dd0954` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/8dd095445caf5674d90ae69b34711754a64bf838).
 
 | Class | |
 | --- | --- |
@@ -122,7 +122,7 @@ At `b2e5911` of [abap-documents/abap-html](https://github.com/abap-documents/aba
 
 ## abap-textblocks
 
-At `382f70d` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/382f70d67c61a055ed4bc7d8f63e0a740616aba3).
+At `a31a0de` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/a31a0de0d792ff0b8afef10b25dd9d2537fd3c93).
 
 | Class | |
 | --- | --- |
@@ -132,7 +132,7 @@ At `382f70d` of [abap-documents/abap-textblocks](https://github.com/abap-documen
 
 ## abap-business-documents
 
-At `f192cd3` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/f192cd3cf3716e15380e0751ab135a549de5f340).
+At `7a618ac` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/7a618ace1f98b8d403f7037e68d4f251d3ec7dfc).
 
 | Class | |
 | --- | --- |
@@ -144,7 +144,7 @@ At `f192cd3` of [abap-documents/abap-business-documents](https://github.com/abap
 
 ## abap-sap-integration
 
-At `d41a542` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/d41a542a6983c0c858341592b37e7f8491c15e48).
+At `a6280da` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/a6280dacd73af1077b2c8e4ea46cd8d8727ec4ea).
 
 | Class | |
 | --- | --- |
@@ -153,7 +153,7 @@ At `d41a542` of [abap-documents/abap-sap-integration](https://github.com/abap-do
 
 ## abap-output
 
-At `908b602` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/908b60230c4e3133f9897a05b62e6370f40621db).
+At `26b98e0` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/26b98e0216b51abfe77db85b56e0478f6eae1db9).
 
 | Class | |
 | --- | --- |

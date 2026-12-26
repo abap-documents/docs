@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/3e91ecfbf7395b7835b0e93eed42912b9de1423d/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
 
 ## Methods
 
@@ -19,7 +19,7 @@ Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_rea
 | [`text`](#text) | A byte range of the file as text, one character per byte: the printable ASCII as it is, line feeds and returns as they are, every other byte a blank - for reading the structure, not the content |
 | [`text_of`](#text-of) | The same of any bytes |
 | [`origin_x`](#origin-x) | Where the box of the page starts, in points: its left and lower edge |
-| [`origin_y`](#origin-y) |  |
+| [`origin_y`](#origin-y) | The lower edge of the box of the page, as origin_x( ) its left one |
 | [`tokens`](#tokens) | The tokens of a text of PDF syntax: numbers, names, strings, brackets, keywords - for the structure, not for content streams |
 | [`dict_value`](#dict-value) | The value of a key of a dictionary, as it is written: `12 0 R`, `[0 0 595 842]`, `&lt;&lt; ... |
 | [`attachments`](#attachments) | The files embedded into a PDF: those of the /EmbeddedFiles name tree of the catalog, then those of its /AF array that the tree does not have - each once. |
@@ -106,7 +106,7 @@ Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_rea
 
 ### origin_y
 
-*Instance method.*
+*Instance method.* The lower edge of the box of the page, as origin_x( ) its left one
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

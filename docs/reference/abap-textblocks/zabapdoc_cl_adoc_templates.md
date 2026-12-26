@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `382f70d` - source: [zabapdoc_cl_adoc_templates.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/382f70d67c61a055ed4bc7d8f63e0a740616aba3/src/zabapdoc_cl_adoc_templates.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `a31a0de` - source: [zabapdoc_cl_adoc_templates.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/a31a0de0d792ff0b8afef10b25dd9d2537fd3c93/src/zabapdoc_cl_adoc_templates.clas.abap)
 
 ## Methods
 

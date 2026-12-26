@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_page.clas.abap](https://github.com/abap-documents/abap-pdf/blob/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf/src/zabapdoc_cl_adoc_pdf_page.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `3e91ecf` - source: [zabapdoc_cl_adoc_pdf_page.clas.abap](https://github.com/abap-documents/abap-pdf/blob/3e91ecfbf7395b7835b0e93eed42912b9de1423d/src/zabapdoc_cl_adoc_pdf_page.clas.abap)
 
 ## Methods
 
@@ -36,9 +36,9 @@ Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_pag
 | [`set_alpha`](#set-alpha) | How opaque what follows is: 1 opaque, 0 invisible - until restore( ) or the next call |
 | [`rounded_rect`](#rounded-rect) | A rectangle with rounded corners |
 | [`move_to`](#move-to) | A free path: move_to( ) starts it (or a part of it), line_to( ) and curve_to( ) go on, close_path( ) goes back to the start of the part, draw_path( ) draws all of it |
-| [`line_to`](#line-to) |  |
+| [`line_to`](#line-to) | A straight line from the end of the path so far to x, y |
 | [`curve_to`](#curve-to) | A Bezier curve to x3, y3 with the control points x1, y1 and x2, y2 |
-| [`close_path`](#close-path) |  |
+| [`close_path`](#close-path) | A straight line back to where the path was started |
 | [`draw_path`](#draw-path) |  |
 | [`text_rotated`](#text-rotated) | One line of text, turned around its start - a watermark, a label along an edge |
 | [`field_text`](#field-text) | A text field of a fillable form, in Helvetica |
@@ -331,7 +331,7 @@ Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_pag
 
 ### line_to
 
-*Instance method.*
+*Instance method.* A straight line from the end of the path so far to x, y
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -355,7 +355,7 @@ Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_pag
 
 ### close_path
 
-*Instance method.*
+*Instance method.* A straight line back to where the path was started
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

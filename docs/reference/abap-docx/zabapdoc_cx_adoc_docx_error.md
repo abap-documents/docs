@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `bcb54c6` - source: [zabapdoc_cx_adoc_docx_error.clas.abap](https://github.com/abap-documents/abap-docx/blob/bcb54c647f7ae7a64d6ab76d950551b88e91228c/src/zabapdoc_cx_adoc_docx_error.clas.abap)
+Class of [abap-docx](/abap-docx/) at `9fb0061` - source: [zabapdoc_cx_adoc_docx_error.clas.abap](https://github.com/abap-documents/abap-docx/blob/9fb00611c905b375657fa29e17ec20f6143bb24e/src/zabapdoc_cx_adoc_docx_error.clas.abap)
 
 Inherits from `cx_no_check`.
 
