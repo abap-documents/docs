@@ -49,6 +49,8 @@ Permissions are a promise a viewer keeps, not a lock: a program that ignores the
 
 The standard security handler of PDF, revision 4, with AES-128 (AESV2): every string and stream of the file is encrypted with a key of its own object and a random initialization vector. AES, RC4 and the key derivation are plain ABAP; only MD5 comes from the system, through the library's context class. The library checked its AES and RC4 against the test vectors of FIPS-197 and RC4, and opened a whole file with qpdf and pypdf with the user and the owner password.
 
+A password with an umlaut or an accent is encoded in Latin-1, a byte per character. A program that is given it as bytes, as qpdf or poppler on a command line, needs it in Latin-1 too.
+
 AES in plain ABAP is slow for large streams; the library has not measured it on an ABAP system. Keep large images out of a file you encrypt, or try it with your data.
 
 Refused - `render( )` raises `zabapdoc_cx_adoc_pdf_error`:

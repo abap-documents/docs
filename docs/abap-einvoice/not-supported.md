@@ -18,7 +18,7 @@ This page lists what abap-einvoice does not do, so that you know before you buil
 ## The model
 
 - **The fields of the core model of EN 16931, nothing beyond.** Elements that only the profile `EXTENDED` of ZUGFeRD or other extensions have are skipped when reading.
-- **One preceding invoice in CII.** The model holds several (`t_preceding`), the CII writer writes the first.
+- **One preceding invoice in the CII of `EN 16931` and `XRECHNUNG`**, as their rules ask. The model holds several (`t_preceding`): the first is written, `left_out( )` lists the others. UBL holds them all.
 - **The name of a project** (`SpecifiedProcuringProject/Name` in CII) and **the network of a payment card** (UBL) are dropped when reading; the model has no field for them.
 - **Code lists of one release.** The codes are those of the CEN validation artifacts `validation-1.3.16`, held in `zabapdoc_cl_adoc_einv_code`; a system's own code tables are not used.
 

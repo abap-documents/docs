@@ -74,7 +74,7 @@ DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
 
 - **One color per category.** A pie has one series, so the slices take the colors of the palette by the place of their category; the `color` of the series is not used. A white line parts a slice from the next.
 - **The percentage** stands inside a slice where it fits, in white or dark text, whichever contrasts more with the slice. A slice too narrow for it shows none; its share is still in the legend.
-- **The legend** names every slice as `Category (42 %)` and is there unless `no_legend` is set - also for a single series. A share below a half percent reads `<1 %`; the percentages have no decimals, whatever `format` says.
+- **The legend** names every slice as `Category (42 %)` and is there unless `no_legend` is set - also for a single series. A share below a half percent reads `<1 %`, one that rounds to 100 % beside another slice `>99 %`; the percentages have no decimals, whatever `format` says.
 - **Zero values** are left out of slices and legend; when all values are zero, the chart says `No data`.
 - **A negative value** raises `zabapdoc_cx_adoc_chart_error` with the category it stands in - a pie cannot show it.
 - **The radius** is half the shorter side of the room left by title and legend, less 4 pixels; a slice of 100 % is a whole circle.
