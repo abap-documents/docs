@@ -89,14 +89,16 @@ ENDCLASS.
 
 The imported page becomes a form XObject of the new file: its content, decoded and joined, and its resources - fonts, images - with every object they refer to, copied byte for byte with new numbers. The rest of the file is not taken over: not its other pages, not its bookmarks, links, fields or attachments. The attachments of a file are read by `zabapdoc_cl_adoc_pdf_reader=>attachments( )` - see [Reading the attachments of a PDF](./pdfa-attachments#reading-the-attachments-of-a-pdf).
 
-The reader knows cross-reference tables and streams, object streams and incremental updates. FlateDecode is the one filter it decodes, and only where it has to - the content of the page, cross-reference and object streams; every other stream is copied as it is, whatever its filter.
+The reader knows cross-reference tables and streams, object streams and incremental updates. It decodes FlateDecode, ASCII85Decode and ASCIIHexDecode, alone or one after the other, and only where it has to - the content of the page, cross-reference and object streams; every other stream is copied as it is, whatever its filter.
+
+A page is imported as a viewer shows it: turned by its `/Rotate` and cut to its `/CropBox`. `width( )` and `height( )` are those of the page as it is shown, so they are swapped for a page turned by a quarter.
 
 The library checked outside its unit tests: pages of its own files, of qpdf (object streams), of cairo and of an incremental update by pypdf render pixel for pixel like their source in poppler, and barcodes on an imported page still read.
 
 ## What is not supported
 
 - Encrypted files - `import_page( )` raises.
-- A page whose content uses another filter than FlateDecode.
+- A page whose content uses another filter than FlateDecode, ASCII85Decode and ASCIIHexDecode.
 - A resources dictionary with bytes above 127 in it - they would become blanks.
 - [PDF/A](./pdfa-attachments) of what is imported: its fonts are copied, not checked.
 - [Encryption](./signatures-passwords) of a document with an imported page - `render( )` raises.

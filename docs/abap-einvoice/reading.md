@@ -138,5 +138,5 @@ ENDCLASS.
 
 - **Two libraries.** `attachments( )` is part of abap-pdf, so both are installed - see [ZUGFeRD files](/abap-pdf/zugferd).
 - **Each attachment** comes with its name, media type, description, the relation PDF/A-3 gives it (`Data`, `Alternative`, ...) and its bytes. The loop above does not rely on the name `factur-x.xml`: it takes the first file `read( )` accepts.
-- **What raises:** `attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter other than FlateDecode.
+- **What raises:** `attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF or is encrypted, for a damaged name tree and for a stream with a filter the reader does not know.
 - **How it is checked:** the library's workflow `zugferd_pdf` writes one invoice of each profile as a PDF with abap-pdf, has Mustang validate the file, reads it back with `attachments( )` and `read( )` and compares the invoice with the one that went in.

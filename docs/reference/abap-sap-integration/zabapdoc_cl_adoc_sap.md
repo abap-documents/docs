@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-sap-integration](/abap-sap-integration/) at `e79a6e1` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/e79a6e1162bcc385c2492f0539aed421a28e66bb/src/zabapdoc_cl_adoc_sap.clas.abap)
+Class of [abap-sap-integration](/abap-sap-integration/) at `d0e0c1e` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/d0e0c1e9623790aa7262ed13e5c560edbf2d767d/src/zabapdoc_cl_adoc_sap.clas.abap)
 
 ## Methods
 
@@ -12,6 +12,7 @@ Class of [abap-sap-integration](/abap-sap-integration/) at `e79a6e1` - source: [
 | --- | --- |
 | [`from_api`](#from-api) |  |
 | [`from_vbrp`](#from-vbrp) |  |
+| [`from_billing`](#from-billing) |  |
 | [`map`](#map) |  |
 
 ### from_api
@@ -34,6 +35,18 @@ Class of [abap-sap-integration](/abap-sap-integration/) at `e79a6e1` - source: [
 | `header` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
 | `items` | importing | `ty_legacy_items` |  |  |
 | `units` | importing | `ty_units` |  |  |
+| `result` | returning | `ty_result` |  |  |
+
+### from_billing
+
+*Static method.*
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `header` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
+| `reader` | importing | `REF TO zabapdoc_if_adoc_sap_bill` |  |  |
+| `units` | importing | `ty_units` |  |  |
+| `taxes` | importing | `ty_taxes` |  |  |
 | `result` | returning | `ty_result` |  |  |
 
 ### map

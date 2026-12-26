@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-html](/abap-html/) at `663a327` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/663a327b21f555124bf38478764d2662568485fa/src/zabapdoc_cl_adoc_html.clas.abap)
+Class of [abap-html](/abap-html/) at `4f11bbe` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/4f11bbef75eb1bea31e1163774cfc047bb4e33d9/src/zabapdoc_cl_adoc_html.clas.abap)
 
 ## Methods
 

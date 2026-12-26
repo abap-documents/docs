@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `f2be38f` - source: [zabapdoc_cl_adoc_chart_layout.clas.abap](https://github.com/abap-documents/abap-chart/blob/f2be38f3dbfa272d12b7e981d9615c5869e45aaa/src/zabapdoc_cl_adoc_chart_layout.clas.abap)
+Class of [abap-chart](/abap-chart/) at `f3b1f23` - source: [zabapdoc_cl_adoc_chart_layout.clas.abap](https://github.com/abap-documents/abap-chart/blob/f3b1f233e683c22bc17fab84829a4027d3ad72e8/src/zabapdoc_cl_adoc_chart_layout.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - layout&lt;/p&gt; The chart as boxes. A margin all round; the title on top, bold and shortened to the width; the legend at the bottom; the title of the left axis above it and that of the bottom axis below its labels - both horizontal, no text is turned; the labels of the axes beside the plot. The plot is what is left. DATA(lo_layout) = zabapdoc_cl_adoc_chart_layout=&gt;create( width = 640 height = 400 font = lo_font title = `Revenue` ). lo_layout-&gt;set_legend( lo_legend ). lo_layout-&gt;set_axes( left = lo_value bottom = lo_category ). DATA(ls_plot) = lo_layout-&gt;plot( ). lo_layout-&gt;draw( lo_canvas ). " background, title, legend, axes " ... the marks of the chart in ls_plot lo_layout-&gt;draw_base( lo_canvas ). " the line at zero
 

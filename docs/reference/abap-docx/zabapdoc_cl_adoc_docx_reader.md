@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `0a147f9` - source: [zabapdoc_cl_adoc_docx_reader.clas.abap](https://github.com/abap-documents/abap-docx/blob/0a147f95bb7c4468ca35c6973e1c6a4fc3d31950/src/zabapdoc_cl_adoc_docx_reader.clas.abap)
+Class of [abap-docx](/abap-docx/) at `ebc4489` - source: [zabapdoc_cl_adoc_docx_reader.clas.abap](https://github.com/abap-documents/abap-docx/blob/ebc4489b79fa970d96009626094bb53ce2094080/src/zabapdoc_cl_adoc_docx_reader.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - read a document&lt;/p&gt; What is in a document: the text of its paragraphs with their styles. The paragraphs of the body are those that stand in the body itself, also inside a content control (w:sdt) of the body - not those of tables (see tables( )), of text boxes, headers or notes. The text of a paragraph is the text of its runs, also of those in a hyperlink or a field; a tab is a tab character, a break a line feed. Deleted text of a revision is no text. tables( ) gives the tables of the body as rows of cells of text; the text of a cell is that of its paragraphs, a line feed between two. A cell merged across columns (w:gridSpan) gives its text once and an empty cell for every further column; a cell that continues a merge down the rows (w:vMerge) is empty. A table in a cell is no part of the text of the cell. placeholders( ) lists what a template asks of its data: the names in its main document, headers, footers and notes, after the pieces of each are joined as zabapdoc_cl_adoc_docx_tpl=&gt;join( ) joins them. properties( ) reads the core properties of the package (ECMA-376 Part 2, 8.2): title, author, created and changed.
 

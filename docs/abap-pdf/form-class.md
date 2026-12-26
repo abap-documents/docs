@@ -132,10 +132,10 @@ An element is a row of `T_ELEMENT`. Its `TYPE` is one of the constants `cs_type`
 | `LINE` | A rule from margin to margin (flow), or a line from x, y to x + w, y + h (fixed) |
 | `RECT` | A rectangle, always at its position |
 | `IMAGE` | A PNG, JPEG or SVG picture - see [Images and fonts](./images-fonts) |
-| `BARCODE` | A barcode of its text - see [Barcodes](./barcodes) |
+| `BARCODE` | A barcode of its text - see [Barcodes](./barcodes). Left out when the text is empty |
 | `SPACE` | Empty space of the height h (flow) |
 | `PAGE_BREAK` | The flow goes on on a new page |
-| `REPEAT` | The elements whose `BLOCK` is its name, once per row of a table of the data |
+| `REPEAT` | The elements whose `BLOCK` is its name, once per row of a table of the data. A block holds no `REPEAT` of its own |
 | `HTML` | A text in simple HTML: headings, paragraphs, lists, tables, bold and italic |
 
 The components of an element that most of them use:
@@ -186,7 +186,7 @@ DATA(ls_form) = zabapdoc_cl_adoc_pdf_form=>form_of( lo_form ).
 
 ## Checking a form against its data
 
-`zabapdoc_cl_adoc_pdf_form=>check( )` lists what a form names that the data does not have: a placeholder, the source of a table or an image, a column of a table, a condition, a block no `REPEAT` element has the name of - and a placeholder with a format the library does not know. A name the data does not have is no error at print time: it is printed as it is written, `{VBELM}`. So check a form before it goes live:
+`zabapdoc_cl_adoc_pdf_form=>check( )` lists what a form names that the data does not have: a placeholder, the source of a table or an image, a column of a table, a condition, a block no `REPEAT` element has the name of, a `REPEAT` element inside a block - and a placeholder with a format the library does not know. A name the data does not have is no error at print time: it is printed as it is written, `{VBELM}`. So check a form before it goes live:
 
 ```abap
 DATA(lo_form) = NEW zcl_order_confirmation( ).

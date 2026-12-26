@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf.clas.abap)
 
 ## Methods
 
@@ -29,7 +29,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.cla
 | [`set_signature`](#set-signature) | Sign the file when it is rendered: an invisible signature field on the first page, with a signature over the whole file that a viewer checks - who signed, and that nothing was changed since. |
 | [`add_xmp`](#add-xmp) | A description of the XMP metadata of a PDF/A file of its own - an rdf:Description element, as ZUGFeRD / Factur-X asks for |
 | [`attach_invoice`](#attach-invoice) | An e-invoice: the document becomes PDF/A-3b with the invoice XML (CII) attached, and the metadata say what it is - ZUGFeRD 2 / Factur-X 1.0. |
-| [`import_page`](#import-page) | A page of an existing PDF file - a letterhead - to be drawn with zabapdoc_cl_adoc_pdf_page=&gt;place or =&gt;background, on as many pages as needed; the file holds it once |
+| [`import_page`](#import-page) | A page of an existing PDF file - a letterhead - to be drawn with zabapdoc_cl_adoc_pdf_page=&gt;place or =&gt;background, on as many pages as needed; the file holds it once. |
 | [`set_password`](#set-password) | Encrypt the file (AES-128): a password to open it - empty for none - and one for the owner, who is not bound by the permissions |
 | [`set_info`](#set-info) | The information dictionary of the file - an empty value leaves an entry as it was; PDF/UA needs the title |
 | [`scale`](#scale) | Points per unit of the document: 1 for pt, 2.835 for mm |
@@ -139,7 +139,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.cla
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` | importing | `clike` |  | the text of the entry |
-| `page` | importing | `i` | `0` | the page it leads to; 0 for the last page so far |
+| `page` | importing | `i` | `0` | the page it leads to; 0 for the last page so far. An entry for a page the document does not have when it is rendered leads nowhere |
 | `y` | importing | `numeric` | `0` | the place on that page, from its top |
 | `level` | importing | `i` | `1` | 1 for the top level |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_pdf` |  |  |
@@ -180,7 +180,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.cla
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `val` | importing | `clike` |  | `en`, `de-DE`, ... (BCP 47) |
+| `val` | importing | `clike` |  | `en`, `it-IT`, ... (BCP 47) |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_pdf` |  |  |
 
 ### structure
@@ -228,7 +228,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf.cla
 
 ### import_page
 
-*Instance method.* A page of an existing PDF file - a letterhead - to be drawn with zabapdoc_cl_adoc_pdf_page=&gt;place or =&gt;background, on as many pages as needed; the file holds it once
+*Instance method.* A page of an existing PDF file - a letterhead - to be drawn with zabapdoc_cl_adoc_pdf_page=&gt;place or =&gt;background, on as many pages as needed; the file holds it once. It is the page as a viewer shows it: its crop box, turned as its /Rotate says
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

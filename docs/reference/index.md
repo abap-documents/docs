@@ -10,7 +10,7 @@ guide of a library explains how the classes work together; this part lists what 
 
 ## abap-pdf
 
-At `8d6cb3a` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/8d6cb3a72404c693c792ce91aa4be02f9ce516f6).
+At `c6ebbd0` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap-pdf/tree/c6ebbd0f4ee6f9d666b7762f21654d323853fd18).
 
 | Class | |
 | --- | --- |
@@ -41,7 +41,7 @@ At `8d6cb3a` of [abap-documents/abap-pdf](https://github.com/abap-documents/abap
 
 ## abap-einvoice
 
-At `2882975` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/288297592800784e25571c2d1a8ca217858141eb).
+At `1af9db4` of [abap-documents/abap-einvoice](https://github.com/abap-documents/abap-einvoice/tree/1af9db4b7bcff1bec171042026bcdfd4ca6aaf46).
 
 | Class | |
 | --- | --- |
@@ -57,7 +57,7 @@ At `2882975` of [abap-documents/abap-einvoice](https://github.com/abap-documents
 
 ## abap-docx
 
-At `0a147f9` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/0a147f95bb7c4468ca35c6973e1c6a4fc3d31950).
+At `ebc4489` of [abap-documents/abap-docx](https://github.com/abap-documents/abap-docx/tree/ebc4489b79fa970d96009626094bb53ce2094080).
 
 | Class | |
 | --- | --- |
@@ -72,7 +72,7 @@ At `0a147f9` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `f355c4e` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/f355c4ee0caf8cbbd2a8b5ec199685f95cb184a5).
+At `6855cd3` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/6855cd3dfc9d8baba155f93512794f634ba82a15).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `f355c4e` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `f2be38f` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/f2be38f3dbfa272d12b7e981d9615c5869e45aaa).
+At `f3b1f23` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/f3b1f233e683c22bc17fab84829a4027d3ad72e8).
 
 | Class | |
 | --- | --- |
@@ -114,7 +114,7 @@ At `f2be38f` of [abap-documents/abap-chart](https://github.com/abap-documents/ab
 
 ## abap-html
 
-At `663a327` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/663a327b21f555124bf38478764d2662568485fa).
+At `4f11bbe` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/4f11bbef75eb1bea31e1163774cfc047bb4e33d9).
 
 | Class | |
 | --- | --- |
@@ -122,7 +122,7 @@ At `663a327` of [abap-documents/abap-html](https://github.com/abap-documents/aba
 
 ## abap-textblocks
 
-At `ab22988` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/ab22988da6dede2ca211b35e16b54fff8fe1db47).
+At `7223e48` of [abap-documents/abap-textblocks](https://github.com/abap-documents/abap-textblocks/tree/7223e48a8e41dbd369e3451b06cb8155ac14e97f).
 
 | Class | |
 | --- | --- |
@@ -132,7 +132,7 @@ At `ab22988` of [abap-documents/abap-textblocks](https://github.com/abap-documen
 
 ## abap-business-documents
 
-At `ee826a0` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/ee826a0530e7b33aaffd1594aa6278013dc8ff7a).
+At `fb77981` of [abap-documents/abap-business-documents](https://github.com/abap-documents/abap-business-documents/tree/fb77981ba3f61624e98a45648e0b409c6789171c).
 
 | Class | |
 | --- | --- |
@@ -144,15 +144,16 @@ At `ee826a0` of [abap-documents/abap-business-documents](https://github.com/abap
 
 ## abap-sap-integration
 
-At `e79a6e1` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/e79a6e1162bcc385c2492f0539aed421a28e66bb).
+At `d0e0c1e` of [abap-documents/abap-sap-integration](https://github.com/abap-documents/abap-sap-integration/tree/d0e0c1e9623790aa7262ed13e5c560edbf2d767d).
 
 | Class | |
 | --- | --- |
 | [`zabapdoc_cl_adoc_sap`](./abap-sap-integration/zabapdoc_cl_adoc_sap) |  |
+| [`zabapdoc_if_adoc_sap_bill`](./abap-sap-integration/zabapdoc_if_adoc_sap_bill) | Billing documents (SD): the invoice of an outbound delivery, its reading and its cancellation. |
 
 ## abap-output
 
-At `0915b6e` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/0915b6e87622c747e7400fdab637416af4a8d266).
+At `b34cd1f` of [abap-documents/abap-output](https://github.com/abap-documents/abap-output/tree/b34cd1ffb201f97ef1a407b6fd2800e8af2d7284).
 
 | Class | |
 | --- | --- |

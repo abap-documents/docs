@@ -140,10 +140,10 @@ Each row of the result (`ty_t_attachment`) is one file:
 
 - **Which files**: those of the catalog's `/EmbeddedFiles` name tree, in the order of the tree, then those of its `/AF` array that the tree does not have - each once. A file specification without an embedded file - a reference to a file outside the PDF - is left out. A PDF without attachments gives an empty table.
 - **Names and descriptions** are decoded as the PDF writes them: UTF-16, UTF-8 or PDFDocEncoding, hex strings and escapes too.
-- **The content** is decoded when it is compressed with FlateDecode, the one filter the reader knows.
+- **The content** is decoded when it is written with FlateDecode, ASCII85Decode or ASCIIHexDecode, the filters the reader knows.
 - **What the reader knows** of a file is what it knows to [import a page](./existing-pdf): cross-reference tables and streams, object streams and incremental updates.
 
-`attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF, an encrypted file, an attachment compressed with another filter than FlateDecode, and a damaged name tree - a node that is no dictionary, a name without its file, a tree that refers back to itself.
+`attachments( )` raises `zabapdoc_cx_adoc_pdf_error` for a file that is no PDF, an encrypted file, an attachment written with another filter, and a damaged name tree - a node that is no dictionary, a name without its file, a tree that refers back to itself.
 
 The unit tests read back a file of `attach_invoice( )` - the XML byte for byte, its name, media type, relationship and description, compressed and not - and files written by pikepdf (qpdf) with an object stream, a cross-reference stream, a name tree below `/Kids`, PDFDocEncoding and a file in `/AF` only. Outside its unit tests the library read a ZUGFeRD file written by Mustang (PDFBox), and both kinds of files saved again by qpdf with object streams: the XML came back byte for byte.
 
@@ -170,5 +170,5 @@ So files of those kinds are valid for veraPDF. A form with other elements has no
 - A CMYK JPEG would need a CMYK output intent; the library writes an sRGB one.
 - Fields of a fillable form and encryption, as above.
 - The PDF/A of [a page of an existing PDF](./existing-pdf) is not checked: its fonts are copied as they are.
-- Reading an attachment compressed with another filter than FlateDecode, or the attachments of an encrypted file - `attachments( )` raises.
+- Reading an attachment written with another filter than FlateDecode, ASCII85Decode and ASCIIHexDecode, or the attachments of an encrypted file - `attachments( )` raises.
 - Other scripts than the Latin ones in the built-in font - Greek, Cyrillic and every other script need a font file of your own.

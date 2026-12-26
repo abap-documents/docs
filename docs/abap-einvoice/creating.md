@@ -231,8 +231,8 @@ In UBL a credit note has a root of its own, `CreditNote`, and its lines are `Cre
 A few fields are written by rules of their own:
 
 - `BT-107` and `BT-108` (the sums of allowances and charges) are written when there is an allowance or charge or the amount is not zero; `BT-113` and `BT-114` (paid, rounding) only when they are not zero; `BT-111` only when the VAT accounting currency (`BT-6`) differs from the invoice currency.
-- `BT-7` and `BT-8` (the tax point) are written into every row of the VAT breakdown in CII. `BT-8` is held with the codes of CII (`5`, `29`, `72`) and written in UBL with those of UBL (`3`, `35`, `432`).
-- The VAT category `O` (not subject to VAT) writes no rate.
+- `BT-7` (the tax point date) is written into the first row of the VAT breakdown in CII, `BT-8` (its code) into every row. `BT-8` is held with the codes of CII (`5`, `29`, `72`) and written in UBL with those of UBL (`3`, `35`, `432`).
+- The VAT category `O` (not subject to VAT) writes the rate 0 in the VAT breakdown and no rate at a line, an allowance or a charge.
 - CII writes one payment means per credit transfer account (`BG-17`); the first one also carries the card (`BG-18`) and the debited account (`BT-91`). The IBAN is written as `IBANID`.
 - A party identifier without a scheme is a `ram:ID` in CII, one with a scheme a `ram:GlobalID`.
 - CII holds one preceding invoice (`BG-3`): the first row of `t_preceding` is written.
