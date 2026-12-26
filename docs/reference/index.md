@@ -72,7 +72,7 @@ At `ebc4489` of [abap-documents/abap-docx](https://github.com/abap-documents/aba
 
 ## abap-label
 
-At `6855cd3` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/6855cd3dfc9d8baba155f93512794f634ba82a15).
+At `5ca7b0f` of [abap-documents/abap-label](https://github.com/abap-documents/abap-label/tree/5ca7b0f6efddc81fcf325de7ffa106d42961e37e).
 
 | Class | |
 | --- | --- |
@@ -88,7 +88,7 @@ At `6855cd3` of [abap-documents/abap-label](https://github.com/abap-documents/ab
 
 ## abap-chart
 
-At `f3b1f23` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/f3b1f233e683c22bc17fab84829a4027d3ad72e8).
+At `7459554` of [abap-documents/abap-chart](https://github.com/abap-documents/abap-chart/tree/7459554ee44ad5de8c34dcb8f13074efeac3f806).
 
 | Class | |
 | --- | --- |
@@ -114,7 +114,7 @@ At `f3b1f23` of [abap-documents/abap-chart](https://github.com/abap-documents/ab
 
 ## abap-html
 
-At `4f11bbe` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/4f11bbef75eb1bea31e1163774cfc047bb4e33d9).
+At `57ae322` of [abap-documents/abap-html](https://github.com/abap-documents/abap-html/tree/57ae322f9dde80739c3b7be2a6b90d4351fb21f0).
 
 | Class | |
 | --- | --- |

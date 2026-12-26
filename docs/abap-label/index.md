@@ -8,7 +8,7 @@ abap-label builds a label in plain ABAP, in millimeters, and returns it as the p
 
 A label printer does not print a PDF. It takes a short program in its own printer language: where each field goes, in which font, which barcode with which module width. The printer draws the picture itself, with the fonts and barcode encoders it carries. Shipping labels, pallet labels, bin labels and product labels are printed this way.
 
-abap-label writes one printer language: **ZPL II**, the language of Zebra label printers. Both names are trademarks of their owner; the library and this site are not affiliated with it. You give positions and sizes in millimeters, and the library converts them into the dots of the printer.
+abap-label writes **ZPL II**, the language of Zebra label printers. Both names are trademarks of their owner; the library and this site are not affiliated with it. One method is an exception: `mobile_text( )` writes a label of plain upright text at 8 dots per millimeter as a CPCL program, the language of mobile printers. You give positions and sizes in millimeters, and the library converts them into the dots of the printer.
 
 ## The shortest label
 

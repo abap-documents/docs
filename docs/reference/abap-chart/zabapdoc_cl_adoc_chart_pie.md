@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `f3b1f23` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/f3b1f233e683c22bc17fab84829a4027d3ad72e8/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
+Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/7459554ee44ad5de8c34dcb8f13074efeac3f806/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - pie chart&lt;/p&gt; A pie: the first series, a slice per category, clockwise from the top, each in the colour of its category's place in the palette and parted from the next by a white line. The percentage stands in a slice where it fits; the legend names every category with its percentage, so that no share is lost when a slice is too narrow for its text. Zero values are left out, negative values raise - a pie cannot show them. A donut is the same with a hole - its size by the configuration (hole, per cent of the radius) - and the total in the middle. Called by zabapdoc_cl_adoc_chart=&gt;draw( ) for the types pie and donut.
 

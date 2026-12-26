@@ -81,7 +81,7 @@ DATA(lv_svg) = zabapdoc_cl_adoc_chart=>svg(
 
 ![Three bars per quarter: Plan in dark slate from the caller's palette, Actual in the red given to that series, Outlook in the third color of the caller's palette, a light gray](./img/own-palette.svg)
 
-A color is written in upper case into the SVG; give it as six hexadecimal digits with `#` - the SVG is drawn by abap-pdf too, which reads `#RRGGBB`.
+A color is `#` and six hexadecimal digits, in upper or lower case; it is written in upper case into the SVG. Anything else, such as `red` or `#ABC`, raises `zabapdoc_cx_adoc_chart_error`.
 
 ## The colors of what is not data
 

@@ -19,7 +19,7 @@ The [daily performance report](./index#daily-performance-report) supports one vo
 
 - **No text is turned.** Long category labels are wrapped, shortened or thinned out; the title of the value axis stands above it.
 - **No transparency, dashes or gradients**, no rounded bars, no shadows.
-- **Fixed sizes of text**: the title and the total in a donut are 16 pixels, everything else 12; the colors of title, labels, axes and grid are fixed (see [Colors](./colors)).
+- **Fixed sizes of text**: the title and the total in a donut are 16 pixels, everything else 12 (the daily performance report has fixed sizes of its own); the colors of title, labels, axes and grid are fixed (see [Colors](./colors)).
 - **The legend stands below the plot**; it can be switched off, not moved.
 - **Text widths are those of Helvetica.** Characters outside printable ASCII - other scripts among them - count as wide as a digit unless you pass metrics of your own (see [Text widths](./titles-axes#text-widths)).
 

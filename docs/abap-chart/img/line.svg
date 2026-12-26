@@ -12,7 +12,7 @@
 <line x1="404.68" y1="380.8" x2="424.68" y2="380.8" stroke="#BB5566" stroke-width="2"/>
 <path d="M 414.68 376.2 L 418.68 384.2 L 410.68 384.2 Z" fill="#BB5566" stroke="#FFFFFF" stroke-width="1"/>
 <text x="430.68" y="385.11" font-size="12" fill="#444444">Warehouse Cologne</text>
-<text x="333" y="357.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Calendar week</text>
+<text x="333.01" y="357.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Calendar week</text>
 <line x1="38.02" y1="269.57" x2="628" y2="269.57" stroke="#DDDDDD" stroke-width="1"/>
 <line x1="38.02" y1="213.55" x2="628" y2="213.55" stroke="#DDDDDD" stroke-width="1"/>
 <line x1="38.02" y1="157.54" x2="628" y2="157.54" stroke="#DDDDDD" stroke-width="1"/>

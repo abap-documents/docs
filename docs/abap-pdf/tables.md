@@ -115,7 +115,7 @@ The options of a table are in `OPTIONS` - in the text of the form a tag of its o
 
 - A sum is added up in a field of the type of the values, so it is written as they are. Only numbers are added up - integers, packed numbers, floats; a component of another type in `T_SUM` stays empty in the sum rows.
 - The text of a sum row stands in the first column - unless the first column is summed itself.
-- A subtotal comes whenever the value of `GROUP` changes from one row to the next. The rows are not sorted: sort them by the group before you print.
+- A subtotal comes whenever the value of `GROUP` changes from one row to the next. The rows are not sorted: sort them by the group before you print. It needs `T_SUM`.
 - With `CARRY`, every page the table leaves ends with the carried-forward row and the next starts with the brought-forward row below the header row. Room for that row is kept below every data row, so it always fits. It needs `T_SUM`.
 - The texts of the sums can be translated like the other texts of a form - see [Printing](./printing#one-form-in-several-languages).
 

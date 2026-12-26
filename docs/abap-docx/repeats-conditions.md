@@ -209,4 +209,4 @@ See [Filling a template](./filling#a-name-the-data-has-no-component-for) for `mi
 Some ids must be unique in a document: those of pictures and other drawings, and the ids and names of bookmarks.
 When a repeat copies them, the first copy keeps the id of the template and every further copy gets the next free one.
 A bookmark name used before gets `_2`, `_3` and so on behind it, cut to the 40 characters Word takes (`item`, `item_2`).
-A template that is not repeated keeps its ids as they are.
+An id or a bookmark name that occurs only once in the result stays as it is; one the template itself uses twice is made unique as well.

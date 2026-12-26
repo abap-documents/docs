@@ -38,6 +38,7 @@ Save the bytes as a `.docx` file, or send them as the attachment of a mail.
 | `table( data titles widths alignments )` | A table: a column per component of the rows, a row per row |
 | `list( t_text numbered )` | A bulleted list, or with `numbered = abap_true` a numbered one |
 | `image( content width height )` | A PNG or a JPEG in a paragraph of its own |
+| `sections( blocks )` | For each block, what it has of a heading of level 1, paragraphs, and a table of one column inside a table of a single cell |
 | `header( text alignment )`, `footer( text alignment )` | The header and the footer of every page |
 | `render( )` | Returns the document as DOCX; it adds nothing |
 
@@ -116,7 +117,7 @@ ENDLOOP.
 
 A value is written by its type.
 A date, a time and a number (`i`, `int8`, `p`, `f`, `decfloat16`, `decfloat34` and the short integers) are in the format of the user who runs the code - as `{NAME:date}`, `{NAME:time}` and `{NAME:number}` show them in a template: a number with as many decimals as it needs, here `12` and `2.5`; a date under the transpiler as `12/16/2026`.
-Any other value is its text as it is (`000010` of a `n` field); a line feed in it is a line break in the cell, and markup in it is text.
+Any other value is its text as it is (`000010` of an `n` field); a line feed in it is a line break in the cell, and markup in it is text.
 The table has the style `Table Grid`, with a thin border around every cell.
 When the document ends with a table, an empty paragraph follows it, as in a document Word writes.
 

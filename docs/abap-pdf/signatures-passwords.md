@@ -118,7 +118,7 @@ DATA(lv_pdf) = lo_pdf->render( ).
 | `size` | The room for the signature in bytes, 8192 by default. `render( )` raises when the signer returns more - a signature with a certificate chain and a time stamp needs more room |
 | `subfilter` | What the signature is: `adbe.pkcs7.detached` (the default), or `ETSI.CAdES.detached` for PAdES - your signer has to make it that |
 
-What the file gets: the signature dictionary, an invisible signature field on the first page (no appearance - so a PDF/A file needs none), and the form dictionary of the catalog with `/SigFlags 3`. A signed file is written as PDF 1.6. A signature works with [PDF/A](./pdfa-attachments) and with [tagged PDF](./tagged-pdf).
+What the file gets: the signature dictionary, an invisible signature field on the first page (no appearance - so a PDF/A file needs none), and the form dictionary of the catalog with `/SigFlags 3`. A signed file is written as PDF 1.6, or as PDF 1.7 when it is PDF/A or tagged. A signature works with [PDF/A](./pdfa-attachments) and with [tagged PDF](./tagged-pdf).
 
 `render( )` raises when the signer returns nothing, when the signature is larger than `size`, and for a file that is also encrypted.
 

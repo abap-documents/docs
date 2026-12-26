@@ -129,7 +129,7 @@ exists.
   byte for byte.
   *Done when:* a changed pin without a regenerated reference fails the check.
 - [x] **4.2 A workflow** that moves the pins to the newest commit of each library once a day,
-  regenerates the reference and opens a pull request when something changed.
+  regenerates the reference and prepares a review branch when something changed.
 
 ## 5 - The chapter abap-einvoice
 

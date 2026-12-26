@@ -98,7 +98,7 @@ DATA(lv_text) = zabapdoc_cl_adoc_pdf_form=>stringify( ls_form ).
 - A flag is `X`, a length is written with two decimals, bytes (an image, a font) are base64.
 - `<`, `>` and `&` are `&lt;`, `&gt;` and `&amp;`; a line break is `&#10;`, so the whole text fits into ABAP literals.
 
-`parse( )` reads the text back. A component the text does not name is **initial** - also the margins, which `new_form( )` sets to 20 mm: a text without `<MARGIN_LEFT>` has no left margin. A tag that `ty_s_form` does not have is read past without a word, so a misspelt tag changes nothing - check a form by printing it. An empty text is the form of `new_form( )`: A4, portrait, 20 mm margins. A text that is no form raises `zabapdoc_cx_adoc_pdf_error`.
+`parse( )` reads the text back. A component the text does not name is **initial** - also the margins, which `new_form( )` sets to 20 mm: a text without `<MARGIN_LEFT>` has no left margin. A tag that `ty_s_form` does not have is read past without a word, so a misspelled tag changes nothing - check a form by printing it. An empty text is the form of `new_form( )`: A4, portrait, 20 mm margins. A text that is no form raises `zabapdoc_cx_adoc_pdf_error`.
 
 The text is read and written with string handling of the library's own, not with the identity transformation, so a form designed on one system or runtime reads the same on another.
 

@@ -8,7 +8,7 @@
 <path d="M 331.27 377.4 L 338.07 377.4 L 338.07 384.2 L 331.27 384.2 Z" fill="#DDAA33" stroke="#FFFFFF" stroke-width="1"/>
 <text x="345.67" y="385.11" font-size="12" fill="#444444">Valves</text>
 <text x="12" y="49.82" font-size="12" font-weight="bold" fill="#444444">Units</text>
-<text x="330" y="357.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Price in EUR</text>
+<text x="329.67" y="357.82" font-size="12" font-weight="bold" text-anchor="middle" fill="#444444">Price in EUR</text>
 <line x1="38.02" y1="273.65" x2="621.33" y2="273.65" stroke="#DDDDDD" stroke-width="1"/>
 <line x1="38.02" y1="221.71" x2="621.33" y2="221.71" stroke="#DDDDDD" stroke-width="1"/>
 <line x1="38.02" y1="169.78" x2="621.33" y2="169.78" stroke="#DDDDDD" stroke-width="1"/>

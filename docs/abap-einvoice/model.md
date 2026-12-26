@@ -14,9 +14,11 @@ DATA(ls_invoice) = VALUE zabapdoc_cl_adoc_einv=>ty_s_invoice(
   currency   = `EUR`
   seller     = VALUE #( name    = `ACME GmbH`
                         vat_id  = `DE123456789`
-                        address = VALUE #( line1 = `Sample Street 1` city = `Berlin` post_code = `10115` country = `DE` ) )
+                        address = VALUE #( line1 = `Sample Street 1` city = `Berlin`
+                                           post_code = `10115` country = `DE` ) )
   buyer      = VALUE #( name    = `Example AG`
-                        address = VALUE #( line1 = `Example Lane 2` city = `Hamburg` post_code = `20095` country = `DE` ) )
+                        address = VALUE #( line1 = `Example Lane 2` city = `Hamburg`
+                                           post_code = `20095` country = `DE` ) )
   t_line     = VALUE #( ( id = `1` name = `Service hours` quantity = 8 unit = `HUR` net_price = `95.00`
                           vat_category = `S` vat_rate = 19 ) ) ).
 
@@ -24,7 +26,7 @@ DATA(ls_invoice) = VALUE zabapdoc_cl_adoc_einv=>ty_s_invoice(
 ls_invoice = zabapdoc_cl_adoc_einv=>calculate( ls_invoice ).
 ```
 
-Every field you leave empty is written as no element at all. Which fields an invoice must have is decided by the rules, not by the structure: [Validating](./validating) reports what is missing.
+An optional field you leave empty is written as no element at all. Which fields an invoice must have is decided by the rules, not by the structure: [Validating](./validating) reports what is missing.
 
 The profiles `MINIMUM`, `BASIC WL` and `BASIC` of ZUGFeRD have no place for some fields: `write( )` leaves them out, see [Creating](./creating#the-profiles-of-zugferd). An invoice with many fields filled is `zabapdoc_cl_adoc_einv_demo=>invoice( )` - see [the sample invoice](/abap-einvoice/#a-sample-invoice-to-try).
 
@@ -83,7 +85,7 @@ Two structures come up in many places:
 
 ## The parties
 
-`seller` (BG-4), `buyer` (BG-7), `payee` (BG-10) and `tax_representative` (BG-11) are all of the type `ty_s_party`. A role uses only the fields the standard gives it; a field a role does not have (a trading name of the payee, an address of the payee) is not written.
+`seller` (BG-4), `buyer` (BG-7), `payee` (BG-10) and `tax_representative` (BG-11) are all of the type `ty_s_party`. A role uses only the fields the standard gives it. Leave a field a role does not have (a trading name of the payee, an address of the payee) empty: the UBL writer leaves these two out, the CII writer writes them.
 
 | Field | Seller | Buyer | Payee | Tax representative | Meaning |
 | --- | --- | --- | --- | --- | --- |
@@ -179,7 +181,7 @@ Two structures come up in many places:
 | --- | --- | --- |
 | `taxable_amount` | BT-116 | VAT category taxable amount |
 | `tax_amount` | BT-117 | VAT category tax amount |
-| `category` | BT-118 | VAT category code (`S`, `Z`, `E`, `AE`, `K`, `G`, `O`, `L`, `M`) |
+| `category` | BT-118 | VAT category code (`S`, `Z`, `E`, `AE`, `K`, `G`, `O`, `L`, `M`, `B`) |
 | `rate` | BT-119 | VAT category rate |
 | `exemption_reason` | BT-120 | VAT exemption reason text |
 | `exemption_code` | BT-121 | VAT exemption reason code |

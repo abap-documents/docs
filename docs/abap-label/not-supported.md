@@ -34,6 +34,6 @@ These are planned for abap-label and not built at the version this site describe
 
 - **Several labels in one output** from a table of data, for one print job. Fill a [template](./templates) once per label instead.
 - **Reading a program back** into a label, to preview a program written elsewhere.
-- **Other printer languages**: the library writes ZPL II only.
+- **Other printer languages**: the library writes ZPL II, and with `mobile_text( )` a label of plain text in CPCL; `mobile_text( )` raises for any other element.
 
 What is printed is checked only as far as the unit tests go: they compare the program and the SVG exactly, under the abaplint transpiler, not on a printer ([Testing](/get-started/testing)).

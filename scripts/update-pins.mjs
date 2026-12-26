@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // update-pins - moves the pin of every library in .github/upstream.json, and
-// of the release manifest, to the newest commit of its main and writes what moved, as the text of a
-// pull request, to the file given (or prints it). The tools stay as they
+// of the release manifest, to the newest commit of its main and writes what moved, as the
+// summary of the run, to the file given (or prints it). The tools stay as they
 // are. The workflow update-pins.yml runs it once a day.
 //
 //   node scripts/update-pins.mjs [summary.md]
@@ -30,12 +30,11 @@ const summary = moved.length === 0 ? 'No pin moved.\n' : [
   '',
   ...moved,
   '',
-  'Before this is merged, for every library above:',
+  'Before the branch is merged, for every library above:',
   '',
   '- read what changed (the links compare the commits) and correct the pages of its chapter;',
   '- run `npm run pictures` on the pages whose examples print something;',
-  '- run `npm run check` - this pull request was opened by a workflow, so the check',
-  '  workflow does not start by itself.',
+  '- open the pull request from the link below - the check workflow runs on it.',
   '',
 ].join('\n');
 const target = process.argv[2];

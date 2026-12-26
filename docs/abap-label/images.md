@@ -73,9 +73,9 @@ DATA(lv_zpl) = lo_label->render( ).
 
 What the method reads:
 
-- A BMP file of 1 bit per pixel, without compression, its rows stored from the bottom up or from the top down.
+- A BMP file of 1 bit per pixel, without compression, with an information header of 40 bytes or more, its rows stored from the bottom up or from the top down.
 - **Black is the darker of the two colors of the palette**, whichever of the two entries it is. The arrow above has black as its first entry and white as its second.
-- Any other depth, a compressed file, a file without palette or cut short raises `zabapdoc_cx_adoc_label_error`.
+- Any other depth, a compressed file, a shorter information header, a file without palette or cut short raises `zabapdoc_cx_adoc_label_error`.
 
 A color image or another format - PNG, JPEG, a BMP of more bits per pixel - is not read: convert it into a black-and-white BMP of 1 bit per pixel at the size in dots you need before.
 

@@ -137,7 +137,8 @@ DATA(lv_template) = zcl_sample_template=>build(
   && `<w:p><w:r><w:t>{MATNR}: {MENGE:quantity:MEINS}</w:t></w:r></w:p>`
   && `<w:p><w:r><w:t>Serial numbers: {#T_SERIALS}{SERNR} {/T_SERIALS}</w:t></w:r></w:p>`
   && `<w:p><w:r><w:t>{/T_ITEMS}</w:t></w:r></w:p>`
-  && `<w:p><w:r><w:t>Total: {</w:t></w:r><w:proofErr w:type="spellStart"/><w:r><w:t>NETWR:amount:WAERS}</w:t></w:r></w:p>` ).
+  && `<w:p><w:r><w:t>Total: {</w:t></w:r><w:proofErr w:type="spellStart"/>`
+  && `<w:r><w:t>NETWR:amount:WAERS}</w:t></w:r></w:p>` ).
 
 DATA(lv_result) = ``.
 LOOP AT zabapdoc_cl_adoc_docx=>read( lv_template )->placeholders( ) INTO DATA(ls_placeholder).
@@ -183,7 +184,7 @@ What `placeholders( )` does not tell:
 ## Checking a template against the data
 
 `fill_with_log( )` fills the template and `missing( )` lists every placeholder that stayed.
-Filled with complete test data, a template whose `missing( )` is empty has no placeholder the data cannot fill - a check that fits well into a unit test of your own:
+Filled with complete test data, a template whose `missing( )` is empty has no placeholder the data cannot fill, apart from the parts of [`{!NAME}`](./repeats-conditions#conditions) - a check that fits well into a unit test of your own:
 
 ```abap
 CLASS zcl_template_check DEFINITION PUBLIC FINAL CREATE PUBLIC.
@@ -210,6 +211,7 @@ ENDCLASS.
 
 `missing( )` names the placeholders the data cannot fill, not every placeholder of the template.
 A placeholder inside a repeat with no rows, or inside a condition that removes its part, is never looked at - so the test data should have at least one row in every table and a value in every field.
+The part between `{!NAME}` and `{/NAME}` is kept only when `NAME` is initial, so it needs a second check with data that leaves `NAME` empty.
 [`placeholders( )`](#listing-the-placeholders-of-a-template) lists them all, data or not.
 
 ## What the unit tests cover

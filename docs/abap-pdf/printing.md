@@ -92,7 +92,8 @@ CLASS zcl_packing_list IMPLEMENTATION.
              `<item><NAME>MENGE</NAME><TITLE>Quantity</TITLE><WIDTH>25</WIDTH><ALIGN>R</ALIGN></item>` &&
              `</T_COLUMN><OPTIONS><T_SUM><item>MENGE</item></T_SUM></OPTIONS></item></T_ELEMENT>` &&
              `<T_TRANSLATION>` &&
-             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Packing list</TEXT><TRANSLATION>Liste de colisage</TRANSLATION></item>` &&
+             `<item><LANGUAGE>fr</LANGUAGE><TEXT>Packing list</TEXT>` &&
+             `<TRANSLATION>Liste de colisage</TRANSLATION></item>` &&
              `<item><LANGUAGE>fr</LANGUAGE><TEXT>Packing list {VBELN}</TEXT>` &&
              `<TRANSLATION>Liste de colisage {VBELN}</TRANSLATION></item>` &&
              `<item><LANGUAGE>fr</LANGUAGE><TEXT>Page {page} of {pages}</TEXT>` &&
@@ -125,7 +126,7 @@ Printed without `language`, or in a language the form has no rows for, the form 
 ### How a text is found
 
 - A text is looked up as it stands in the form, exactly - `Packing list {VBELN}` is not `Packing list`. A text without a row stays as it is.
-- The language is not case-sensitive. A text asked for in `fr-CA` that has no row in `fr-CA` is taken from `fr` - never the other way round.
+- The language is not case-sensitive. A form asked for in `fr-CA` that has no row in `fr-CA` at all takes the rows of `fr` - never the other way round. With one row in `fr-CA`, the rows of `fr` are not read.
 - The form's `LANGUAGE` is set to the one asked for, so it is also the language of the file.
 
 What is translated: the title, the header and the footer and the parts of their areas, the text of an element (not of a barcode - that is what it encodes), its `ALT`, the titles of the columns and the texts of the sums. A table prints four texts without being told - `Total`, `Subtotal`, `Carried forward` and `Brought forward` - and they are translated like the others, as `Total` above.

@@ -142,7 +142,7 @@ The class `zabapdoc_cl_adoc_docx_demo` of the library does that for a delivery n
 | Read the text, the tables and the properties of a document | [Reading a document](./reading) |
 | What abap-docx does not do | [What is not supported](./not-supported) |
 
-The public methods with their full signatures are in the [reference of `zabapdoc_cl_adoc_docx`](/reference/abap-docx/zabapdoc_cl_adoc_docx): `fill( )`, `fill_with_log( )`, `create( )`, `read( )` and `set_properties( )`.
+The public methods with their full signatures are in the [reference of `zabapdoc_cl_adoc_docx`](/reference/abap-docx/zabapdoc_cl_adoc_docx): `fill( )`, `fill_strict( )`, `fill_with_log( )`, `create( )`, `read( )` and `set_properties( )`.
 abap-docx is installed with abapGit like every library of the family - see [Installation](/get-started/).
 `main` runs on ABAP Cloud and on Standard ABAP from 7.50 on; see [Releases](/get-started/releases) for the branch `702`.
 

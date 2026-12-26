@@ -148,7 +148,7 @@ After a colon a placeholder says how its value is shown - in the date, time and 
 
 A placeholder with a format the library does not know - or a date that is none - stays as it is written. The format is the user's, not the language's: a form printed in French by a user with an English date format writes English dates.
 
-`amount` and `quantity` read the decimals of the currency or the unit from the system (tables TCURX and T006, or their CDS views on ABAP Cloud); an amount is converted from the two decimals it is kept with to those of its currency. They need that system: they do not run in the transpiled runtime, which is why the example above prints the amount with `number:2`.
+`amount` and `quantity` read the decimals of the currency or the unit from the system (tables TCURX and T006, or their CDS views on ABAP Cloud); an amount is converted from the two decimals it is kept with to those of its currency. Where the system cannot be asked, as in the transpiled runtime, the decimals of a currency come from a list in the library, and a quantity keeps the decimals its value has.
 
 The values of a table are not formatted: a cell is written as a string template writes it. Format dates and amounts into text components of the rows first - see [Tables](./tables).
 

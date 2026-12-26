@@ -16,7 +16,7 @@ This page lists what abap-docx does not do, so that you can tell before you writ
 - **A placeholder split by anything but proofing marks** - a tab, a break, a field, a hyperlink, a bookmark, a tracked change - is not found. See [What keeps a placeholder from being found](./writing-templates#what-keeps-a-placeholder-from-being-found).
 - **Ids in repeated parts**: the ids of drawings and the ids and names of bookmarks are made unique; paragraph ids of later Word versions (`w14:paraId`) and the ids of VML shapes are not.
 - **Images** are PNG and JPEG; any other format leaves the picture as it is. The image takes the size of the picture in the template - abap-docx does not read the size of an image it puts into a template. Pictures in the old VML form (`v:imagedata`) are not filled. See [Images in a template](./images).
-- **The image of the stand-in picture** stays in the result as a part of its own, though no picture shows it any more.
+- **The image of the stand-in picture** stays in the result as a part of its own, though no picture shows it any more; the method `prune_media( )` of `zabapdoc_cl_adoc_docx_pkg` removes it from the loaded result.
 
 ## Values
 

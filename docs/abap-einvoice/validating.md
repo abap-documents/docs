@@ -29,8 +29,10 @@ CLASS zcl_einvoice_sample IMPLEMENTATION.
         name               = `ACME GmbH`
         vat_id             = `DE123456789`
         electronic_address = VALUE #( id = `invoice@acme.example` scheme = `EM` )
-        address            = VALUE #( line1 = `Sample Street 1` city = `Berlin` post_code = `10115` country = `DE` )
-        contact            = VALUE #( name = `Accounts receivable` phone = `+49 30 1234567` email = `ar@acme.example` ) )
+        address            = VALUE #( line1 = `Sample Street 1` city = `Berlin`
+                                       post_code = `10115` country = `DE` )
+        contact            = VALUE #( name = `Accounts receivable` phone = `+49 30 1234567`
+                                       email = `ar@acme.example` ) )
       buyer           = VALUE #(
         name               = `Example AG`
         electronic_address = VALUE #( id = `invoices@example.example` scheme = `EM` )
@@ -198,7 +200,7 @@ The rules `BR-DEC-n` cannot be broken by data of the model: an amount there has 
 - **Not decidable on data.** `BR-CO-05` to `BR-CO-08` ask that the reason code and the reason text of an allowance or charge mean the same - no program can tell.
 - **Only an XML can break them, and the writers never do**: `BR-TMP-7`, `PEPPOL-EN16931-R008`, `-R043`, `-R044`, `-R053`, `-R054`, `-R101`.
 - **The extension and the CVD of XRechnung** (`BR-DEX-*`, `BR-DE-CVD-*`): their specification identifiers are no profile of the library.
-- **The own rules of `MINIMUM` and `BASIC WL`**: the Schematron of these profiles is not translated. In the library's workflow Mustang checks the files of these profiles against them.
+- **The rules of `MINIMUM` and `BASIC WL` themselves**: the Schematron of these profiles is not translated. In the library's workflow Mustang checks the files of these profiles against them.
 - **The fields `EXTENDED` adds**: the model does not hold them, so no rule about them is checked; `EXTENDED` gets the rules of EN 16931.
 - `BR-CL-03` has no check of its own: `BR-CL-04` and `BR-CL-05` check the currencies of the amounts.
 

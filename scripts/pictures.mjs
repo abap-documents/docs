@@ -30,7 +30,7 @@ const MARKER = /^(\S+)\s+from\s+(\w+)((?:\s+(?:pages\s+\d+(?:-\d+)?|dpi\s+\d+|cr
 
 function parseMarker(text) {
   const m = MARKER.exec(text);
-  if (!m) throw new Error(`picture marker "${text}" - write "<file> from <variable> [pages n-m] [dpi n]"`);
+  if (!m) throw new Error(`picture marker "${text}" - write "<file> from <variable> [pages n-m] [dpi n] [crop]"`);
   const pages = /pages\s+(\d+)(?:-(\d+))?/.exec(m[3]);
   const dpi = /dpi\s+(\d+)/.exec(m[3]);
   return {
@@ -100,7 +100,8 @@ async function run(work, className) {
   await init.initializeABAP();
   const mod = await import(pathToFileURL(path.join(out, 'project', `${className}.clas.mjs`)).href);
   const obj = await new mod[className]().constructor_();
-  const result = new abap.types.DataReference(new abap.types.String());
+  // TYPE REF TO data: takes the reference to a variable of any type
+  const result = new abap.types.DataReference(new abap.types.String(), { generic: true });
   await obj.run({ result });
   const value = result.getPointer();
   if (value instanceof abap.types.XString) return { bytes: Buffer.from(value.get(), 'hex') };
@@ -145,9 +146,9 @@ export async function pictures(pageFile) {
     const name = 'zcl_docs_picture';
     const files = { ...classes, [`${name}.clas.abap`]: wrapper(name, block.code, marker.variable) };
     const libraries = librariesOf(Object.values(files).join('\n'));
-    transpile(work, files, libraries);
     const target = path.resolve(path.dirname(pageFile), marker.file);
     try {
+      transpile(work, files, libraries);
       writePicture(target, await run(work, name), marker, work);
     } finally {
       fs.rmSync(work, { recursive: true, force: true });

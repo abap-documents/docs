@@ -3,7 +3,7 @@
 
 // A marker is an HTML comment on the lines right above a fence:
 //   <!-- fragment: the reason -->   the block is not compiled
-//   <!-- picture: <file> from <variable> -->   see scripts/picture.mjs
+//   <!-- picture: <file> from <variable> -->   see scripts/pictures.mjs
 const MARKER = /^<!--\s*([a-z-]+):\s*(.*?)\s*-->\s*$/;
 
 export function abapBlocks(text) {
@@ -54,9 +54,9 @@ export function exampleFiles(blocks) {
   for (const block of blocks) {
     if ('fragment' in block.markers) continue;
     if (block.kind.type === 'class') {
-      files.push({ block, name: block.kind.name, type: 'CLAS', filename: `${block.kind.name}.clas.abap`, source: block.code, offset: block.firstLine - 1 });
+      files.push({ block, name: block.kind.name, type: 'CLAS', filename: `${block.kind.name}.clas.abap`, source: `${block.code}\n`, offset: block.firstLine - 1 });
     } else if (block.kind.type === 'interface') {
-      files.push({ block, name: block.kind.name, type: 'INTF', filename: `${block.kind.name}.intf.abap`, source: block.code, offset: block.firstLine - 1 });
+      files.push({ block, name: block.kind.name, type: 'INTF', filename: `${block.kind.name}.intf.abap`, source: `${block.code}\n`, offset: block.firstLine - 1 });
     } else {
       n += 1;
       const name = `zcl_docs_example_${n}`;
@@ -68,7 +68,7 @@ export function exampleFiles(blocks) {
         `CLASS ${name} IMPLEMENTATION.`,
         '  METHOD run.',
       ];
-      const source = [...head, block.code, '  ENDMETHOD.', 'ENDCLASS.'].join('\n');
+      const source = [...head, block.code, '  ENDMETHOD.', 'ENDCLASS.', ''].join('\n');
       files.push({ block, name, type: 'CLAS', filename: `${name}.clas.abap`, source, offset: block.firstLine - 1 - head.length });
     }
   }

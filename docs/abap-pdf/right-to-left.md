@@ -55,7 +55,7 @@ Without `rtl` the lines are still drawn from right to left; only the alignment a
 [`zabapdoc_cl_adoc_pdf_bidi`](/reference/abap-pdf/zabapdoc_cl_adoc_pdf_bidi) does it, whenever a text has Hebrew or Arabic in it:
 
 - **The order**: the Unicode Bidirectional Algorithm (UAX #9) for one line - a Latin word, a number or a pair of brackets in a Hebrew line stands where a reader expects it, brackets are mirrored. The direction of a paragraph is that of its first letter; a wrapped line of a paragraph from right to left keeps that direction even when it starts with a Latin word.
-- **The forms**: an Arabic letter takes the form it has beside its neighbours, and lam and alef are joined into their ligature.
+- **The forms**: an Arabic letter takes the form it has beside its neighbors, and lam and alef are joined into their ligature.
 - **Wrapping**: a paragraph is shaped before it is measured, since the forms have other widths. A justified paragraph from right to left ends its last line at the right.
 - **Markup**: a line with `<b>` or `<color>` is reordered as a whole; a word that changes its style in the middle is not joined across.
 - **Copying**: the file maps every glyph to its letter, so a viewer copies and searches the text in the order it is read - a lam-alef ligature stays one character.

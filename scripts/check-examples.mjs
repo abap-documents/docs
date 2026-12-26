@@ -13,12 +13,30 @@ import { DOCS, markdownFiles } from './lib/pages.mjs';
 import { abapBlocks, exampleFiles } from './lib/examples.mjs';
 import { libraryRegistry, abaplint } from './lib/abap.mjs';
 
+// Every rule of abaplint runs with its defaults, except these: they judge
+// what an example on a page does not have, or a style the pages do not follow.
+const OFF = [
+  // a page shows a class or a method body, not an object with its metadata
+  'abapdoc', 'description_empty',
+  // the variable that holds the result ends the example; naming it says what it is
+  'unused_variables', 'single_use_expression_temp',
+  // a form class: its public attributes are the data of the form, in the names of the fields
+  'class_attribute_names', 'no_public_attributes', 'avoid_use',
+  // the names follow the libraries: importing parameters without a prefix, some locals with one
+  'local_variable_names', 'method_parameter_names', 'no_prefixes',
+  // the layout of a call on a page, where a line has to be short; a body starts at column 1
+  'align_parameters', 'indentation', 'in_statement_indentation', 'line_break_multiple_parameters',
+  // how to write a text or declare a variable is chosen for the reader
+  'no_inline_in_optional_branches', 'prefer_inline', 'prefer_string_template',
+  // a loop may hold a comment that says what the caller does there
+  'empty_structure',
+  // texts in other languages are what some examples are about
+  '7bit_ascii',
+];
+
 export const RULES = {
-  parser_error: true,
-  check_syntax: true,
-  unknown_types: true,
-  implement_methods: true,
-  method_implemented_twice: true,
+  ...abaplint.Config.getDefault().get().rules,
+  ...Object.fromEntries(OFF.map((rule) => [rule, false])),
 };
 
 // pages: [{ name, text }] -> errors

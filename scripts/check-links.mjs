@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, readPins, depDir } from './lib/pins.mjs';
+import { ROOT, readPins, readManifestPin, depDir } from './lib/pins.mjs';
 
 export const BASE = '/docs/';
 const DIST = path.join(ROOT, 'docs', '.vitepress', 'dist');
@@ -80,7 +80,7 @@ export function checkLinks(dist, repositories, base = BASE) {
 }
 
 export function familyRepositories() {
-  const result = readPins().map((pin) => ({ repo: new URL(pin.repository).pathname.slice(1).replace(/\.git$/, ''), dir: depDir(pin.name) }));
+  const result = [...readPins(), readManifestPin()].map((pin) => ({ repo: new URL(pin.repository).pathname.slice(1).replace(/\.git$/, ''), dir: depDir(pin.name) }));
   result.push({ repo: 'abap-documents/docs', dir: ROOT });
   return result;
 }
