@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `7223e48` - source: [zabapdoc_cx_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/7223e48a8e41dbd369e3451b06cb8155ac14e97f/src/zabapdoc_cx_adoc_textblocks.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `382f70d` - source: [zabapdoc_cx_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/382f70d67c61a055ed4bc7d8f63e0a740616aba3/src/zabapdoc_cx_adoc_textblocks.clas.abap)
 
 Inherits from `cx_no_check`.
 
@@ -12,11 +12,11 @@ Inherits from `cx_no_check`.
 
 | Method | |
 | --- | --- |
-| [`constructor`](#constructor) |  |
+| [`constructor`](#constructor) | Detail is the text that get_text returns. |
 
 ### constructor
 
-*Instance method.*
+*Instance method.* Detail is the text that get_text returns.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

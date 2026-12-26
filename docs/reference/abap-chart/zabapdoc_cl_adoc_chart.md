@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_chart.clas.abap](https://github.com/abap-documents/abap-chart/blob/7459554ee44ad5de8c34dcb8f13074efeac3f806/src/zabapdoc_cl_adoc_chart.clas.abap)
+Class of [abap-chart](/abap-chart/) at `220d008` - source: [zabapdoc_cl_adoc_chart.clas.abap](https://github.com/abap-documents/abap-chart/blob/220d0084b8abd822bd37fd32349da533dea42401/src/zabapdoc_cl_adoc_chart.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - charts as SVG&lt;/p&gt; Charts computed in plain ABAP: the data is an internal table, the chart comes back as SVG. DATA(lv_svg) = zabapdoc_cl_adoc_chart=&gt;svg( data = lt_revenue config = VALUE #( type = zabapdoc_cl_adoc_chart=&gt;type-bar category = `QUARTER` t_series = VALUE #( ( field = `ACME` label = `ACME GmbH` ) ) title = `Revenue per quarter` ) ). draw( ) draws the same chart on any implementation of zabapdoc_if_adoc_chart_draw; read( ) is what the charts see of the table.
 
@@ -12,7 +12,7 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 
 | Method | |
 | --- | --- |
-| [`compact`](#compact) | Draw up to 100 observations as a compact report using a shared zero axis. |
+| [`compact`](#compact) | Draw up to 100 observations as a compact report using a shared zero axis; a sparkline runs from the smallest to the largest amount. |
 | [`svg`](#svg) | The chart as SVG - only what abap-pdf reads, so that it can be placed in a PDF as it is |
 | [`draw`](#draw) | Draws the chart on a canvas: begin( ), the chart, end( ) |
 | [`describe`](#describe) | What a chart shows, in words - the description of the SVG when the configuration has none |
@@ -20,14 +20,14 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 
 ### compact
 
-*Static method.* Draw up to 100 observations as a compact report using a shared zero axis.
+*Static method.* Draw up to 100 observations as a compact report using a shared zero axis; a sparkline runs from the smallest to the largest amount. The report has no background, so that it can stand on a coloured card.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `steps` | importing | `ty_steps` |  |  |
-| `kind` | importing | `string` |  |  |
-| `theme` | importing | `string` | `` `OCEAN` `` |  |
-| `result` | returning | `string` |  |  |
+| `steps` | importing | `ty_steps` |  | the observations, 1 to 100 |
+| `kind` | importing | `string` |  | HORIZONTAL, WATERFALL, KPI or SPARKLINE; case does not matter |
+| `theme` | importing | `string` | `` `OCEAN` `` | OCEAN or WINE; case does not matter |
+| `result` | returning | `string` |  | the SVG; empty for another kind, no observation or more than 100 |
 
 ### svg
 

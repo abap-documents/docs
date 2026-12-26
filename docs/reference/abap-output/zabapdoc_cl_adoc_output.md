@@ -4,22 +4,22 @@
 
 ::: v-pre
 
-Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/b34cd1ffb201f97ef1a407b6fd2800e8af2d7284/src/zabapdoc_cl_adoc_output.clas.abap)
+Class of [abap-output](/abap-output/) at `908b602` - source: [zabapdoc_cl_adoc_output.clas.abap](https://github.com/abap-documents/abap-output/blob/908b60230c4e3133f9897a05b62e6370f40621db/src/zabapdoc_cl_adoc_output.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`mail_batch`](#mail-batch) |  |
-| [`restore`](#restore) |  |
-| [`confirm`](#confirm) |  |
-| [`enqueue`](#enqueue) |  |
-| [`dispatch`](#dispatch) |  |
-| [`history`](#history) |  |
+| [`mail_batch`](#mail-batch) | Queue one mail per recipient. |
+| [`restore`](#restore) | Load a snapshot of the history into an empty queue. |
+| [`confirm`](#confirm) | Record the receipt of an accepted job, which is then delivered. |
+| [`enqueue`](#enqueue) | Queue one request. |
+| [`dispatch`](#dispatch) | Hand every queued job to the destination, on request also the failed ones, up to three attempts per job. |
+| [`history`](#history) | Return all jobs with state, attempts and message. |
 
 ### mail_batch
 
-*Instance method.*
+*Instance method.* Queue one mail per recipient. The ID and the destination come from the recipient. If one recipient is refused, none is queued.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_o
 
 ### restore
 
-*Instance method.*
+*Instance method.* Load a snapshot of the history into an empty queue. An inconsistent snapshot is refused as a whole.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_o
 
 ### confirm
 
-*Instance method.*
+*Instance method.* Record the receipt of an accepted job, which is then delivered.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_o
 
 ### enqueue
 
-*Instance method.*
+*Instance method.* Queue one request. A request that is incomplete, too large or already known by its ID is refused. A mail has one address; whether a destination exists and is allowed is for the caller to check.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_o
 
 ### dispatch
 
-*Instance method.*
+*Instance method.* Hand every queued job to the destination, on request also the failed ones, up to three attempts per job.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_o
 
 ### history
 
-*Instance method.*
+*Instance method.* Return all jobs with state, attempts and message. The result includes the attachments.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

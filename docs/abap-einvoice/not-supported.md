@@ -13,7 +13,7 @@ This page lists what abap-einvoice does not do, so that you know before you buil
 
 ## Document types
 
-`write( )` writes a commercial invoice (`380`) and a credit note (`381`) only. A corrected invoice (`384`), a self-billed invoice (`389`) or any other type code raises the exception. `read( )` reads them.
+`write( )` writes a commercial invoice (`380`), a credit note (`381`), a corrected invoice (`384`) and a self-billed invoice (`389`). Any other type code raises the exception. `read( )` reads it.
 
 ## The model
 

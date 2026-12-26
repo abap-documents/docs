@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_label_tmpl.clas.abap](https://github.com/abap-documents/abap-label/blob/5ca7b0f6efddc81fcf325de7ffa106d42961e37e/src/zabapdoc_cl_adoc_label_tmpl.clas.abap)
+Class of [abap-label](/abap-label/) at `e3987fb` - source: [zabapdoc_cl_adoc_label_tmpl.clas.abap](https://github.com/abap-documents/abap-label/blob/e3987fb03274f5dd8ba0fc3224eb3fe5e463d763/src/zabapdoc_cl_adoc_label_tmpl.clas.abap)
 
 ## Methods
 
@@ -21,7 +21,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `!template TYPE REF TO zabapdoc_cl_adoc_label` | importing |  |  |  |
+| `template` | importing | `REF TO zabapdoc_cl_adoc_label` |  | a template, or a label |
 | `t_value` | importing | `ty_t_value` |  | the values by name |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_label` |  |  |
 
@@ -31,7 +31,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `!template TYPE REF TO zabapdoc_cl_adoc_label` | importing |  |  |  |
+| `template` | importing | `REF TO zabapdoc_cl_adoc_label` |  | a template, or a label |
 | `!data TYPE any` | importing |  |  |  |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_label` |  |  |
 
@@ -41,7 +41,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `!template TYPE REF TO zabapdoc_cl_adoc_label` | importing |  |  |  |
+| `template` | importing | `REF TO zabapdoc_cl_adoc_label` |  | a template, or a label |
 | `result` | returning | `string_table` |  |  |
 
 ### replace_placeholders

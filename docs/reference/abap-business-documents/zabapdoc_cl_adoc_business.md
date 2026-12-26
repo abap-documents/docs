@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/fb77981ba3f61624e98a45648e0b409c6789171c/src/zabapdoc_cl_adoc_business.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `f192cd3` - source: [zabapdoc_cl_adoc_business.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/f192cd3cf3716e15380e0751ab135a549de5f340/src/zabapdoc_cl_adoc_business.clas.abap)
 
 ## Methods
 
@@ -16,14 +16,14 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 | [`successor`](#successor) | Derive a successor without mutating its predecessor. |
 | [`packing_slip`](#packing-slip) | Create a packing slip without prices, reusing the calculated invoice lines. |
 | [`print_set`](#print-set) | Assemble a printable bundle of summary and packing slip. |
-| [`from_invoice`](#from-invoice) |  |
-| [`compose`](#compose) |  |
-| [`verify`](#verify) |  |
-| [`render`](#render) |  |
+| [`from_invoice`](#from-invoice) | Project the shared fields of an invoice. |
+| [`compose`](#compose) | Create the files of a document by its kind. |
+| [`verify`](#verify) | Read the XML of a set back and compare it with the invoice of the set. |
+| [`render`](#render) | Recalculate an invoice and create all files. |
 
 ### price_for
 
-*Static method.* The highest qualifying volume tier applies to every unit before the percentage reduction.
+*Static method.* The highest qualifying volume tier applies to every unit before the percentage reduction. A negative quantity or price anywhere in the schedule returns 0.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### remaining
 
-*Static method.* Subtract posted shipments from the original quantities. Invalid input returns an initial document.
+*Static method.* Subtract posted shipments from the original quantities. Invalid input returns an initial document. Allowances, charges, paid amount and rounding keep the share of what is left.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### from_invoice
 
-*Static method.*
+*Static method.* Project the shared fields of an invoice. The type code of a credit note gives the kind CREDIT.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### compose
 
-*Static method.*
+*Static method.* Create the files of a document by its kind. An unknown kind returns an initial set.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### verify
 
-*Static method.*
+*Static method.* Read the XML of a set back and compare it with the invoice of the set.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### render
 
-*Static method.*
+*Static method.* Recalculate an invoice and create all files. A heading other than Invoice or Credit note creates no XML.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

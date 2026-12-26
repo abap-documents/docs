@@ -91,6 +91,7 @@ For Code 128 the library chooses the code sets itself - code set C for runs of d
 GS1-128 takes the data as pairs of an application identifier in parentheses and its value: `(00)34012345000000001`, or `(01)...(10)...` for several.
 
 - A key with a check digit - an SSCC, a GTIN - given one digit short gets its check digit added.
+- A value GS1 does not allow raises: a wrong check digit in an SSCC or a GTIN, a wrong length, a letter where digits belong, a date that does not exist.
 - An application identifier the library does not know raises.
 - FNC1 is written behind the start and behind every value of a variable length that is followed by another.
 

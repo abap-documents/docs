@@ -71,10 +71,10 @@ The SVG begins like this for the example:
 
 - **The fonts are not the printer's.** A text in the scalable font is drawn in a condensed, bold sans-serif font of the browser (Arial Narrow, Liberation Sans Narrow or DejaVu Sans Condensed, whichever it has), a text in a bitmap font in a monospaced font (DejaVu Sans Mono or Liberation Mono), its characters scaled to the width of the font's matrix. Both at the height the printer gets, the baseline at 0.8 of the height. The widths of the characters are an approximation, and so may be the baseline: leave room after a text.
 - **A text block may break at other words.** The preview wraps the words itself, taking a character of the scalable font as 0.55 of its width wide and one of a bitmap font as wide as its matrix; it cuts a word longer than a line, draws lines beyond `max_lines` over the last one and stretches the lines of a justified block. The printer wraps with the real widths of its font ([Text blocks](./fonts#text-blocks)).
-- **The interpretation line of a barcode is placed approximately**: centered below the bars with a gap of two dots, or above them with the bars moved down by the text and the gap. Whether the printer shows the parentheses of GS1 data in it is open ([Barcodes](./barcodes#the-interpretation-line)).
+- **The interpretation line of a barcode is placed approximately**: centered below the bars with a gap of two dots, or above them, the bars staying where they are. Whether the printer shows the parentheses of GS1 data in it is open ([Barcodes](./barcodes#the-interpretation-line)).
 - **A text that runs too long is not reported.** The preview does not measure text; a text wider than the label is cut off at the edge of the SVG, but where the printer cuts it may differ.
 - **A QR code may have another pattern.** The printer may choose another mask than the preview; the size is the same.
-- **No quiet zone** is drawn around a barcode, and no offset the printer may add to a QR code.
+- **No quiet zone** is drawn around a barcode. A QR code is drawn 10 dots below its position, as two independent renderers of the printer language do; no printer has confirmed it.
 - **Text and data are shown as given**: characters that XML reserves are escaped, so `<ACME & Example AG>` shows as it is written.
 - **One label**: the number of copies is not shown.
 

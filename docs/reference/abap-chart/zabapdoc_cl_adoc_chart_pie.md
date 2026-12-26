@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/7459554ee44ad5de8c34dcb8f13074efeac3f806/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
+Class of [abap-chart](/abap-chart/) at `220d008` - source: [zabapdoc_cl_adoc_chart_pie.clas.abap](https://github.com/abap-documents/abap-chart/blob/220d0084b8abd822bd37fd32349da533dea42401/src/zabapdoc_cl_adoc_chart_pie.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - pie chart&lt;/p&gt; A pie: the first series, a slice per category, clockwise from the top, each in the colour of its category's place in the palette and parted from the next by a white line. The percentage stands in a slice where it fits; the legend names every category with its percentage, so that no share is lost when a slice is too narrow for its text. Zero values are left out, negative values raise - a pie cannot show them. A donut is the same with a hole - its size by the configuration (hole, per cent of the radius) - and the total in the middle. Called by zabapdoc_cl_adoc_chart=&gt;draw( ) for the types pie and donut.
 
@@ -14,9 +14,9 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 | --- | --- |
 | [`draw`](#draw) | Draws the pie or donut chart of the data |
 | [`slices`](#slices) | The slices of the values: a slice per value above zero |
-| [`path`](#path) | The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines. |
+| [`path`](#path) | The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines, a nearly whole one with two arcs. |
 | [`point`](#point) | The point at a share of the circle from the top, clockwise |
-| [`percent`](#percent) | A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 % |
+| [`percent`](#percent) | A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 %; below 100 and rounded to it: &gt;99 %. |
 
 ### draw
 
@@ -41,7 +41,7 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 
 ### path
 
-*Static method.* The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines. With an inner radius a segment of a ring: along the outer circle clockwise, back along the inner one; a whole ring is the outer circle clockwise and the inner one the other way round, so that it stays empty under the nonzero rule
+*Static method.* The path of a slice: from the centre to the circle, along it clockwise, back to the centre; a whole circle without the lines, a nearly whole one with two arcs. With an inner radius a segment of a ring: along the outer circle clockwise, back along the inner one; a whole ring is the outer circle clockwise and the inner one the other way round, so that it stays empty under the nonzero rule
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 
 ### percent
 
-*Static method.* A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 %
+*Static method.* A percentage as text, without decimals: 42 %; above zero and below a half, which would round to 0 %: &lt;1 %; below 100 and rounded to it: &gt;99 %. Each is rounded on its own, so that equal slices show the same number; their sum can be 99 or 101 %
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

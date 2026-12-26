@@ -196,7 +196,7 @@ The rules `BR-DEC-n` cannot be broken by data of the model: an amount there has 
 
 ## Rules that are not checked
 
-- **Held by the model.** A number of the model is never missing, and a period without a date is no period. So the rules that ask for an amount, quantity, price or rate to be there (such as `BR-12` to `BR-15`), and `BR-CO-19`, `BR-CO-20`, have no check; nor do `BR-DE-14`, `BR-TMP-3`, `BR-TMP-4` and `BR-TMP-5` of XRechnung.
+- **Held by the model.** A number of the model is never missing, and a period without a date is no period. So for data of the model the rules that ask for an amount, quantity, price or rate to be there (such as `BR-12` to `BR-15` and `BR-26`) have no check; in an XML the readers report a required number that is missing. `BR-CO-19` and `BR-CO-20` have no check; nor do `BR-DE-14`, `BR-TMP-3`, `BR-TMP-4` and `BR-TMP-5` of XRechnung.
 - **Not decidable on data.** `BR-CO-05` to `BR-CO-08` ask that the reason code and the reason text of an allowance or charge mean the same - no program can tell.
 - **Only an XML can break them, and the writers never do**: `BR-TMP-7`, `PEPPOL-EN16931-R008`, `-R043`, `-R044`, `-R053`, `-R054`, `-R101`.
 - **The extension and the CVD of XRechnung** (`BR-DEX-*`, `BR-DE-CVD-*`): their specification identifiers are no profile of the library.

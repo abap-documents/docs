@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
 
 ## Methods
 
@@ -12,7 +12,7 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_lay
 | --- | --- |
 | [`grouped`](#grouped) | Render one table per section with an optional, externally computed subtotal row. |
 | [`constructor`](#constructor) |  |
-| [`set_margins`](#set-margins) | The margins of the pages that follow, in the unit of the document |
+| [`set_margins`](#set-margins) | The margins of the pages that follow, in the unit of the document. |
 | [`set_font`](#set-font) | The font of the content that follows |
 | [`set_color`](#set-color) | The text colour of the content that follows, `RRGGBB` |
 | [`set_line_height`](#set-line-height) | The distance of two baselines as a multiple of the font size, 1.25 to begin with |
@@ -62,7 +62,7 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_lay
 
 ### set_margins
 
-*Instance method.* The margins of the pages that follow, in the unit of the document
+*Instance method.* The margins of the pages that follow, in the unit of the document. A text, or a table with a column without a width, raises an exception when the left and the right one leave no room between them
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

@@ -89,7 +89,7 @@ An amount of the model has 2 decimals, so reading would round a third decimal aw
 
 ## Document types
 
-`read( )` takes any type code (`BT-3`) - a corrected invoice (`384`) is read like any other. `write( )` writes only `380` and `381`, so such an invoice cannot be written again as it is.
+`read( )` takes any type code (`BT-3`) - a partial invoice (`326`) is read like any other. `write( )` writes only `380`, `381`, `384` and `389`, so such an invoice cannot be written again as it is.
 
 ## Round trip
 

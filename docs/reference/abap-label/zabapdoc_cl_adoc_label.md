@@ -4,17 +4,16 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/5ca7b0f6efddc81fcf325de7ffa106d42961e37e/src/zabapdoc_cl_adoc_label.clas.abap)
+Class of [abap-label](/abap-label/) at `e3987fb` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/e3987fb03274f5dd8ba0fc3224eb3fe5e463d763/src/zabapdoc_cl_adoc_label.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`mobile_text`](#mobile-text) | Emit an upright text-only mobile label at eight dots per millimetre. |
 | [`create`](#create) | A new label without elements. |
 | [`template`](#template) | A new template: a label whose texts and barcode data may hold placeholders {name}, filled by zabapdoc_cl_adoc_label_tmpl=&gt;fill( ). |
 | [`dots`](#dots) | A length in dots of the printer, rounded half away from zero |
-| [`text`](#text) | One line of text in a font of the printer. |
+| [`text`](#text) | One line of text in a font of the printer; a line break or a tab in it is a blank (text_block( ) has lines). |
 | [`text_block`](#text-block) | A text in a block: its words wrapped into lines of a width, at most a number of lines - the printer prints what does not fit over the last line -, aligned left, centred, right or justified. |
 | [`font_dots`](#font-dots) | The size of the characters of a text in dots, as the printer gets it: for the scalable font the height and width asked for; for a bitmap font the multiple (1 to 10) of its character matrix nearest to them - its matrix at this resolution as the guide gives it - the width the same multiple as the height when none is asked for |
 | [`box`](#box) | A box: a frame of a thickness, filled when the thickness reaches half of its shorter side; its corners rounded from 0 (none) to 8 (as round as the shorter side allows). |
@@ -28,14 +27,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 | [`is_template`](#is-template) | Whether this is a template, made by template( ) |
 | [`get`](#get) | The model of the label |
 | [`render`](#render) | The label in the printer language: a line for each command of the frame and for each field |
-
-### mobile_text
-
-*Instance method.* Emit an upright text-only mobile label at eight dots per millimetre.
-
-| Parameter | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `result` | returning | `string` |  |  |
+| [`mobile_text`](#mobile-text) | The label in the language of mobile printers: upright one-line texts in the font of the device, at eight dots per millimetre. |
 
 ### create
 
@@ -71,7 +63,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 ### text
 
-*Instance method.* One line of text in a font of the printer. The scalable font 0 takes any size from 10 dots on; a bitmap font prints its characters 1 to 10 times their size - the multiple nearest to the size asked for (see font_dots( )). Raises for a position left of or above the label, for characters of the scalable font lower or narrower than 10 dots and for an unknown font or orientation
+*Instance method.* One line of text in a font of the printer; a line break or a tab in it is a blank (text_block( ) has lines). The scalable font 0 takes any size from 10 dots on; a bitmap font prints its characters 1 to 10 times their size - the multiple nearest to the size asked for (see font_dots( )). Raises for a position left of or above the label, for characters of the scalable font lower or narrower than 10 dots and for an unknown font or orientation
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -87,7 +79,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 ### text_block
 
-*Instance method.* A text in a block: its words wrapped into lines of a width, at most a number of lines - the printer prints what does not fit over the last line -, aligned left, centred, right or justified. A line feed in the text starts a new line. Otherwise as text( )
+*Instance method.* A text in a block: its words wrapped into lines of a width, at most a number of lines - the printer prints what does not fit over the last line -, aligned left, centred, right or justified. A line feed in the text (with or without a carriage return) starts a new line. Otherwise as text( )
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -160,7 +152,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 
 ### barcode
 
-*Instance method.* A barcode, printed by the barcode commands of the printer. Code 128 takes printable ASCII; GS1-128 GS1 data in parentheses, (00)34012345000000001 - a key one digit short gets its check digit; EAN-13 12 digits, or 13 with the right check digit; QR any text, written as UTF-8 bytes, upright only; Data Matrix characters up to U+00FF. The printer prints the text of a linear barcode below or above its bars when readable asks for it, in the scalable font at readable_height; else gs1_text( ) is the text to put below them as an element of its own. Raises for data the symbol cannot hold, a module of less than 1 or more than 10 dots and an unknown type or orientation
+*Instance method.* A barcode, printed by the barcode commands of the printer. Code 128 takes printable ASCII; GS1-128 GS1 data in parentheses, (00)34012345000000001 - a key one digit short gets its check digit, a wrong one raises, as does a value of a wrong length or no date; EAN-13 12 digits, or 13 with the right check digit; QR any text, written as UTF-8 bytes, upright only; Data Matrix characters up to U+00FF. A QR code or a Data Matrix without data is not printed. The printer puts a QR code 10 dots below y, and preview( ) shows it there; a text above the bars lies above y. The printer prints the text of a linear barcode below or above its bars when readable asks for it, in the scalable font at readable_height; else gs1_text( ) is the text to put below them as an element of its own. Raises for data the symbol cannot hold, a module of less than 1 or more than 10 dots and an unknown type or orientation
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -232,6 +224,14 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 ### render
 
 *Instance method.* The label in the printer language: a line for each command of the frame and for each field
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `result` | returning | `string` |  |  |
+
+### mobile_text
+
+*Instance method.* The label in the language of mobile printers: upright one-line texts in the font of the device, at eight dots per millimetre. The size and the font of a text are not used. Raises for another resolution, a label without elements, another kind of element, a text turned, in reverse or in a block, a text of more than 128 characters or of others than A to Z, a to z, digits, blank and . , : ( ) / + - _
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
