@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_html.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf_html.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_html.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf_html.clas.abap)
 
 ## Methods
 
@@ -28,7 +28,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_htm
 | `size` | importing | `numeric` | `10` | the font size of the text in points; the headings are larger by their level |
 | `font` | importing | `xstring` | optional | the bytes of a TrueType or OpenType file for everything; Helvetica without it - Western European characters only |
 | `title` | importing | `clike` | optional | the title of the document; the title element of the HTML without it |
-| `language` | importing | `clike` | optional | its language, `en` or `de-DE` |
+| `language` | importing | `clike` | optional | its language, `en` or `it-IT` |
 | `pdfua` | importing | `abap_bool` | `abap_false` | a tagged PDF that is PDF/UA-1 - needs a font, a title and a language |
 | `result` | returning | `xstring` |  |  |
 

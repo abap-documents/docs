@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `f2be38f` - source: [zabapdoc_cl_adoc_chart_demo.clas.abap](https://github.com/abap-documents/abap-chart/blob/f2be38f3dbfa272d12b7e981d9615c5869e45aaa/src/zabapdoc_cl_adoc_chart_demo.clas.abap)
+Class of [abap-chart](/abap-chart/) at `f3b1f23` - source: [zabapdoc_cl_adoc_chart_demo.clas.abap](https://github.com/abap-documents/abap-chart/blob/f3b1f233e683c22bc17fab84829a4027d3ad72e8/src/zabapdoc_cl_adoc_chart_demo.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - demo&lt;/p&gt; Sample data and one chart of every type, to try the chart classes with: DATA(lv_svg) = zabapdoc_cl_adoc_chart_demo=&gt;chart( zabapdoc_cl_adoc_chart=&gt;type-donut ). The data is made up. The configuration of each chart in chart( ) shows how a chart of that type is asked for.
 

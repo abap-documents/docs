@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_reader.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf_reader.clas.abap)
 
 ## Methods
 
@@ -13,8 +13,8 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_rea
 | [`constructor`](#constructor) |  |
 | [`resource`](#resource) | The name of the page in the resource dictionary of the pages |
 | [`page_count`](#page-count) | The number of pages of the file |
-| [`width`](#width) | The width of the imported page, in points |
-| [`height`](#height) | The height of the imported page, in points |
+| [`width`](#width) | The width of the imported page as a viewer shows it - its crop box, turned as its /Rotate says - in points |
+| [`height`](#height) | The height of the imported page as a viewer shows it, in points |
 | [`write`](#write) | Write the page as a form XObject, and the objects it refers to |
 | [`text`](#text) | A byte range of the file as text, one character per byte: the printable ASCII as it is, line feeds and returns as they are, every other byte a blank - for reading the structure, not the content |
 | [`text_of`](#text-of) | The same of any bytes |
@@ -52,7 +52,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_rea
 
 ### width
 
-*Instance method.* The width of the imported page, in points
+*Instance method.* The width of the imported page as a viewer shows it - its crop box, turned as its /Rotate says - in points
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_rea
 
 ### height
 
-*Instance method.* The height of the imported page, in points
+*Instance method.* The height of the imported page as a viewer shows it, in points
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

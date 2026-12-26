@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `f355c4e` - source: [zabapdoc_cx_adoc_label_error.clas.abap](https://github.com/abap-documents/abap-label/blob/f355c4ee0caf8cbbd2a8b5ec199685f95cb184a5/src/zabapdoc_cx_adoc_label_error.clas.abap)
+Class of [abap-label](/abap-label/) at `6855cd3` - source: [zabapdoc_cx_adoc_label_error.clas.abap](https://github.com/abap-documents/abap-label/blob/6855cd3dfc9d8baba155f93512794f634ba82a15/src/zabapdoc_cx_adoc_label_error.clas.abap)
 
 Inherits from `cx_no_check`.
 

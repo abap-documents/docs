@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_form.clas.abap](https://github.com/abap-documents/abap-pdf/blob/8d6cb3a72404c693c792ce91aa4be02f9ce516f6/src/zabapdoc_cl_adoc_pdf_form.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_form.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf_form.clas.abap)
 
 ## Methods
 
@@ -110,7 +110,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_for
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `data` | importing | `REF TO zabapdoc_if_adoc_pdf_data` |  | an instance of the data class, its attributes filled |
-| `language` | importing | `clike` | optional | print the form in this language, when it has its texts in it (t_translation): `de`, `fr-CH` |
+| `language` | importing | `clike` | optional | print the form in this language, when it has its texts in it (t_translation): `it`, `fr-CH` |
 | `result` | returning | `xstring` |  |  |
 
 ### to_language
@@ -120,7 +120,7 @@ Class of [abap-pdf](/abap-pdf/) at `8d6cb3a` - source: [zabapdoc_cl_adoc_pdf_for
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `val` | importing | `ty_s_form` |  | the form |
-| `language` | importing | `clike` |  | `de`, `fr-CH` - not case-sensitive; without a translation into `de-AT` those into `de` are taken |
+| `language` | importing | `clike` |  | `it`, `fr-CH` - not case-sensitive; without a translation into `it-CH` those into `it` are taken |
 | `result` | returning | `ty_s_form` |  |  |
 
 ### texts

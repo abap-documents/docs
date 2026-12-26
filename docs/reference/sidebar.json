@@ -366,6 +366,10 @@
       {
         "text": "zabapdoc_cl_adoc_sap",
         "link": "/reference/abap-sap-integration/zabapdoc_cl_adoc_sap"
+      },
+      {
+        "text": "zabapdoc_if_adoc_sap_bill",
+        "link": "/reference/abap-sap-integration/zabapdoc_if_adoc_sap_bill"
       }
     ]
   },

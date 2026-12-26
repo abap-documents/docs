@@ -89,7 +89,7 @@ Every PDF viewer has twelve fonts of its own: nothing is embedded, the file only
 | Times | `Times-Roman` | `Times-Bold` | `Times-Italic` | `Times-BoldItalic` |
 | Courier | `Courier` | `Courier-Bold` | `Courier-Oblique` | `Courier-BoldOblique` |
 
-The text is written in WinAnsiEncoding (Windows-1252): the Western European languages and the euro sign. A character outside it - `ł`, `Ω`, `Ж` - is a question mark, unless the form has a fallback font. The widths are those of the Adobe font metrics files of these fonts, which the layout measures and wraps text with.
+The text is written in WinAnsiEncoding (Windows-1252): the Western European languages and the euro sign. A character outside it - `ł`, `Ω`, `Ж` - is a question mark, unless the form has a fallback font. A tab is written as a blank, a character without a width such as the zero-width space not at all. The widths are those of the Adobe font metrics files of these fonts, which the layout measures and wraps text with.
 
 ## Characters the standard fonts do not have
 
