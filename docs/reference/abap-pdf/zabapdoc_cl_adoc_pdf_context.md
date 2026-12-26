@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_context.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c6ebbd0f4ee6f9d666b7762f21654d323853fd18/src/zabapdoc_cl_adoc_pdf_context.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `951f3d9` - source: [zabapdoc_cl_adoc_pdf_context.clas.abap](https://github.com/abap-documents/abap-pdf/blob/951f3d98a392f13fb7ba9ceb1ee677898e7c1fbf/src/zabapdoc_cl_adoc_pdf_context.clas.abap)
 
 ## Methods
 
@@ -15,8 +15,9 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 | [`ui5_msg_box_format`](#ui5-msg-box-format) | Renders messages of any kind as type, title and text of a message box; skip if none is a message. |
 | [`ui5_data_box_format`](#ui5-data-box-format) | Everything a message box can be built from that is NOT a message. |
 | [`msg_get_t`](#msg-get-t) | Reads the messages out of any data (exception, BAPIRET, SYMSG, BAL, T100, tables of them) as one table. |
-| [`rtti_get_t_attri_by_include`](#rtti-get-t-attri-by-include) | Components of an included structure, includes resolved recursively. |
-| [`expand_components`](#expand-components) | Resolves the includes of a component table recursively, at most 16 levels deep. |
+| [`rtti_check_table_standard`](#rtti-check-table-standard) | Is the data object behind the reference a STANDARD table - false for a sorted or hashed table, for anything that is no table, and for a reference RTTI cannot describe. |
+| [`rtti_get_flat_components`](#rtti-get-flat-components) | The components of the FLAT structure behind a data reference - the structure itself, or the line of the table it points to - each with its json_kind (see the type). |
+| [`rtti_get_t_attri_by_include`](#rtti-get-t-attri-by-include) | Components of a structure with its includes resolved - the included view of the structure (cl_abap_structdescr-&gt;get_included_view), which is what rtti_get_flat_components and ajson read: every component under the name the structure addresses it by, the RENAMING suffix of an include added, an include of an include resolved. |
 | [`unassign_data`](#unassign-data) | Dereferences a reference to a data reference; initial if it is not bound |
 | [`rtti_get_classname_by_ref`](#rtti-get-classname-by-ref) | Class name of an object reference. |
 | [`x_raise`](#x-raise) | Raises zabapdoc_cx_adoc_pdf_error with the given text |
@@ -46,7 +47,7 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 | [`conv_get_string_by_xstring`](#conv-get-string-by-xstring) | Converts UTF-8 binary to text. |
 | [`conv_get_xstring_by_string`](#conv-get-xstring-by-string) | Converts text to UTF-8 binary. |
 | [`conv_get_bintab_by_xstring`](#conv-get-bintab-by-xstring) | Cut an XSTRING into the lines of a binary table, as SCMS_XSTRING_TO_BINARY does - without the function module, so it runs on ABAP Cloud too. |
-| [`rtti_check_printable`](#rtti-check-printable) | True if the value can go into a string template - character-like, hex or numeric. |
+| [`rtti_check_printable`](#rtti-check-printable) | True if the value can go into a string template - character-like, byte-like or numeric. |
 | [`error_get_source_position`](#error-get-source-position) | Program, include and line where an exception was raised. |
 | [`error_get_attributes`](#error-get-attributes) | Public attributes of an exception object as name / value rows. |
 | [`msg_get_type_rank`](#msg-get-type-rank) | The rank of a message type, the worse the higher: E, A and X 4, W 3, S 2, I 1, anything else 0 |
@@ -68,6 +69,8 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 | [`rtti_check_class_impl_intf`](#rtti-check-class-impl-intf) | True if the class implements the interface. |
 | [`rtti_get_class_load_error`](#rtti-get-class-load-error) | The exception that loading a class raises; initial if it loads or does not exist. |
 | [`rtti_get_ref_type_name`](#rtti-get-ref-type-name) | Name of the type a reference variable is typed with. |
+| [`time_get_iso_by_stamp`](#time-get-iso-by-stamp) | A UTC time stamp as an ISO 8601 instant, `YYYY-MM-DDTHH:MM:SSZ` - `0000-00-00T00:00:00Z` for an initial one and for one that is no valid point in time. |
+| [`time_get_iso_by_stampl`](#time-get-iso-by-stampl) | The same for a long time stamp, with its fraction - `YYYY-MM-DDTHH:MM:SS.fZ`, the trailing zeros of the fraction dropped and a single 0 left of an empty one (format_timestampl of ajson). |
 | [`currency_get_decimals`](#currency-get-decimals) | The decimals of a currency: TCURX on premise, I_Currency on ABAP Cloud - 2 for one the system does not list (SAP's rule: a currency without an entry has two). |
 | [`unit_get_decimals`](#unit-get-decimals) | The decimals a unit of measure is shown with: T006-DECAN on premise, I_UnitOfMeasure on ABAP Cloud - -1 for a unit the system does not list, or that cannot be read. |
 
@@ -104,33 +107,40 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 
 ### msg_get_t
 
-*Static method.* Reads the messages out of any data (exception, BAPIRET, SYMSG, BAL, T100, tables of them) as one table. A plain text becomes one message with that text and no type. A filled structure always gives one row, also when it has no message component - its text is then empty. A message with class and number but no text gets its text from the message class.
+*Static method.* Reads the messages out of any data (exception, BAPIRET, SYMSG, BAL, T100, tables of them) as one table. A plain text becomes one message with that text and no type. A filled structure always gives one row, also when it has no message component - its text is then empty. A table of structures without any message component gives no row at all: its rows are data, not messages, and none of them is read. A message with class and number but no text gets its text from the message class.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `!val TYPE any` | importing |  |  |  |
 | `!val2 TYPE any` | importing |  | optional |  |
-| `result` | returning | `ty_t_msg` |  | one row per message; empty for initial data, numbers, data references and object references that are not bound |
+| `result` | returning | `ty_t_msg` |  | one row per message; empty for initial data, numbers, data references, object references that are not bound and a table whose rows have no message component |
+
+### rtti_check_table_standard
+
+*Static method.* Is the data object behind the reference a STANDARD table - false for a sorted or hashed table, for anything that is no table, and for a reference RTTI cannot describe. Never raises.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `REF TO data` |  | the data reference; an unbound one answers abap_false |
+| `result` | returning | `abap_bool` |  | abap_true only for a standard table; abap_false in every other case |
+
+### rtti_get_flat_components
+
+*Static method.* The components of the FLAT structure behind a data reference - the structure itself, or the line of the table it points to - each with its json_kind (see the type). The components of an include are listed in its place, under the names the structure addresses them by (a RENAMING WITH SUFFIX applied, an include of an include resolved): the included view of the structure, which is what ajson walks. A table of any kind is asked for its row type - standard, sorted or hashed; the answer does not say which (see rtti_check_table_standard). Empty when the reference points to anything else (a scalar, a table of scalars), when any component - an included one too - is no elementary one (a nested structure, a table, a reference), or when a component has no json_kind - so a caller that gets rows can write every cell of every row as a scalar, and one that gets none takes the general road. Never raises.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `REF TO data` |  | a data reference to a structure or to a table of structures of any table kind; an unbound one gives an empty result |
+| `result` | returning | `ty_t_flat_comp` |  | one row per component in the order of the structure: its name and its json_kind - B, N, P, S, D, T, U or L |
 
 ### rtti_get_t_attri_by_include
 
-*Static method.* Components of an included structure, includes resolved recursively. Raises when the type is no structure and when the includes nest more than 16 levels deep.
+*Static method.* Components of a structure with its includes resolved - the included view of the structure (cl_abap_structdescr-&gt;get_included_view), which is what rtti_get_flat_components and ajson read: every component under the name the structure addresses it by, the RENAMING suffix of an include added, an include of an include resolved. Raises when the type is no structure.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `!type TYPE REF TO cl_abap_datadescr` | importing |  |  |  |
-| `depth` | importing | `i` | `0` | the include level reached so far - leave it at 0; more than 16 raises |
-| `result` | returning | `abap_component_tab` |  | the components of the include, its own includes replaced by their components with the RENAMING suffix added to the names |
-
-### expand_components
-
-*Static method.* Resolves the includes of a component table recursively, at most 16 levels deep. Raises when the includes go deeper than 16 levels (a cyclic include) and for an include whose type is no structure.
-
-| Parameter | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `val` | importing | `abap_component_tab` |  | the component table of a structure descriptor (get_components), its includes not yet resolved |
-| `depth` | importing | `i` | `0` | the include level reached - leave it at 0, the recursion counts it up itself |
-| `result` | returning | `abap_component_tab` |  | the components with every include replaced by its own; the suffix of an include is added to their names |
+| `result` | returning | `abap_component_tab` |  | one row per component, name and type; no row is an include (as_include and suffix are initial) |
 
 ### unassign_data
 
@@ -403,12 +413,12 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 
 ### rtti_check_printable
 
-*Static method.* True if the value can go into a string template - character-like, hex or numeric. Never raises.
+*Static method.* True if the value can go into a string template - character-like, byte-like or numeric. Never raises.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `val` | importing | `any` |  | any data object; only its type is looked at, not its content |
-| `result` | returning | `abap_bool` |  | abap_true for c, n, d, t, string, x and the numeric types; abap_false for xstring, structures, tables and references |
+| `result` | returning | `abap_bool` |  | abap_true for c, n, d, t, string, x, xstring and the numeric types; abap_false for structures, tables and references |
 
 ### error_get_source_position
 
@@ -610,6 +620,24 @@ Class of [abap-pdf](/abap-pdf/) at `c6ebbd0` - source: [zabapdoc_cl_adoc_pdf_con
 | --- | --- | --- | --- | --- |
 | `val` | importing | `any` |  | a reference variable, passed unbound - typed with a class, an interface or a data type (DATA li TYPE REF TO zif_any) |
 | `result` | returning | `string` |  | the relative name of the referenced type in upper case, e.g. ZIF_ANY |
+
+### time_get_iso_by_stamp
+
+*Static method.* A UTC time stamp as an ISO 8601 instant, `YYYY-MM-DDTHH:MM:SSZ` - `0000-00-00T00:00:00Z` for an initial one and for one that is no valid point in time. Statement for statement what ajson's lcl_abap_to_json=&gt;format_timestamp (zabaputil_cl_util_ajs) does, because a caller writes it into a document next to what ajson wrote (abap2UI5's z2ui5_cl_ui5_srv_model=&gt;json_row): the two must not differ in a single character, whatever the platform makes of an odd value. Never raises: the return code of the conversion is not checked.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `timestamp` |  | the UTC time stamp in whole seconds, YYYYMMDDhhmmss |
+| `result` | returning | `string` |  | always 20 characters, e.g. 2026-11-23T14:05:09Z |
+
+### time_get_iso_by_stampl
+
+*Static method.* The same for a long time stamp, with its fraction - `YYYY-MM-DDTHH:MM:SS.fZ`, the trailing zeros of the fraction dropped and a single 0 left of an empty one (format_timestampl of ajson). Never raises: the return code of the conversion is not checked.
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `timestampl` |  | the UTC time stamp with its seven decimals, e.g. of time_get_timestampl |
+| `result` | returning | `string` |  | e.g. 2026-11-23T14:05:09.1234567Z, 2026-11-23T14:05:09.0Z without a fraction, 0000-00-00T00:00:00.0Z for an initial one |
 
 ### currency_get_decimals
 

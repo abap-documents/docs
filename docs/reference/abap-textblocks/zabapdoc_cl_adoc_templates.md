@@ -4,18 +4,18 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `7223e48` - source: [zabapdoc_cl_adoc_templates.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/7223e48a8e41dbd369e3451b06cb8155ac14e97f/src/zabapdoc_cl_adoc_templates.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `382f70d` - source: [zabapdoc_cl_adoc_templates.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/382f70d67c61a055ed4bc7d8f63e0a740616aba3/src/zabapdoc_cl_adoc_templates.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`resolve`](#resolve) |  |
-| [`bind`](#bind) |  |
+| [`resolve`](#resolve) | Select the approved template valid on the date: the language before EN, then the company before a row without one, then the highest version. |
+| [`bind`](#bind) | Replace each {{NAME}} once by the content of the field, literally. |
 
 ### resolve
 
-*Static method.*
+*Static method.* Select the approved template valid on the date: the language before EN, then the company before a row without one, then the highest version. An initial result means no match.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Class of [abap-textblocks](/abap-textblocks/) at `7223e48` - source: [zabapdoc_c
 
 ### bind
 
-*Static method.*
+*Static method.* Replace each {{NAME}} once by the content of the field, literally. The names are case-sensitive, blanks before the }} are ignored. Content is initial if error is filled: UNCLOSED for a {{ without }}, MISSING and the name for an unknown or empty name.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

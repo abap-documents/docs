@@ -4,20 +4,20 @@
 
 ::: v-pre
 
-Class of [abap-sap-integration](/abap-sap-integration/) at `d0e0c1e` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/d0e0c1e9623790aa7262ed13e5c560edbf2d767d/src/zabapdoc_cl_adoc_sap.clas.abap)
+Class of [abap-sap-integration](/abap-sap-integration/) at `d41a542` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/d41a542a6983c0c858341592b37e7f8491c15e48/src/zabapdoc_cl_adoc_sap.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`from_api`](#from-api) |  |
-| [`from_vbrp`](#from-vbrp) |  |
-| [`from_billing`](#from-billing) |  |
-| [`map`](#map) |  |
+| [`from_api`](#from-api) | Map the billing items of an OData projection. |
+| [`from_vbrp`](#from-vbrp) | Map rows with the fields of VBRP. |
+| [`from_billing`](#from-billing) | Read the billing document of the header number through a reader and map it. |
+| [`map`](#map) | Map positions with agreed unit prices and recalculate the totals. |
 
 ### from_api
 
-*Static method.*
+*Static method.* Map the billing items of an OData projection. The header number is the billing document.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -28,18 +28,19 @@ Class of [abap-sap-integration](/abap-sap-integration/) at `d0e0c1e` - source: [
 
 ### from_vbrp
 
-*Static method.*
+*Static method.* Map rows with the fields of VBRP. The checks are those of from_api.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `header` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
 | `items` | importing | `ty_legacy_items` |  |  |
 | `units` | importing | `ty_units` |  |  |
+| `stored` | importing | `abap_bool` | `abap_false` | abap_true: netwr is what the table holds, with the decimal point shifted for JPY or KWD |
 | `result` | returning | `ty_result` |  |  |
 
 ### from_billing
 
-*Static method.*
+*Static method.* Read the billing document of the header number through a reader and map it. The reader returns the amounts as VBRP stores them; they are converted here.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -51,7 +52,7 @@ Class of [abap-sap-integration](/abap-sap-integration/) at `d0e0c1e` - source: [
 
 ### map
 
-*Static method.*
+*Static method.* Map positions with agreed unit prices and recalculate the totals. Check error before using invoice.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

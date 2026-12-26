@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-textblocks](/abap-textblocks/) at `7223e48` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/7223e48a8e41dbd369e3451b06cb8155ac14e97f/src/zabapdoc_cl_adoc_textblocks.clas.abap)
+Class of [abap-textblocks](/abap-textblocks/) at `382f70d` - source: [zabapdoc_cl_adoc_textblocks.clas.abap](https://github.com/abap-documents/abap-textblocks/blob/382f70d67c61a055ed4bc7d8f63e0a740616aba3/src/zabapdoc_cl_adoc_textblocks.clas.abap)
 
 Reusable paragraphs. Templates are trusted, replacement values are data.
 
@@ -13,22 +13,22 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 | Method | |
 | --- | --- |
 | [`expand_collection`](#expand-collection) | Resolve include rows with format IN. |
-| [`resolve`](#resolve) |  |
-| [`create`](#create) |  |
-| [`from_itf`](#from-itf) |  |
-| [`add`](#add) |  |
+| [`resolve`](#resolve) | Return the highest approved revision valid on the date, in the language or else in the fallback. |
+| [`create`](#create) | Start an empty text. |
+| [`from_itf`](#from-itf) | Read paragraphs in the ITF dialect of the README, for example the result of template. |
+| [`add`](#add) | Add a paragraph with the style P, H1, B, I, U or LI. |
 | [`include_block`](#include-block) | Snapshot the template paragraphs. |
-| [`set`](#set) |  |
+| [`set`](#set) | Bind a value to a placeholder, without the ampersands and in any case. |
 | [`template`](#template) | Export the template without its runtime values for storage or reuse. |
-| [`to_text`](#to-text) |  |
-| [`to_html`](#to-html) |  |
-| [`document_lines`](#document-lines) |  |
-| [`placeholders`](#placeholders) |  |
-| [`add_if`](#add-if) |  |
+| [`to_text`](#to-text) | Return plain text, one line per paragraph. |
+| [`to_html`](#to-html) | Return an HTML fragment with encoded text. |
+| [`document_lines`](#document-lines) | Return the paragraphs for a document writer that reads b, i and u tags. |
+| [`placeholders`](#placeholders) | List the names of the placeholders in upper case, sorted and without duplicates. |
+| [`add_if`](#add-if) | Add a paragraph if enabled is abap_true. |
 
 ### expand_collection
 
-*Static method.* Resolve include rows with format IN. Nested content inherits the requested locale.
+*Static method.* Resolve include rows with format IN. Nested content inherits the requested locale. Content is initial if error is filled.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### resolve
 
-*Static method.*
+*Static method.* Return the highest approved revision valid on the date, in the language or else in the fallback. An initial result means that there is none.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### create
 
-*Static method.*
+*Static method.* Start an empty text.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### from_itf
 
-*Static method.*
+*Static method.* Read paragraphs in the ITF dialect of the README, for example the result of template. A command or an unknown paragraph style raises zabapdoc_cx_adoc_textblocks.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### add
 
-*Instance method.*
+*Instance method.* Add a paragraph with the style P, H1, B, I, U or LI. Another style raises zabapdoc_cx_adoc_textblocks.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### set
 
-*Instance method.*
+*Instance method.* Bind a value to a placeholder, without the ampersands and in any case. The last value wins.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### to_text
 
-*Instance method.*
+*Instance method.* Return plain text, one line per paragraph. List items start with a dash. A placeholder without a value raises zabapdoc_cx_adoc_textblocks, here and in the other outputs.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### to_html
 
-*Instance method.*
+*Instance method.* Return an HTML fragment with encoded text.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### document_lines
 
-*Instance method.*
+*Instance method.* Return the paragraphs for a document writer that reads b, i and u tags. A text with both angle brackets raises zabapdoc_cx_adoc_textblocks.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### placeholders
 
-*Instance method.*
+*Instance method.* List the names of the placeholders in upper case, sorted and without duplicates.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ Reusable paragraphs. Templates are trusted, replacement values are data.
 
 ### add_if
 
-*Instance method.*
+*Instance method.* Add a paragraph if enabled is abap_true.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

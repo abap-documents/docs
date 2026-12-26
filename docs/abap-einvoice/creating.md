@@ -188,7 +188,7 @@ The XML is what ZUGFeRD and Factur-X embed into a PDF/A-3. abap-einvoice does no
 
 ## Invoice and credit note
 
-`write( )` writes two document types (`BT-3`): `type_codes-invoice` (`380`, a commercial invoice) and `type_codes-credit_note` (`381`, a credit note). An empty type code is written as `380`; any other code raises the exception. A credit note usually names the invoice it corrects in `t_preceding`:
+`write( )` writes four document types (`BT-3`): `type_codes-invoice` (`380`, a commercial invoice), `type_codes-credit_note` (`381`, a credit note), `type_codes-corrected` (`384`, a corrected invoice, which names the one it corrects in `t_preceding`) and `type_codes-self_billed` (`389`, an invoice the buyer issues). An empty type code is written as `380`; any other code raises the exception. A credit note usually names the invoice it corrects in `t_preceding`:
 
 ```abap
 DATA(ls_invoice) = zabapdoc_cl_adoc_einv=>calculate( zcl_einvoice_sample=>invoice( ) ).

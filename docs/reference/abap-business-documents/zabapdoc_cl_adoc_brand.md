@@ -4,19 +4,19 @@
 
 ::: v-pre
 
-Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - source: [zabapdoc_cl_adoc_brand.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/fb77981ba3f61624e98a45648e0b409c6789171c/src/zabapdoc_cl_adoc_brand.clas.abap)
+Class of [abap-business-documents](/abap-business-documents/) at `f192cd3` - source: [zabapdoc_cl_adoc_brand.clas.abap](https://github.com/abap-documents/abap-business-documents/blob/f192cd3cf3716e15380e0751ab135a549de5f340/src/zabapdoc_cl_adoc_brand.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`valid_color`](#valid-color) |  |
-| [`valid`](#valid) |  |
-| [`theme`](#theme) |  |
+| [`valid_color`](#valid-color) | A color is # and six hexadecimal digits. |
+| [`valid`](#valid) | Check name, colors, font, type size (8 to 24), margin (5 to 40) and logo size (250000 bytes) of a profile. |
+| [`theme`](#theme) | The profile Classic, Modern, Industrial, Minimal or Corporate. |
 
 ### valid_color
 
-*Static method.*
+*Static method.* A color is # and six hexadecimal digits.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### valid
 
-*Static method.*
+*Static method.* Check name, colors, font, type size (8 to 24), margin (5 to 40) and logo size (250000 bytes) of a profile.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Class of [abap-business-documents](/abap-business-documents/) at `fb77981` - sou
 
 ### theme
 
-*Static method.*
+*Static method.* The profile Classic, Modern, Industrial, Minimal or Corporate. Any other name returns an initial profile.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

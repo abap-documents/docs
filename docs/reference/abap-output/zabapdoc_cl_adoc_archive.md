@@ -4,17 +4,17 @@
 
 ::: v-pre
 
-Class of [abap-output](/abap-output/) at `b34cd1f` - source: [zabapdoc_cl_adoc_archive.clas.abap](https://github.com/abap-documents/abap-output/blob/b34cd1ffb201f97ef1a407b6fd2800e8af2d7284/src/zabapdoc_cl_adoc_archive.clas.abap)
+Class of [abap-output](/abap-output/) at `908b602` - source: [zabapdoc_cl_adoc_archive.clas.abap](https://github.com/abap-documents/abap-output/blob/908b60230c4e3133f9897a05b62e6370f40621db/src/zabapdoc_cl_adoc_archive.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`transition`](#transition) |  |
+| [`transition`](#transition) | Return the state that follows on an action. |
 
 ### transition
 
-*Static method.*
+*Static method.* Return the state that follows on an action. An empty result rejects the action. States are draft, approved, issued and cancelled, actions are approve, issue and cancel.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

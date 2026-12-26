@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/7459554ee44ad5de8c34dcb8f13074efeac3f806/src/zabapdoc_cl_adoc_chart_axis.clas.abap)
+Class of [abap-chart](/abap-chart/) at `220d008` - source: [zabapdoc_cl_adoc_chart_axis.clas.abap](https://github.com/abap-documents/abap-chart/blob/220d0084b8abd822bd37fd32349da533dea42401/src/zabapdoc_cl_adoc_chart_axis.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - axes&lt;/p&gt; An axis of a chart: a value axis with its ticks, grid lines and the line at zero, or a category axis with a label per category. It says how much room its labels take beside the plot, and it places them so that they never overlap and never turn: - a value axis takes fewer ticks until its labels fit; - a category axis along the bottom writes a label on one line, else wraps it at blanks into two, else shortens it with ..., and when even that leaves too little room shows only every n-th label; - a category axis on the left gives a label at most max_room, on one or two lines, and thins out the labels when a band is lower than a line. The layout asks fit( length ) and room( ) - three times, as the room of one axis changes the length of the other, and once more with the final plot - then place( box ) with the plot; a chart takes position( ) or bands( ) from it.
 
@@ -37,7 +37,7 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 | `!min TYPE f` | importing |  |  |  |
 | `!max TYPE f` | importing |  |  |  |
 | `zero` | importing | `abap_bool` | `abap_true` | the axis includes zero |
-| `!side TYPE string` | importing |  |  |  |
+| `side` | importing | `string` |  | left or bottom |
 | `font` | importing | `REF TO zabapdoc_if_adoc_chart_font` |  | the text metrics |
 | `format` | importing | `zabapdoc_cl_adoc_chart=>ty_s_format` | optional | how the ticks are written |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_chart_axis` |  |  |
@@ -48,8 +48,8 @@ Class of [abap-chart](/abap-chart/) at `7459554` - source: [zabapdoc_cl_adoc_cha
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `!labels TYPE string_table` | importing |  |  |  |
-| `!side TYPE string` | importing |  |  |  |
+| `labels` | importing | `string_table` |  | a label per category, in their order |
+| `side` | importing | `string` |  | left or bottom |
 | `font` | importing | `REF TO zabapdoc_if_adoc_chart_font` |  | the text metrics |
 | `max_room` | importing | `f` | `0` | left: the most room the labels may take; 0 for no limit |
 | `result` | returning | `REF TO zabapdoc_cl_adoc_chart_axis` |  |  |

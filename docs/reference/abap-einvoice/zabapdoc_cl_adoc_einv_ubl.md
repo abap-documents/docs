@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_adoc_einv_ubl.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/1af9db4b7bcff1bec171042026bcdfd4ca6aaf46/src/zabapdoc_cl_adoc_einv_ubl.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `596fb7d` - source: [zabapdoc_cl_adoc_einv_ubl.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/596fb7d65b3173bc417a566e7bf684d830d42378/src/zabapdoc_cl_adoc_einv_ubl.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - OASIS UBL&lt;/p&gt; The invoice of zabapdoc_cl_adoc_einv as OASIS UBL 2.1, the second syntax EN 16931 binds: write( ) makes an Invoice or a CreditNote of the model, read( ) the model of either.
 
@@ -17,7 +17,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_ad
 | [`tax_point_code_cii`](#tax-point-code-cii) | The value of the time code BT-8 in CII for its value in UBL |
 | [`read`](#read) | The invoice of a UBL Invoice or CreditNote. |
 | [`skipped`](#skipped) | What the last read( ) left out: the path of each element the model has no place for (local names from the root, separated by /), and of each value that could not be read (a number or a date that is none) with its text behind a blank |
-| [`findings`](#findings) | What the last read( ) found that the model cannot hold: an amount written with more than 2 decimals, under its rule BR-DEC-n; the path is that of the element in the XML |
+| [`findings`](#findings) | What the last read( ) found that the model cannot hold: an amount written with more than 2 decimals, or with white space behind it, under its rule BR-DEC-n; a number that is missing (BR-12 to -15, -22, -24, -26, -31, -36, -41, -43, -45, -46, -48); a text that is no number or no date (XML-SCHEMA); the document type of a credit note in an Invoice, or the other way round (BR-CL-01). |
 
 ### write
 
@@ -66,7 +66,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_ad
 
 ### findings
 
-*Static method.* What the last read( ) found that the model cannot hold: an amount written with more than 2 decimals, under its rule BR-DEC-n; the path is that of the element in the XML
+*Static method.* What the last read( ) found that the model cannot hold: an amount written with more than 2 decimals, or with white space behind it, under its rule BR-DEC-n; a number that is missing (BR-12 to -15, -22, -24, -26, -31, -36, -41, -43, -45, -46, -48); a text that is no number or no date (XML-SCHEMA); the document type of a credit note in an Invoice, or the other way round (BR-CL-01). The path is that of the element in the XML
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

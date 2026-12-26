@@ -45,7 +45,8 @@ A form element tells the formats apart by their bytes: a text with an `svg` elem
 | Format | What happens |
 | --- | --- |
 | JPEG | Goes into the file as it is. Gray, RGB and CMYK (inverted, as Adobe applications store it) |
-| PNG without alpha | Its compressed pixels go into the file as they are. Gray, RGB and palette images, a transparent color of the `tRNS` chunk too |
+| PNG without alpha | Its compressed pixels go into the file as they are. Gray, RGB and palette images, a single transparent color of the `tRNS` chunk too |
+| Palette PNG with several transparent colors or a half-transparent one | Its transparency becomes a mask of its own - plain ABAP over every pixel |
 | PNG with alpha | Unpacked, split into color and transparency and packed again - plain ABAP over every pixel |
 | Interlaced PNG | Its seven passes are put together into rows and packed again - plain ABAP too |
 

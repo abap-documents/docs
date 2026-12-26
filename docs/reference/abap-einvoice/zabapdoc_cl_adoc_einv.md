@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/1af9db4b7bcff1bec171042026bcdfd4ca6aaf46/src/zabapdoc_cl_adoc_einv.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `596fb7d` - source: [zabapdoc_cl_adoc_einv.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/596fb7d65b3173bc417a566e7bf684d830d42378/src/zabapdoc_cl_adoc_einv.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;einvoice - write, read and validate&lt;/p&gt; The facade of the e-invoice classes and the types of the model: the invoice of EN 16931 as ABAP data. Every field is named after what it is; its ABAP Doc names the business term (BT-n) or business group (BG-n) it holds, so that a rule and a mapping can be traced. AGENTS.md lists every business term with its field.
 
@@ -16,7 +16,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_ad
 | [`write`](#write) | The invoice as XML |
 | [`calculate`](#calculate) | The amounts of an invoice from its quantities, prices, allowances and charges: the line net amounts (BT-131), the VAT breakdown (BG-23) and the document totals (BT-106 to BT-110, BT-112, BT-115). |
 | [`read`](#read) | The invoice of an XML document; the syntax is told by the root element: CrossIndustryInvoice is CII, Invoice or CreditNote is UBL |
-| [`validate`](#validate) | What is wrong with an e-invoice: the XML is read (CII or UBL), then the rules the profile asks for are checked - see validate_invoice( ). |
+| [`validate`](#validate) | What is wrong with an e-invoice: the XML is read (CII or UBL), then the rules the profile asks for are checked - see validate_invoice( ), but nothing is filled: a document without a specification identifier (BT-24) breaks BR-01. |
 | [`validate_invoice`](#validate-invoice) | What is wrong with an invoice as data: the rules the profile asks for. |
 
 ### compare
@@ -60,7 +60,7 @@ Class of [abap-einvoice](/abap-einvoice/) at `1af9db4` - source: [zabapdoc_cl_ad
 
 ### validate
 
-*Static method.* What is wrong with an e-invoice: the XML is read (CII or UBL), then the rules the profile asks for are checked - see validate_invoice( ). With the findings of reading: an amount with more than 2 decimals (BR-DEC). Without a profile it is the one the specification identifier (BT-24) of the document names; EN 16931 for any identifier this repository does not write.
+*Static method.* What is wrong with an e-invoice: the XML is read (CII or UBL), then the rules the profile asks for are checked - see validate_invoice( ), but nothing is filled: a document without a specification identifier (BT-24) breaks BR-01. With the findings of reading: an amount with more than 2 decimals (BR-DEC), a number that is missing (BR-12 to BR-48), a value that is no number or no date (XML-SCHEMA, CII-DT-097), a document type under the wrong root of UBL (BR-CL-01). Without a profile it is the one the specification identifier (BT-24) of the document names; EN 16931 for any identifier this repository does not write.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

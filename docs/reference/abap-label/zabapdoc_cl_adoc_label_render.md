@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_label_render.clas.abap](https://github.com/abap-documents/abap-label/blob/5ca7b0f6efddc81fcf325de7ffa106d42961e37e/src/zabapdoc_cl_adoc_label_render.clas.abap)
+Class of [abap-label](/abap-label/) at `e3987fb` - source: [zabapdoc_cl_adoc_label_render.clas.abap](https://github.com/abap-documents/abap-label/blob/e3987fb03274f5dd8ba0fc3224eb3fe5e463d763/src/zabapdoc_cl_adoc_label_render.clas.abap)
 
 ## Methods
 
@@ -12,6 +12,7 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 | --- | --- |
 | [`render`](#render) | The label in the printer language |
 | [`code128_data`](#code128-data) | The field data of a Code 128 symbol in the invocation codes of the printer language: the start in code set C when the data begins with four digits (behind an FNC1) or is two digits alone, else in B; a change to C for a run of six digits, or of four that ends the data - an odd run after its first digit; back to B behind the run. |
+| [`one_line`](#one-line) | A text of one line: the printer skips the line feeds in the data of a field, so a line break or a tab is a blank |
 
 ### render
 
@@ -29,6 +30,15 @@ Class of [abap-label](/abap-label/) at `5ca7b0f` - source: [zabapdoc_cl_adoc_lab
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `val` | importing | `clike` |  | printable ASCII, or GS1 data in parentheses |
+| `result` | returning | `string` |  |  |
+
+### one_line
+
+*Static method.* A text of one line: the printer skips the line feeds in the data of a field, so a line break or a tab is a blank
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `string` |  |  |
 | `result` | returning | `string` |  |  |
 
 :::

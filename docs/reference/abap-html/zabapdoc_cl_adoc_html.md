@@ -4,26 +4,26 @@
 
 ::: v-pre
 
-Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/57ae322f9dde80739c3b7be2a6b90d4351fb21f0/src/zabapdoc_cl_adoc_html.clas.abap)
+Class of [abap-html](/abap-html/) at `b2e5911` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/b2e59114dd8f1b4bf48eaca1b9d23cfc38dd85fc/src/zabapdoc_cl_adoc_html.clas.abap)
 
 ## Methods
 
 | Method | |
 | --- | --- |
-| [`text_lines`](#text-lines) | Add resolved plain text or one paragraph per line. |
+| [`text_lines`](#text-lines) | Add resolved plain text, one paragraph per line. |
 | [`chart`](#chart) | Embed a generated SVG as base64 for browser reports. |
 | [`report`](#report) | A self-contained fragment for a report or the HTML body of an email. |
-| [`create`](#create) |  |
-| [`heading`](#heading) |  |
-| [`paragraph`](#paragraph) |  |
-| [`grid`](#grid) |  |
-| [`button`](#button) |  |
-| [`image`](#image) |  |
-| [`render`](#render) |  |
+| [`create`](#create) | Start a message. |
+| [`heading`](#heading) | Add a heading in the color of the theme. |
+| [`paragraph`](#paragraph) | Add a paragraph of plain text, or nothing if enabled is abap_false. |
+| [`grid`](#grid) | Add a table with one header row. |
+| [`button`](#button) | Add a link that looks like a button. |
+| [`image`](#image) | Add an image that the mail carries as an attachment. |
+| [`render`](#render) | Return the fragment, or a complete page if full is abap_true. |
 
 ### text_lines
 
-*Instance method.* Add resolved plain text or one paragraph per line.
+*Instance method.* Add resolved plain text, one paragraph per line. A line ends with LF or CRLF.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### chart
 
-*Instance method.* Embed a generated SVG as base64 for browser reports. Use CID images for email.
+*Instance method.* Embed a generated SVG as base64 for browser reports. Use CID images for email. Nothing is added without an alt text, or if base64 holds another character or more than 2,000,000 of them.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### create
 
-*Static method.*
+*Static method.* Start a message. The themes are wine and ocean, any other name gives wine.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### heading
 
-*Instance method.*
+*Instance method.* Add a heading in the color of the theme.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### paragraph
 
-*Instance method.*
+*Instance method.* Add a paragraph of plain text, or nothing if enabled is abap_false.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### grid
 
-*Instance method.*
+*Instance method.* Add a table with one header row. Each entry of cells is one row of plain text.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -92,7 +92,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### button
 
-*Instance method.*
+*Instance method.* Add a link that looks like a button. Only an https:// address becomes a link, otherwise the text stands alone.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### image
 
-*Instance method.*
+*Instance method.* Add an image that the mail carries as an attachment. Pass its Content-ID without cid: and angle brackets. Nothing is added if cid holds anything but letters, digits and the characters - _ . @
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ Class of [abap-html](/abap-html/) at `57ae322` - source: [zabapdoc_cl_adoc_html.
 
 ### render
 
-*Instance method.*
+*Instance method.* Return the fragment, or a complete page if full is abap_true. Can be called repeatedly.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
