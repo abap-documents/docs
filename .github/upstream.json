@@ -59,7 +59,7 @@
   "manifest": {
     "name": "integration-tests",
     "repository": "https://github.com/abap-documents/integration-tests",
-    "commit": "72acaca958cb4824b47dac2b2c511b87d7d0573e",
+    "commit": "5e3942c7a194c3a860822d90d0246cf7037bbbe0",
     "for": "releases.json, the released tag of every library, for the table of get-started/releases"
   },
   "tools": [
