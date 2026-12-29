@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `4bf5fc9` - source: [zabapdoc_cl_adoc_chart_legend.clas.abap](https://github.com/abap-documents/abap-chart/blob/4bf5fc94b3b558191d127557776080e7a32ce202/src/zabapdoc_cl_adoc_chart_legend.clas.abap)
+Class of [abap-chart](/abap-chart/) at `4703335` - source: [zabapdoc_cl_adoc_chart_legend.clas.abap](https://github.com/abap-documents/abap-chart/blob/47033354792851f9a58015e838a5bbd39b8b07f1/src/zabapdoc_cl_adoc_chart_legend.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - legend&lt;/p&gt; The legend of a chart: an entry per series (per category of a pie), a swatch in its colour and its label, side by side and wrapped into rows by the width at hand, each row centred. A label too long for a row of its own is shortened with .... The entry of a line is a short line with the marker of its series; that of a scatter chart the marker alone.
 
@@ -13,7 +13,7 @@ Class of [abap-chart](/abap-chart/) at `4bf5fc9` - source: [zabapdoc_cl_adoc_cha
 | Method | |
 | --- | --- |
 | [`create`](#create) | A legend |
-| [`fit`](#fit) | Places the entries in rows of a width |
+| [`fit`](#fit) | Places the entries in rows of a width. |
 | [`height`](#height) | The height the rows take; 0 without entries |
 | [`placed`](#placed) | The entries as fit( ) placed them |
 | [`draw`](#draw) | Draws the legend into a box: the rows from its top, each centred |
@@ -30,11 +30,12 @@ Class of [abap-chart](/abap-chart/) at `4bf5fc9` - source: [zabapdoc_cl_adoc_cha
 
 ### fit
 
-*Instance method.* Places the entries in rows of a width
+*Instance method.* Places the entries in rows of a width. Entries beyond the height are counted at the end of the last row: +12
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `width` | importing | `f` |  |  |
+| `width` | importing | `f` |  | the width of a row |
+| `height` | importing | `f` | `0` | the height the rows may take, a row at least; 0: any |
 
 ### height
 

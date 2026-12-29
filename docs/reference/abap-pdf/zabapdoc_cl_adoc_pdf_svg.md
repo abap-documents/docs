@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_svg.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_svg.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c84a938` - source: [zabapdoc_cl_adoc_pdf_svg.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c84a938338d72664c715f0c402f4db3a1c7a5c2c/src/zabapdoc_cl_adoc_pdf_svg.clas.abap)
 
 ## Methods
 
@@ -15,7 +15,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_svg
 | [`width`](#width) | The width of the picture in its own units: of its viewBox, or its width attribute |
 | [`height`](#height) | The height of the picture in its own units |
 | [`draw`](#draw) | Draws the picture into a box of a page |
-| [`skipped`](#skipped) | What the picture has and the page has not, each once: gradient, clipPath, mask, filter, pattern, image, use, style |
+| [`skipped`](#skipped) | What the picture has and the page has not, each once: gradient, clipPath, mask, filter, pattern, image, use, style, the name of a colour that is none |
 
 ### is_svg
 
@@ -67,7 +67,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_svg
 
 ### skipped
 
-*Instance method.* What the picture has and the page has not, each once: gradient, clipPath, mask, filter, pattern, image, use, style
+*Instance method.* What the picture has and the page has not, each once: gradient, clipPath, mask, filter, pattern, image, use, style, the name of a colour that is none
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

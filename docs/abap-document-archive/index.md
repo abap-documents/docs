@@ -10,4 +10,4 @@ Use the [archive transition method](/reference/abap-output/zabapdoc_cl_adoc_arch
 
 ## Keep evidence
 
-Export the original bytes and the audit log. The browser stores revisions locally. The [Python example](https://github.com/abap-documents/abap-output/blob/main/worker/archive.py) uses SQLite and is in the folder `worker` of abap-output. Neither example verifies operator identity or guarantees legal retention. Use only synthetic data. Review simulated receipts in [Output Manager](https://abap-documents.github.io/app-output-manager/).
+Export the original bytes and the audit log. The browser stores revisions locally. The [Python example](https://github.com/abap-documents/abap-output/blob/main/worker/archive.py) uses SQLite and is in the folder `worker` of abap-output. Neither example verifies operator identity or guarantees legal retention. Use only synthetic data. Review simulated receipts in [Output Manager](https://abap-documents.github.io/app-document-archive/output-manager/).

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-chart](/abap-chart/) at `4bf5fc9` - source: [zabapdoc_cl_adoc_chart_format.clas.abap](https://github.com/abap-documents/abap-chart/blob/4bf5fc94b3b558191d127557776080e7a32ce202/src/zabapdoc_cl_adoc_chart_format.clas.abap)
+Class of [abap-chart](/abap-chart/) at `4703335` - source: [zabapdoc_cl_adoc_chart_format.clas.abap](https://github.com/abap-documents/abap-chart/blob/47033354792851f9a58015e838a5bbd39b8b07f1/src/zabapdoc_cl_adoc_chart_format.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;chart - numbers&lt;/p&gt; A number as text, the way the caller asks for it: decimals, decimal and group separator, prefix and suffix (zabapdoc_cl_adoc_chart=&gt;ty_s_format). No setting of the system is read - the separators come from the caller, a dot and none by default.
 

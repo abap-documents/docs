@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_page.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_page.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c84a938` - source: [zabapdoc_cl_adoc_pdf_page.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c84a938338d72664c715f0c402f4db3a1c7a5c2c/src/zabapdoc_cl_adoc_pdf_page.clas.abap)
 
 ## Methods
 
@@ -29,7 +29,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_pag
 | [`link_page`](#link-page) | An area that leads to a page of the document when it is clicked - a table of contents. |
 | [`gotos`](#gotos) | The links to pages of the document |
 | [`raw`](#raw) | Operators of the PDF content stream, added as they are - for what this class has no method for |
-| [`save`](#save) | Keep the graphics state - colours, line width, rotation, clipping, transparency - to come back to it with restore( ) |
+| [`save`](#save) | Keep the graphics state - colours, font, line width, rotation, clipping, transparency - to come back to it with restore( ) |
 | [`restore`](#restore) | Back to the graphics state of the last save( ) |
 | [`rotate`](#rotate) | Everything that follows is turned around a point - until restore( ) |
 | [`clip_rect`](#clip-rect) | Everything that follows is drawn inside this rectangle only - until restore( ) |
@@ -258,7 +258,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_pag
 
 ### save
 
-*Instance method.* Keep the graphics state - colours, line width, rotation, clipping, transparency - to come back to it with restore( )
+*Instance method.* Keep the graphics state - colours, font, line width, rotation, clipping, transparency - to come back to it with restore( )
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

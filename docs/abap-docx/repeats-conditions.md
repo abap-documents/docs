@@ -4,7 +4,7 @@ After this page you can repeat a table row, a text or a block of a template once
 
 ## A table row per item
 
-A table in the template has a row that starts with `{#T_ITEMS}` and ends with `{/T_ITEMS}`.
+A table in the template has a row that starts with `{#T_ITEMS}` and ends with `{/T_ITEMS}`. The two markers may also stand in two rows of the table: these rows and those between them are then repeated together.
 `fill( )` writes that row once for every row of the table `T_ITEMS` of the data; inside it, `{POSNR}` is the component `POSNR` of the row:
 
 <!-- picture: img/table-row.xml from lv_xml -->
@@ -199,7 +199,7 @@ A marker stays in the document as it is written, and `fill_with_log( )->missing(
 
 - it has no end marker of its name,
 - the data has no component of its name, or - for `{#NAME}` - the component is no internal table,
-- the two markers stand where none of the three shapes fits, for example one in the body and one in a table cell.
+- the two markers stand where none of the shapes fits, for example one in the body and one in a table cell.
 
 Markers of the same name nest: the end that belongs to a start is the first one that closes no other start of that name.
 See [Filling a template](./filling#a-name-the-data-has-no-component-for) for `missing( )`.

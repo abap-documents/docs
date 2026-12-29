@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-html](/abap-html/) at `8dd0954` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/8dd095445caf5674d90ae69b34711754a64bf838/src/zabapdoc_cl_adoc_html.clas.abap)
+Class of [abap-html](/abap-html/) at `f7dd8a4` - source: [zabapdoc_cl_adoc_html.clas.abap](https://github.com/abap-documents/abap-html/blob/f7dd8a46cb51441ecd129fab6e18273b59668f72/src/zabapdoc_cl_adoc_html.clas.abap)
 
 ## Methods
 
@@ -72,7 +72,7 @@ Class of [abap-html](/abap-html/) at `8dd0954` - source: [zabapdoc_cl_adoc_html.
 
 ### paragraph
 
-*Instance method.* Add a paragraph of plain text, or nothing if enabled is abap_false.
+*Instance method.* Add a paragraph of plain text, or nothing if enabled is abap_false. A line break in the text stays one.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |

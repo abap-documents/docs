@@ -90,15 +90,16 @@ For Code 128 the library chooses the code sets itself - code set C for runs of d
 
 GS1-128 takes the data as pairs of an application identifier in parentheses and its value: `(00)34012345000000001`, or `(01)...(10)...` for several.
 
-- A key with a check digit - an SSCC, a GTIN - given one digit short gets its check digit added.
-- A value GS1 does not allow raises: a wrong check digit in an SSCC or a GTIN, a wrong length, a letter where digits belong, a date that does not exist.
+- A key with a check digit - an SSCC, a GTIN, a returnable asset (`8003`), a shipment (`402`) and others - given one digit short gets its check digit added.
+- A value GS1 does not allow raises: a wrong check digit in an SSCC or a GTIN, a wrong length, a letter where digits belong, a date that does not exist, a character GS1 does not have, such as a blank, `#` or an accented letter.
 - An application identifier the library does not know raises.
-- FNC1 is written behind the start and behind every value of a variable length that is followed by another.
+- FNC1 is written behind the start and, when another value follows, behind every value whose length a scanner does not know from its identifier - also behind some of a fixed length, such as the country of origin `(422)`.
 
-For the SSCC of the example, the program has the font of its interpretation line, then the start in code set C, FNC1 and the 18 digits with the check digit 7 added:
+For the SSCC of the example, the program has the start in code set C, FNC1 and the 18 digits with the check digit 7 added, then the text as a field of its own, centered below the bars:
 
 ```text
-^FO32,32^A0N,20,20^BY2^BCN,120,Y,N,N,N^FD>;>800340123450000000017^FS
+^FO32,32^BY2^BCN,120,N,N,N,N^FD>;>800340123450000000017^FS
+^FO32,154^A0N,20,20^FB312,1,0,C,0^FD(00)340123450000000017^FS
 ```
 
 `zabapdoc_cl_adoc_label=>gs1_text( )` returns the data as it is printed below the bars, with the check digits the barcode adds: `(00)34012345000000001` becomes `(00)340123450000000017`. Pass it to `text( )` to place the text yourself, in a font and at a place of your choice:
@@ -128,7 +129,8 @@ lo_label->text( x      = 4
 | `cs_readable-below` | Below the bars |
 | `cs_readable-above` | Above the bars |
 
-- The printer prints the text in the scalable font, at the height of the constant `zabapdoc_cl_adoc_label=>readable_height` - 2.5 mm, and 10 dots at least. The library writes that font (`^A0N,20,20` at 8 dots per millimeter) before the barcode, so that printer and preview agree on its size - see the program of the SSCC under [GS1 data](#gs1-data).
+- The printer prints the text in the scalable font, at the height of the constant `zabapdoc_cl_adoc_label=>readable_height` - 2.5 mm, and 10 dots at least. The library writes that font (`^A0N,20,20` at 8 dots per millimeter) before the barcode, so that printer and preview agree on its size.
+- The text of a GS1-128 is a field of its own - see the program of the SSCC under [GS1 data](#gs1-data) -, because the printer adds no parentheses around the identifiers. Above the bars it needs room: where there is none, the printer prints its own text without parentheses.
 - The text takes room of its own: below the bars it adds about the height of the text to the symbol, above them the bars move down by it. Leave that room on the label.
 - The preview draws the data, GS1 data in parentheses with its check digits, and the 13 digits of an EAN-13. Where exactly the printer puts the text is approximated - see [The preview](./preview).
 - A QR code or a Data Matrix with `readable` other than `none` raises: the printer prints a text with a linear code only.
@@ -140,4 +142,3 @@ The library names questions that only a printer can answer; the unit tests do no
 - A QR code gets the length of its data in bytes of UTF-8. Whether every printer counts the bytes so is to be checked on a printer.
 - A Data Matrix with characters above U+007F: the preview encodes them as Latin-1, the printer gets them in UTF-8. Whether the printer encodes them the same way is open.
 - A Data Matrix gets its number of rows and columns. Older firmware takes sizes up to 49 by 49 modules only; whether that limit still matters is open.
-- The interpretation line of GS1-128: the printer gets the code sets and FNC1 in the data. Whether its line shows the parentheses around the application identifiers, as the preview does, is open.

@@ -238,7 +238,7 @@ A few fields are written by rules of their own:
 - CII writes one payment means per credit transfer account (`BG-17`); the first one also carries the card (`BG-18`) and the debited account (`BT-91`). The IBAN is written as `IBANID`.
 - A party identifier without a scheme is a `ram:ID` in CII, one with a scheme a `ram:GlobalID`.
 - The CII of `EN 16931` and `XRECHNUNG` holds one preceding invoice (`BG-3`): the first row of `t_preceding` is written, and `left_out( )` lists the others. `BASIC WL`, `BASIC`, `EXTENDED` and UBL hold them all.
-- In UBL: a note with a subject code is written `#code#text`; a sales order reference (`BT-14`) without a purchase order reference writes the order identifier `NA`; a payment card gets the network `mapped-from-cii` (UBL asks for one, the model has none); in a credit note the due date (`BT-9`) is the `PaymentDueDate` of the first payment means.
+- In UBL: a note with a subject code is written `#code#text`; a sales order reference (`BT-14`) without a purchase order reference writes the order identifier `NA`; a payment card gets the network `mapped-from-cii` (UBL asks for one, the model has none); in a credit note the due date (`BT-9`) is the `PaymentDueDate` of the first payment means; an invoice without one gets a payment means with the code `1` (instrument not defined) for it.
 
 ## The totals
 

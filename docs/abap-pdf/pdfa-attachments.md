@@ -167,7 +167,7 @@ So files of those kinds are valid for veraPDF. A form with other elements has no
 ## What is not supported
 
 - PDF/A-3b only - not the levels A or U, not PDF/A-1 or -2.
-- A CMYK JPEG would need a CMYK output intent; the library writes an sRGB one.
+- A CMYK JPEG would need a CMYK output intent; the library writes an sRGB one. `render( )` raises for such an image: save it as RGB.
 - Fields of a fillable form and encryption, as above.
 - The PDF/A of [a page of an existing PDF](./existing-pdf) is not checked: its fonts are copied as they are.
 - Reading an attachment written with another filter than FlateDecode, ASCII85Decode and ASCIIHexDecode, or the attachments of an encrypted file - `attachments( )` raises.

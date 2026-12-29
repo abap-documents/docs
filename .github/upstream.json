@@ -3,63 +3,63 @@
     {
       "name": "abap-pdf",
       "repository": "https://github.com/abap-documents/abap-pdf",
-      "commit": "102bad8a63d760636ab20a647b05bebbac5d7a75"
+      "commit": "c84a938338d72664c715f0c402f4db3a1c7a5c2c"
     },
     {
       "name": "abap-einvoice",
       "repository": "https://github.com/abap-documents/abap-einvoice",
-      "commit": "7a7e9f77cb7de1fb05c9c5b2bef984bfc271e27f"
+      "commit": "253189d78b3c0f5e661b4128c4cdfd7aa47c928d"
     },
     {
       "name": "abap-docx",
       "repository": "https://github.com/abap-documents/abap-docx",
-      "commit": "9fb00611c905b375657fa29e17ec20f6143bb24e"
+      "commit": "bb088a8d7ba6fb8bc7134325ea9eb98efed7b7ef"
     },
     {
       "name": "abap-label",
       "repository": "https://github.com/abap-documents/abap-label",
-      "commit": "58401f863e8c5e21f84227b3296f42a7ff56f9e5"
+      "commit": "8b3ee05164f7d61a8b970243984d95bfeeb9045c"
     },
     {
       "name": "abap-chart",
       "repository": "https://github.com/abap-documents/abap-chart",
-      "commit": "4bf5fc94b3b558191d127557776080e7a32ce202"
+      "commit": "47033354792851f9a58015e838a5bbd39b8b07f1"
     },
     {
       "name": "abap-html",
       "repository": "https://github.com/abap-documents/abap-html",
-      "commit": "8dd095445caf5674d90ae69b34711754a64bf838"
+      "commit": "f7dd8a46cb51441ecd129fab6e18273b59668f72"
     },
     {
       "name": "abap-textblocks",
       "repository": "https://github.com/abap-documents/abap-textblocks",
-      "commit": "c70535939f23c1bd128e09764b5142746ce2b8fe"
+      "commit": "91eddcb7c7231f2915643a548a3d27cc3196f59c"
     },
     {
       "name": "abap-business-documents",
       "repository": "https://github.com/abap-documents/abap-business-documents",
-      "commit": "e193a54891c73791f62e4762e05d0add972de5e9"
+      "commit": "087f1c5c582386f4090457df714a766ee44343cc"
     },
     {
       "name": "abap-sap-integration",
       "repository": "https://github.com/abap-documents/abap-sap-integration",
-      "commit": "436e7149e94f0e736dbd2ed3b210460e8ac27f4a"
+      "commit": "38ede18dcd096202d40a9b226baa75019eedbe95"
     },
     {
       "name": "abap-output",
       "repository": "https://github.com/abap-documents/abap-output",
-      "commit": "e16fd60906f3e7833690884dce6ed930cfe99a6c"
+      "commit": "c08a03d506ce10498970248d4778fac550cb58fa"
     },
     {
       "name": "samples",
       "repository": "https://github.com/abap-documents/samples",
-      "commit": "1daaaed78c843c2e5573146c70199af7444c9287"
+      "commit": "e346097fb730b0baaffa147ef551a7a55b62de84"
     }
   ],
   "manifest": {
     "name": "integration-tests",
     "repository": "https://github.com/abap-documents/integration-tests",
-    "commit": "72acaca958cb4824b47dac2b2c511b87d7d0573e",
+    "commit": "b630c79f96568b695ad2a6940733b011de4a5c3e",
     "for": "releases.json, the released tag of every library, for the table of get-started/releases"
   },
   "tools": [

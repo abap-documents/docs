@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c84a938` - source: [zabapdoc_cl_adoc_pdf_layout.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c84a938338d72664c715f0c402f4db3a1c7a5c2c/src/zabapdoc_cl_adoc_pdf_layout.clas.abap)
 
 ## Methods
 
@@ -30,7 +30,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_lay
 | [`set_footer`](#set-footer) | A line in the bottom margin of every page of this layout, written by finish( ). |
 | [`set_header_area`](#set-header-area) | A header of several lines and parts, with an image, in the top margin of every page - or of the first page only. |
 | [`set_footer_area`](#set-footer-area) | A footer of several lines and parts, with an image, in the bottom margin, as set_header_area( ) |
-| [`finish`](#finish) | Write header and footer onto every page - call it once, after the last content, when the number of pages is known |
+| [`finish`](#finish) | Write header and footer onto every page - call it once, after the last content, when the number of pages is known. |
 | [`page`](#page) | The page the cursor is on, for drawing at a fixed position; the first call creates the first page |
 | [`indent`](#indent) | Move the left margin - a list, a quotation: what follows starts further to the right, until it is moved back |
 | [`margin_left`](#margin-left) | The left margin, as set_margins( ) and indent( ) left it |
@@ -42,6 +42,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_lay
 | [`rich_text`](#rich-text) | A text with markup, wrapped at the right margin like text( ): &amp;lt;b&amp;gt;bold&amp;lt;/b&amp;gt;, &amp;lt;i&amp;gt;italic&amp;lt;/i&amp;gt;, &amp;lt;u&amp;gt;underlined&amp;lt;/u&amp;gt;, &amp;lt;color=CC0000&amp;gt;red&amp;lt;/color&amp;gt;, nested as they are opened; a `&lt;` that opens none of them is a `&lt;` |
 | [`wrap_markup`](#wrap-markup) | The lines a text with markup breaks into at a width; every line is a text with markup of its own, for markup_line( ) |
 | [`markup_lines`](#markup-lines) | The lines a text with markup has by its line feeds, each a text with markup of its own: a tag that is open where a line ends is open in the next one again |
+| [`markup_text`](#markup-text) | The text of a text with markup: without its tags |
 | [`markup_line`](#markup-line) | One line of a text with markup on a page, in the current font and size |
 | [`wrap`](#wrap) | The lines a text breaks into at a width, in the current font. |
 
@@ -249,7 +250,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_lay
 
 ### finish
 
-*Instance method.* Write header and footer onto every page - call it once, after the last content, when the number of pages is known
+*Instance method.* Write header and footer onto every page - call it once, after the last content, when the number of pages is known. The texts are in the font and the colour set last
 
 ### page
 
@@ -350,6 +351,15 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_lay
 | --- | --- | --- | --- | --- |
 | `val` | importing | `clike` |  | the text |
 | `result` | returning | `string_table` |  |  |
+
+### markup_text
+
+*Static method.* The text of a text with markup: without its tags
+
+| Parameter | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `val` | importing | `clike` |  |  |
+| `result` | returning | `string` |  |  |
 
 ### markup_line
 

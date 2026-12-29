@@ -201,7 +201,7 @@ One copy is the printer's default and writes no `^PQ`. The preview always shows 
 
 Every check is made when an element is added, so `render( )` and `preview( )` do not raise for a label built with `create( )` and these methods. A template is the exception: its `render( )` and `preview( )` raise until it is filled - see [Templates](./templates). The exception is `zabapdoc_cx_adoc_label_error`, a subclass of `cx_no_check`: catch it where the data of a label comes from a user.
 
-- A position left of or above the label (a negative `x` or `y`) raises.
+- A position left of or above the label (a negative `x` or `y`) raises, and so does a position, a size or a thickness of more than 32000 dots - the most a printer takes.
 - A position right of or below the label does not: the library does not check that an element fits. Look at the [preview](./preview), which shows the label only - what lies outside is cut off there.
 
 ## The program

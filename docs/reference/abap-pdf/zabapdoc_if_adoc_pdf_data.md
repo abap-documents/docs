@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Interface of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_if_adoc_pdf_data.intf.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_if_adoc_pdf_data.intf.abap)
+Interface of [abap-pdf](/abap-pdf/) at `c84a938` - source: [zabapdoc_if_adoc_pdf_data.intf.abap](https://github.com/abap-documents/abap-pdf/blob/c84a938338d72664c715f0c402f4db3a1c7a5c2c/src/zabapdoc_if_adoc_pdf_data.intf.abap)
 
 ## Methods
 

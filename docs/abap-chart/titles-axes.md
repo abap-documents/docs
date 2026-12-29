@@ -55,14 +55,14 @@ Without `description`, the SVG gets one written from the data: the type, the num
 
 ## The axes
 
-- **The value axis** gets round ticks: 1, 2 or 5 times a power of ten (0, 10.000, 20.000, 30.000 in the example above). It takes fewer ticks until its labels fit, has a light grid line at every tick, and a darker line at zero. For bars, lines and areas it always includes zero; the two value axes of a scatter chart do not (see [A scatter chart](./area-donut-scatter#a-scatter-chart)).
+- **The value axis** gets round ticks: 1, 2 or 5 times a power of ten (0, 10.000, 20.000, 30.000 in the example above). It takes only steps its number format can write, and fewer ticks until its labels fit, has a light grid line at every tick, and a darker line at zero. For bars, lines and areas it always includes zero; the two value axes of a scatter chart do not (see [A scatter chart](./area-donut-scatter#a-scatter-chart)).
 - **The category axis** has a label per category. Along the bottom, a label is written on one line; when that does not fit, every label is wrapped at blanks into two lines; then shortened with `...`; and when even that leaves too little room, only every n-th label is shown. On the left (horizontal bars) a label takes at most a third of the chart's width, on one or two lines.
 
 Labels never overlap and are never turned.
 
 ## The legend
 
-The legend stands below the plot: a swatch in the color of each series and its label, side by side, wrapped into rows by the width, each row centered. A label too long for a row of its own is shortened with `...`.
+The legend stands below the plot: a swatch in the color of each series and its label, side by side, wrapped into rows by the width, each row centered. A label too long for a row of its own is shortened with `...`. The legend takes at most half of the room below the title: entries beyond that are counted at the end of its last row, `+12`.
 
 | Chart | Legend |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `9fb0061` - source: [zabapdoc_cl_adoc_docx_context.clas.abap](https://github.com/abap-documents/abap-docx/blob/9fb00611c905b375657fa29e17ec20f6143bb24e/src/zabapdoc_cl_adoc_docx_context.clas.abap)
+Class of [abap-docx](/abap-docx/) at `bb088a8` - source: [zabapdoc_cl_adoc_docx_context.clas.abap](https://github.com/abap-documents/abap-docx/blob/bb088a8d7ba6fb8bc7134325ea9eb98efed7b7ef/src/zabapdoc_cl_adoc_docx_context.clas.abap)
 
 ## Methods
 
