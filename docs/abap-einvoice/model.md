@@ -56,7 +56,7 @@ Two structures come up in many places:
 | --- | --- | --- |
 | `number` | BT-1 | Invoice number |
 | `issue_date` | BT-2 | Invoice issue date |
-| `type_code` | BT-3 | Invoice type code: `type_codes-invoice` (`380`) or `type_codes-credit_note` (`381`); empty is written as `380` |
+| `type_code` | BT-3 | Invoice type code: `type_codes-invoice` (`380`), `type_codes-credit_note` (`381`), `type_codes-corrected` (`384`) or `type_codes-self_billed` (`389`); empty is written as `380` |
 | `currency` | BT-5 | Invoice currency code (`EUR`) |
 | `tax_currency` | BT-6 | VAT accounting currency code, when VAT is accounted in another currency |
 | `tax_point_date` | BT-7 | Value added tax point date |
