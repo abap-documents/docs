@@ -44,7 +44,7 @@ A form element tells the formats apart by their bytes: a text with an `svg` elem
 
 | Format | What happens |
 | --- | --- |
-| JPEG | Goes into the file as it is. Gray, RGB and CMYK (inverted, as Adobe applications store it) |
+| JPEG | Goes into the file as it is. Gray, RGB and CMYK (inverted, as Adobe applications store it); a CMYK image in a [PDF/A form](./pdfa-attachments) raises |
 | PNG without alpha | Its compressed pixels go into the file as they are. Gray, RGB and palette images, a single transparent color of the `tRNS` chunk too |
 | Palette PNG with several transparent colors or a half-transparent one | Its transparency becomes a mask of its own - plain ABAP over every pixel |
 | PNG with alpha | Unpacked, split into color and transparency and packed again - plain ABAP over every pixel |
@@ -64,9 +64,10 @@ An SVG picture is drawn as the lines, curves and fillings it consists of - not a
 | --- | --- |
 | `path` with every command, relative ones too; arcs and quadratic curves | Gradients and patterns - the shape is left out, not filled black |
 | `rect` (rounded too), `circle`, `ellipse`, `line`, `polyline`, `polygon` | Clip paths, masks, filters |
-| `text` and `tspan` in Helvetica and its cuts, with `text-anchor` | `image`, `use`, style sheets |
-| `fill`, `stroke`, `stroke-width`, `opacity`, `fill-opacity` - as attributes or in `style` | The even-odd rule: a shape is filled non-zero |
-| Colors as names, `#rgb`, `#rrggbb`, `rgb( )` | |
+| `text` and `tspan` in Helvetica and its cuts, with `text-anchor`, turned by a `transform` too | `image`, `use`, style sheets |
+| `fill`, `stroke`, `stroke-width`, `opacity`, `fill-opacity`, `stroke-opacity` - as attributes or in `style`, on the `svg` element too | |
+| `stroke-dasharray`, `stroke-linecap`, `stroke-linejoin`, `stroke-miterlimit`, `fill-rule` | |
+| Colors as names, `#rgb`, `#rrggbb`, `rgb( )`, `currentColor`; lengths with a unit or in percent | |
 | `transform`: `matrix`, `translate`, `scale`, `rotate`, `skewX`, `skewY` | |
 
 `defs`, `symbol`, `metadata` and an element with `display="none"` are passed over. `skipped( )` of a picture lists what it has of the elements that are not drawn:

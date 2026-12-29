@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_context.clas.abap](https://github.com/abap-documents/abap-pdf/blob/102bad8a63d760636ab20a647b05bebbac5d7a75/src/zabapdoc_cl_adoc_pdf_context.clas.abap)
+Class of [abap-pdf](/abap-pdf/) at `c84a938` - source: [zabapdoc_cl_adoc_pdf_context.clas.abap](https://github.com/abap-documents/abap-pdf/blob/c84a938338d72664c715f0c402f4db3a1c7a5c2c/src/zabapdoc_cl_adoc_pdf_context.clas.abap)
 
 ## Methods
 
@@ -292,7 +292,7 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_con
 
 ### barcode_gs1_parse
 
-*Static method.* Splits a GS1 barcode into its element strings. Accepts the raw scanner output (optional symbology identifier such as `]C1`/`]d2`/`]Q3`, variable-length fields terminated by the group separator GS, ASCII 29) and the human-readable form `(01)09506000134352(10)ABC123`. Raises zabapdoc_cx_adoc_pdf_error for an unknown AI, a field that is too short or too long, non-digits in a numeric field, an invalid date or (check_digit = abap_true) a wrong check digit in SSCC, GTIN and GLN. Also raises for an AI without a value and, in the form with brackets, for a missing closing bracket. A date with day 00 comes back as the last day of its month.
+*Static method.* Splits a GS1 barcode into its element strings. Accepts the raw scanner output (optional symbology identifier such as `]C1`/`]d2`/`]Q3`, variable-length fields terminated by the group separator GS, ASCII 29) and the human-readable form `(01)09506000134352(10)ABC123`. Raises zabapdoc_cx_adoc_pdf_error for an unknown AI, a field that is too short or too long, non-digits in a numeric field, an invalid date or (check_digit = abap_true) a wrong check digit in a GS1 key (SSCC, GTIN, GLN, GSIN, GSRN, GDTI, GCN, GRAI, ITIP). Also raises for an AI without a value and, in the form with brackets, for a missing closing bracket. A date with day 00 comes back as the last day of its month.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -304,14 +304,14 @@ Class of [abap-pdf](/abap-pdf/) at `102bad8` - source: [zabapdoc_cl_adoc_pdf_con
 
 ### barcode_gs1_build
 
-*Static method.* Builds a GS1 element string from AI/value pairs - the inverse of barcode_gs1_parse. A group separator is inserted after every variable-length field that is followed by another field. Raises for an unknown AI - except with human_readable = abap_true, where every AI is written as given. The values are not checked, neither their length nor their characters.
+*Static method.* Builds a GS1 element string from AI/value pairs - the inverse of barcode_gs1_parse. A group separator is inserted after every field that is followed by another one, except for the AIs whose length every reader knows (00-04, 11-20, 31-36, 41). Raises for an unknown AI - except with human_readable = abap_true, where every AI is written as given. The values are not checked, neither their length nor their characters.
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `t_gs1` | importing | `ty_t_gs1` |  | the elements in the order to write them; only ai and value are read |
 | `separator` | importing | `clike` | optional | separator instead of GS (ASCII 29) |
 | `human_readable` | importing | `abap_bool` | `abap_false` | abap_true: `(01)...(10)...` for the label text |
-| `check_digit` | importing | `abap_bool` | `abap_false` | abap_true: the value of a GS1 key that ends with a check digit (SSCC, GTIN, GLN, GSRN), given as its digits one short, gets the check digit; a value of the full length stays as it is |
+| `check_digit` | importing | `abap_bool` | `abap_false` | abap_true: the value of a GS1 key that ends with a check digit (SSCC, GTIN, GLN, GSIN, GSRN, GDTI, GCN, GRAI), given as its digits one short, gets the check digit; a value of the full length stays as it is |
 | `result` | returning | `string` |  | the element string; empty for an empty table |
 
 ### barcode_gs1_calc_check_digit

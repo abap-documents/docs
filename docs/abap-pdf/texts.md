@@ -129,6 +129,8 @@ A text names a component of the data in braces. The name is not case-sensitive, 
 | `{ADDRESS-CITY}` or `{address.city}` | The component `CITY` of the structure `ADDRESS` |
 | `{NONE}` | `{NONE}` - a name the data does not have stays as it is written |
 
+To print a text in braces that is no placeholder, `{x}`, put the character U+2060 (word joiner, it has no width) behind the `{`.
+
 Without a format a value is printed as a string template writes it: a date as `20261015`, a packed number with all its decimals.
 
 ### Formats
@@ -145,6 +147,7 @@ After a colon a placeholder says how its value is shown - in the date, time and 
 | `{NETWR:amount:EUR}` | The same with the currency as it is written |
 | `{MENGE:quantity:MEINS}` | The quantity with the decimals of the unit in the component `MEINS`, and the unit behind it |
 | `{MENGE:quantity:PC}` | The same with the unit as it is written |
+| `{STATUS:choice:A=Open;B=Closed}` | The text for the value: `Open` for `A`, `Closed` for `B` |
 
 A placeholder with a format the library does not know - or a date that is none - stays as it is written. The format is the user's, not the language's: a form printed in French by a user with an English date format writes English dates.
 

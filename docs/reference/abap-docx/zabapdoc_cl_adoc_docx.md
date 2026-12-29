@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-docx](/abap-docx/) at `9fb0061` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/9fb00611c905b375657fa29e17ec20f6143bb24e/src/zabapdoc_cl_adoc_docx.clas.abap)
+Class of [abap-docx](/abap-docx/) at `bb088a8` - source: [zabapdoc_cl_adoc_docx.clas.abap](https://github.com/abap-documents/abap-docx/blob/bb088a8d7ba6fb8bc7134325ea9eb98efed7b7ef/src/zabapdoc_cl_adoc_docx.clas.abap)
 
 &lt;p class="shorttext synchronized"&gt;docx - fill, create and read Word documents&lt;/p&gt; The facade of the DOCX classes: fill( ) fills a template and fill_with_log( ) tells besides what was not replaced, read( ) tells what is in a document, set_properties( ) sets its core properties, create( ) starts a new document without a template.
 

@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-einvoice](/abap-einvoice/) at `7a7e9f7` - source: [zabapdoc_cl_adoc_einv_context.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/7a7e9f77cb7de1fb05c9c5b2bef984bfc271e27f/src/zabapdoc_cl_adoc_einv_context.clas.abap)
+Class of [abap-einvoice](/abap-einvoice/) at `253189d` - source: [zabapdoc_cl_adoc_einv_context.clas.abap](https://github.com/abap-documents/abap-einvoice/blob/253189d78b3c0f5e661b4128c4cdfd7aa47c928d/src/zabapdoc_cl_adoc_einv_context.clas.abap)
 
 ## Methods
 

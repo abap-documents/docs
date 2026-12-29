@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-sap-integration](/abap-sap-integration/) at `436e714` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/436e7149e94f0e736dbd2ed3b210460e8ac27f4a/src/zabapdoc_cl_adoc_sap.clas.abap)
+Class of [abap-sap-integration](/abap-sap-integration/) at `38ede18` - source: [zabapdoc_cl_adoc_sap.clas.abap](https://github.com/abap-documents/abap-sap-integration/blob/38ede18dcd096202d40a9b226baa75019eedbe95/src/zabapdoc_cl_adoc_sap.clas.abap)
 
 ## Methods
 
@@ -35,7 +35,7 @@ Class of [abap-sap-integration](/abap-sap-integration/) at `436e714` - source: [
 | `header` | importing | `zabapdoc_cl_adoc_einv=>ty_s_invoice` |  |  |
 | `items` | importing | `ty_legacy_items` |  |  |
 | `units` | importing | `ty_units` |  |  |
-| `stored` | importing | `abap_bool` | `abap_false` | abap_true: netwr is what the table holds, with the decimal point shifted for JPY or KWD |
+| `stored` | importing | `abap_bool` | `abap_false` | abap_true: the rows are those of the table - netwr has the decimal point shifted for JPY or KWD, and a numeric matnr has leading zeros |
 | `result` | returning | `ty_result` |  |  |
 
 ### from_billing

@@ -133,8 +133,8 @@ An invoice read from an XML has the `BT-24` of its file, so `BT-23` is filled on
 | `EN 16931` | The rules of EN 16931 (`zabapdoc_cl_adoc_einv_rule=>check( )`) |
 | `XRECHNUNG` | The same, with `BR-CL-21` and `BR-CL-23` graded as warnings, as the validator configuration of XRechnung grades them; and the rules of XRechnung (`zabapdoc_cl_adoc_einv_rule_de=>check( )`) |
 | `EXTENDED` | The rules of EN 16931 |
-| `BASIC` | The rules of EN 16931; and a warning `NOT-IN-PROFILE` for each filled field the profile has no place for |
-| `MINIMUM`, `BASIC WL` | Only the warnings `NOT-IN-PROFILE`. These profiles have no lines, so they are no invoice in the sense of EN 16931, and its rules are not checked |
+| `BASIC` | The rules of EN 16931; and a warning `NOT-IN-PROFILE` for each filled field the profile has no place for. A rounding amount (`BT-114`) is an error (`BR-CO-16`): the profile has no place for it, so the amount due does not follow from the file |
+| `MINIMUM`, `BASIC WL` | Only the warnings `NOT-IN-PROFILE`, and with `BASIC WL` the error `BR-CO-16` for a rounding amount. These profiles have no lines, so they are no invoice in the sense of EN 16931, and its rules are not checked |
 
 With every profile, `validate( )` adds the findings of reading the XML: amounts with more than 2 decimals (see below).
 
@@ -145,10 +145,12 @@ The rules carry the identifiers of the validation artifacts of CEN, release `val
 | Group | What the rules check | Rules |
 | --- | --- | --- |
 | `BR-n` | What must be there: number, dates, parties, lines, the VAT breakdown, and so on | `BR-01` to `BR-11`, `BR-16` to `BR-21`, `BR-23`, `BR-25`, `BR-27` to `BR-30`, `BR-32`, `BR-33`, `BR-37`, `BR-38`, `BR-42`, `BR-44`, `BR-47`, `BR-49` to `BR-57`, `BR-61` to `BR-65` |
-| `BR-CO-n` | Conditions and calculations: the totals against the lines, the VAT breakdown against its amounts | `BR-CO-03`, `-04`, `-09` to `-18`, `-21` to `-26` |
-| `BR-CL-n` | Codes against their lists (`zabapdoc_cl_adoc_einv_code`); an empty code is no finding | `BR-CL-01`, `-04` to `-08`, `-10`, `-11`, `-13` to `-26` |
+| `BR-CO-n` | Conditions and calculations: the totals against the lines, the VAT breakdown against its amounts | `BR-CO-03`, `-04`, `-09` to `-26` |
+| `BR-CL-n` | Codes against their lists (`zabapdoc_cl_adoc_einv_code`); an empty code is no finding | `BR-CL-01`, `-03` to `-08`, `-10`, `-11`, `-13` to `-26` |
 | `BR-S`, `BR-Z`, `BR-E`, `BR-AE`, `BR-IC`, `BR-G`, `BR-O`, `BR-AF`, `BR-AG` | The VAT rules of each category: S, Z, E, AE, K, G, O, L and M | `01` to `10` each; also `BR-IC-11`, `-12` and `BR-O-11` to `-14` |
 | `BR-B` | Split payment | `BR-B-01`, `-02` |
+
+Some of them only the XML can break, so `validate( )` finds them and `validate_invoice( )` cannot: a VAT category of another tax scheme (`BR-32`, `BR-37`, `BR-47`, `BR-CO-04`), an empty period (`BR-CO-19`, `BR-CO-20`), a UBL amount without a currency (`BR-CL-03`), a date in CII that is none (`CII-DT-097`), and a text the XML schema does not take as a number or, in UBL, as a date (`XML-SCHEMA`).
 
 The calculations (`BR-CO-10` to `BR-CO-17`) compare to the cent. `BR-CO-17` rounds the taxable amount times the rate half away from zero, as `calculate( )` does.
 

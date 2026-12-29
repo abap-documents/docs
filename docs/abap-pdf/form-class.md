@@ -152,7 +152,7 @@ The components of an element that most of them use:
 | `FILL` | The color a rectangle is filled with |
 | `SOURCE` | The component of the data: the rows of a table, the bytes of an image |
 | `T_COLUMN`, `OPTIONS` | The columns and options of a table |
-| `CONDITION` | Printed only when this component of the data is filled - a table when it has rows; `!NAME` only when it is empty |
+| `CONDITION` | Printed only when this component of the data is filled - a table when it has rows; `!NAME` only when it is empty. `NAME=A` when the component has the value `A`, `!NAME=A` when it has another one |
 | `HIDDEN` | Never printed - an element an editor takes out for a while |
 | `MARKUP` | The text has markup: `<b>`, `<i>`, `<u>`, `<color=RRGGBB>` |
 

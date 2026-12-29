@@ -104,10 +104,11 @@ The pieces are joined only where a placeholder runs through plain text.
 A placeholder is not found, and stays in the document as it is, when
 
 - a tab, a line break, a picture or a field stands inside it,
-- any element other than a proofing mark stands between two of its pieces - a hyperlink, a bookmark, a comment, a tracked change,
+- it starts or ends inside a hyperlink, or a tracked change stands between two of its pieces,
 - its name holds a blank or a character other than letters, digits, `_` and `-`, or does not start with a letter or `_`.
 
 Such a placeholder is not listed by `missing( )` either, since abap-docx does not see it.
+Proofing marks and the marks of a bookmark or a comment do no harm: Word leaves the bookmark `_GoBack` where the last edit was, also in the middle of a name.
 A text in braces that is no placeholder - `{ see below }` - stays as it is.
 
 ## Placeholders in headers, footers and notes
@@ -119,7 +120,8 @@ Elsewhere - in comments, in the document properties, in a chart - a placeholder 
 ## The form of the file
 
 abap-docx reads the form of DOCX that Word writes by default, the Transitional form of ECMA-376.
-A document saved as **Strict Open XML Document** refers to its main document by another relationship type, and `fill( )` raises `zabapdoc_cx_adoc_docx_error` for it.
+A document saved as **Strict Open XML Document** refers to its main document by another relationship type, and `fill( )` raises `zabapdoc_cx_adoc_docx_error` for it, with a text that names the Strict form.
+A template of Word (`.dotx`, `.dotm`) is read as well; the result is a document.
 The old binary format `.doc` is no DOCX and is not read.
 
 What abap-docx does not know - styles, settings, themes, fonts, extensions of later Word versions - goes into the result unchanged.

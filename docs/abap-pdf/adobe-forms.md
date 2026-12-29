@@ -103,7 +103,8 @@ The bindings became placeholders - `{HEAD-NAME1}`, `{HEAD-ERDAT:date}` - and the
 | Rectangles, lines, borders, fillings | `RECT` and `LINE` elements; dashed and dotted strokes as `dash` |
 | PNG, JPEG and SVG images embedded in base64, image fields | `IMAGE` elements - see [Images and fonts](./images-fonts) |
 | Barcodes: Code 128, EAN-13, QR, Data Matrix | `BARCODE` elements; another symbology becomes a Code 128, with a note |
-| A check box | A rectangle and an `X` that is printed when the bound component is filled |
+| A check box, a radio button | A rectangle and an `X` with a condition: the bound component is filled, or has the value the template gives the box (`STATUS=A`) |
+| A list box or drop-down list with texts of its own | A placeholder with the format `choice`, which prints the text for the key |
 | `breakBefore` / `breakAfter` to a page; a child that crosses the end of the content area | A `PAGE_BREAK` |
 | A rotation, `presence="hidden"` | `angle`, `hidden` |
 | Helvetica, Arial, Myriad, Verdana, Calibri - Times New Roman, Georgia, Cambria - Courier New, monospaced fonts | Helvetica - Times - Courier; a font the conversion does not know Helvetica, with a note |
@@ -125,7 +126,7 @@ Each said once in `t_note`:
 
 - scripts other than the two patterns;
 - master pages chosen by a script or a break, content areas that differ (the form has the margins of the first);
-- linked images, images of another type;
+- fragments of other files (`usehref`), linked images, images of another type;
 - arcs, signature fields;
 - a repetition inside a repetition - it is there once;
 - the characters of an icon font - `convert( symbols = abap_true )` keeps them for a form whose `fallback_font` is that font.

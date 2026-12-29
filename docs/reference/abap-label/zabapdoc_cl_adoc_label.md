@@ -4,7 +4,7 @@
 
 ::: v-pre
 
-Class of [abap-label](/abap-label/) at `58401f8` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/58401f863e8c5e21f84227b3296f42a7ff56f9e5/src/zabapdoc_cl_adoc_label.clas.abap)
+Class of [abap-label](/abap-label/) at `8b3ee05` - source: [zabapdoc_cl_adoc_label.clas.abap](https://github.com/abap-documents/abap-label/blob/8b3ee05164f7d61a8b970243984d95bfeeb9045c/src/zabapdoc_cl_adoc_label.clas.abap)
 
 ## Methods
 
@@ -152,7 +152,7 @@ Class of [abap-label](/abap-label/) at `58401f8` - source: [zabapdoc_cl_adoc_lab
 
 ### barcode
 
-*Instance method.* A barcode, printed by the barcode commands of the printer. Code 128 takes printable ASCII; GS1-128 GS1 data in parentheses, (00)34012345000000001 - a key one digit short gets its check digit, a wrong one raises, as does a value of a wrong length or no date; EAN-13 12 digits, or 13 with the right check digit; QR any text, written as UTF-8 bytes, upright only; Data Matrix characters up to U+00FF. A QR code or a Data Matrix without data is not printed. The printer puts a QR code 10 dots below y, and preview( ) shows it there; a text above the bars lies above y. The printer prints the text of a linear barcode below or above its bars when readable asks for it, in the scalable font at readable_height; else gs1_text( ) is the text to put below them as an element of its own. Raises for data the symbol cannot hold, a module of less than 1 or more than 10 dots and an unknown type or orientation
+*Instance method.* A barcode, printed by the barcode commands of the printer. Code 128 takes printable ASCII; GS1-128 GS1 data in parentheses, (00)34012345000000001 - a key one digit short gets its check digit, a wrong one raises, as does a value of a wrong length or no date; EAN-13 12 digits, or 13 with the right check digit; QR any text, written as UTF-8 bytes, upright only; Data Matrix characters up to U+00FF. A QR code or a Data Matrix without data is not printed. The printer puts a QR code 10 dots below y, and preview( ) shows it there; a text above the bars lies above y. The printer prints the text of a linear barcode below or above its bars when readable asks for it, in the scalable font at readable_height; the text of GS1 data is a field of its own next to the bars, with the identifiers in parentheses. Else gs1_text( ) is the text to put below them as an element of its own. Raises for data the symbol cannot hold, a module of less than 1 or more than 10 dots and an unknown type or orientation
 
 | Parameter | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
